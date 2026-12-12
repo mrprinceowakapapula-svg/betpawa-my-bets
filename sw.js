@@ -1,4 +1,4 @@
-const CACHE = "betpawa-bets-v168";
+const CACHE = "betpawa-bets-v169";
 const SHELL = [
   "/my-bets.html",
   "/manifest.webmanifest",
@@ -7,6 +7,7 @@ const SHELL = [
   "/apple-touch-icon.png",
   "/favicon-32.png",
   "/bp-logo.png",
+  "/bp-mark.png",
   "/bp-logo-light.png",
   "/bp-logo-dark.png",
   "/empty-bets.png",
