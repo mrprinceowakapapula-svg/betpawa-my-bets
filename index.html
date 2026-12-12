@@ -102,7 +102,7 @@
 
   .logo {
     display: block;
-    width: clamp(36px, 10.8vw, 42px);
+    width: clamp(31px, 9.2vw, 36px);
     height: auto;
     flex: none;
   }
@@ -173,7 +173,7 @@
 
   @media (max-width: 355px) {
     .header { gap: 10px; padding-left: 6px; padding-right: 7px; }
-    .logo { width: 34px; }
+    .logo { width: 30px; }
     .wallet { font-size: 10.5px; }
   }
 
@@ -223,7 +223,6 @@
 
   @media (prefers-reduced-motion: reduce) {
     .bets-list > .bet-card { animation: none !important; }
-    .promo-banner::after { display: none; }
   }
 
   .nav-more {
@@ -1381,43 +1380,6 @@
   .detail-row.payout .value,
   .detail-row.payout .ugx { color: #000; }
 
-  /* ---------- Promo banner ---------- */
-  .promo-banner {
-    background: var(--lime-bright);
-    color: #1f3d00;
-    font-weight: 400;
-    font-size: clamp(10.6px, 2.78vw, 11.2px);
-    letter-spacing: .1px;
-    line-height: 19px;
-    text-align: left;
-    padding: 0 12px;
-    position: fixed;
-    bottom: var(--nav-h);
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    max-width: var(--app-max);
-    z-index: 19;
-    overflow: hidden;
-  }
-
-  .promo-banner b { font-weight: 800; }
-  .promo-banner::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: -90px;
-    width: 70px;
-    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .6), transparent);
-    animation: promo-shine 4.8s ease-in-out infinite;
-    pointer-events: none;
-  }
-  @keyframes promo-shine {
-    0%, 55% { left: -90px; }
-    100%    { left: calc(100% + 20px); }
-  }
-
   /* Floating back-to-top: appears on scrolling down, hides on scrolling back up */
   .back-to-top {
     position: fixed;
@@ -1523,7 +1485,6 @@
   .betslip-view::-webkit-scrollbar { display: none; }
 
   .betslip-view[hidden] { display: none; }
-  .betslip-open .promo-banner { display: none; }
 
   /* ---------- Install banner ---------- */
   .install-banner {
@@ -2285,9 +2246,6 @@
 
   <!-- Site footer under the settled list -->
   <div class="bets-foot" id="betsFoot" hidden></div>
-
-  <!-- Promo banner -->
-  <div class="promo-banner">Add legs for up to a <b>1250%</b> Win Bonus.</div>
 
   <!-- Betslip view -->
   <div class="betslip-view" id="betslipView" hidden>
@@ -3340,7 +3298,6 @@
 
   /* Eight-bar loading spinner, flashed on taps and view changes. */
   const pageLoader = document.getElementById("pageLoader");
-  const promoBanner = document.querySelector(".promo-banner");
   const navBar = document.querySelector(".bottom-nav");
   let pageLoaderTimer = null;
   let pageLoaderFade = null;
@@ -3353,9 +3310,7 @@
       ? topStack.getBoundingClientRect().bottom
       : Math.max(topStack.getBoundingClientRect().bottom, betTabs.getBoundingClientRect().bottom);
     pageLoader.style.top = (betslipOpen ? 0 : loaderTop) + "px";
-    pageLoader.style.bottom = (getComputedStyle(promoBanner).display !== "none"
-      ? window.innerHeight - promoBanner.getBoundingClientRect().top
-      : navBar.getBoundingClientRect().height) + "px";
+    pageLoader.style.bottom = navBar.getBoundingClientRect().height + "px";
     pageLoader.classList.toggle("center", ticketOpen);
     pageLoader.hidden = false;
     pageLoader.classList.add("show");
@@ -3443,11 +3398,8 @@
   let shareHideTimer = null;
 
   const positionShare = () => {
-    const promoOn = getComputedStyle(promoBanner).display !== "none";
     shareModal.style.top = topStack.getBoundingClientRect().bottom + "px";
-    shareModal.style.bottom = (promoOn
-      ? window.innerHeight - promoBanner.getBoundingClientRect().top
-      : navBar.getBoundingClientRect().height) + "px";
+    shareModal.style.bottom = navBar.getBoundingClientRect().height + "px";
   };
 
   const openShare = () => {
