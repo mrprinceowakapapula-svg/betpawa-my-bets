@@ -10,6 +10,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="betPawa">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
   :root {
@@ -1492,6 +1493,45 @@
   .betslip-view[hidden] { display: none; }
   .betslip-open .promo-banner { display: none; }
 
+  /* ---------- Install banner ---------- */
+  .install-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 12px 4px;
+    padding: 10px 10px 10px 12px;
+    border-radius: 12px;
+    background: #252a2d;
+    color: #fff;
+    font-size: clamp(11.5px, 3vw, 12.5px);
+    line-height: 1.35;
+  }
+  .install-banner[hidden] { display: none; }
+  .install-banner svg { flex: none; }
+  .install-banner .ib-txt { flex: 1; }
+  .install-banner .ib-btn {
+    flex: none;
+    border: 0;
+    border-radius: 999px;
+    padding: 7px 14px;
+    background: var(--lime-bright);
+    color: #1f3d00;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .install-banner .ib-btn[hidden] { display: none; }
+  .install-banner .ib-close {
+    flex: none;
+    display: flex;
+    border: 0;
+    background: none;
+    padding: 2px;
+    color: rgba(255, 255, 255, .65);
+    cursor: pointer;
+  }
+  .betslip-open .install-banner { display: none; }
+
   .bs-head {
     display: flex;
     align-items: center;
@@ -2078,6 +2118,16 @@
     <button class="bet-tab active" data-tab="open">Open<span class="tab-count" id="openCount"></span></button>
     <button class="bet-tab" data-tab="settle">Settled</button>
     <button class="bet-tab" data-tab="virtuals">Virtuals</button>
+  </div>
+
+  <!-- Install banner (shown only when the app can be installed) -->
+  <div class="install-banner" id="installBanner" hidden>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--lime-bright)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 19.5h16"/></svg>
+    <span class="ib-txt" id="installTxt">Install the betPawa app for quick access and offline bets.</span>
+    <button class="ib-btn" id="installBtn" type="button" hidden>INSTALL</button>
+    <button class="ib-close" id="installClose" type="button" aria-label="Dismiss install banner">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
   </div>
 
   <!-- Hide lost betslips -->
@@ -3601,6 +3651,57 @@
     backToTop.classList.remove("show");
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
+
+  const installBanner = document.getElementById("installBanner");
+  const installTxt = document.getElementById("installTxt");
+  const installBtn = document.getElementById("installBtn");
+  const installClose = document.getElementById("installClose");
+  let installPrompt = null;
+  const isStandalone = () =>
+    window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  let installDismissed = false;
+  try { installDismissed = localStorage.getItem("betpawa-install-dismissed") === "1"; } catch (e) {}
+
+  if (installBanner && !isStandalone() && !installDismissed) {
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      installPrompt = e;
+      installBtn.hidden = false;
+      installBanner.hidden = false;
+    });
+
+    installBtn.addEventListener("click", async () => {
+      if (!installPrompt) return;
+      installPrompt.prompt();
+      const choice = await installPrompt.userChoice;
+      installPrompt = null;
+      if (choice.outcome === "accepted") {
+        installBanner.hidden = true;
+      } else {
+        installBtn.hidden = true;
+        installTxt.textContent = "You can install any time from your browser menu: ⋮ → Add to Home screen.";
+      }
+    });
+
+    window.addEventListener("appinstalled", () => {
+      installPrompt = null;
+      installBanner.hidden = true;
+    });
+
+    installClose.addEventListener("click", () => {
+      installBanner.hidden = true;
+      try { localStorage.setItem("betpawa-install-dismissed", "1"); } catch (e) {}
+    });
+
+    const ua = navigator.userAgent;
+    const isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isSafari = /safari/i.test(ua) && !/chrome|crios|fxios|edgios/i.test(ua);
+    if (isIOS && isSafari) {
+      installTxt.textContent = "Add betPawa to your home screen: tap Share, then \u201cAdd to Home Screen\u201d.";
+      installBtn.hidden = true;
+      installBanner.hidden = false;
+    }
+  }
 
   if ("serviceWorker" in navigator) {
     const hadController = !!navigator.serviceWorker.controller;
