@@ -1,0 +1,72 @@
+const CACHE = "betpawa-bets-v164";
+const SHELL = [
+  "/my-bets.html",
+  "/manifest.webmanifest",
+  "/icon-192.png",
+  "/icon-512.png",
+  "/apple-touch-icon.png",
+  "/favicon-32.png",
+  "/bp-logo.png",
+  "/bp-logo-light.png",
+  "/bp-logo-dark.png",
+  "/empty-bets.png",
+  "/trophy.png",
+  "/trophy-silver.png",
+  "/mini-trophy.png",
+  "/ribbon-strip-v44.png",
+  "/ribbon-strip-30.png",
+  "/hero-art.png",
+  "/hero-art-30.png",
+  "/win-notice-art.png",
+  "/win-notice-art-30.png",
+  "/betpawa-foot.png",
+  "/fuba.png",
+  "/mtn-momo.png",
+  "/airtel-money.png",
+  "/uganda-flag.png"
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE)
+      .then((cache) => cache.addAll(SHELL))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+
+  if (req.mode === "navigate") {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put("/my-bets.html", copy));
+          return res;
+        })
+        .catch(() => caches.match("/my-bets.html"))
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(req).then((hit) => {
+      if (hit) return hit;
+      return fetch(req).then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE).then((cache) => cache.put(req, copy));
+        return res;
+      });
+    })
+  );
+});
