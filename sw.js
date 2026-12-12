@@ -1,4 +1,4 @@
-const CACHE = "betpawa-bets-v171";
+const CACHE = "betpawa-bets-v172";
 const SHELL = [
   "/my-bets.html",
   "/manifest.webmanifest",
@@ -24,7 +24,17 @@ const SHELL = [
   "/fuba.png",
   "/mtn-momo.png",
   "/airtel-money.png",
-  "/uganda-flag.png"
+  "/uganda-flag.png",
+  "/nav-menu.png",
+  "/nav-menu-on.png",
+  "/nav-sports.png",
+  "/nav-sports-on.png",
+  "/nav-betslip.png",
+  "/nav-betslip-on.png",
+  "/nav-mybets.png",
+  "/nav-mybets-on.png",
+  "/nav-account.png",
+  "/nav-account-on.png"
 ];
 
 self.addEventListener("install", (event) => {
