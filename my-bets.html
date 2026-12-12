@@ -221,6 +221,89 @@
 
   .sport-nav .tab svg { width: clamp(17px, 4.36vw, 18px); height: clamp(17px, 4.36vw, 18px); stroke-width: 1.9; }
 
+  /* pulsing dot on the LIVE tab */
+  .sport-nav .tab.live::after {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ff3b4a;
+    box-shadow: 0 0 7px rgba(255, 59, 74, .85);
+    animation: live-dot 1.4s ease-in-out infinite;
+  }
+
+  /* ---------- Live scores ticker ---------- */
+  .live-ticker {
+    display: flex;
+    align-items: center;
+    height: clamp(26px, 6.9vw, 30px);
+    background: #1c2123;
+    border-top: 1px solid rgba(255, 255, 255, .07);
+    overflow: hidden;
+  }
+  .lt-chip {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: 100%;
+    padding: 0 9px 0 10px;
+    background: #d3273e;
+    color: #fff;
+    font-size: clamp(9.5px, 2.5vw, 10.5px);
+    font-weight: 800;
+    letter-spacing: .7px;
+    z-index: 2;
+  }
+  .lt-chip::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #fff;
+    animation: live-dot 1.4s ease-in-out infinite;
+  }
+  .live-ticker-viewport { flex: 1; overflow: hidden; }
+  .live-ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker-scroll 26s linear infinite;
+    will-change: transform;
+  }
+  .lt-half {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    padding-right: 26px;
+    flex: none;
+  }
+  .lt-item {
+    color: #c3c9cc;
+    font-size: clamp(10px, 2.6vw, 11px);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .lt-item b { color: #fff; font-weight: 800; }
+  .lt-score { color: var(--lime-bright); font-weight: 800; }
+  .lt-min { color: var(--lime-bright); font-weight: 800; margin-left: 5px; }
+
+  @keyframes ticker-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @keyframes live-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: .25; transform: scale(.65); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .live-ticker-track,
+    .lt-chip::before,
+    .sport-nav .tab.live::after,
+    .status-pill.open::before,
+    .bets-list > .bet-card { animation: none !important; }
+    .promo-banner::after { display: none; }
+  }
+
   .nav-more {
     background: #2f3437;
     border: none;
@@ -410,6 +493,17 @@
   /* decorative golden ribbon streamers on won cards */
   .bet-card { position: relative; }
 
+  @keyframes card-in {
+    from { opacity: 0; transform: translateY(10px) scale(.985); }
+    to   { opacity: 1; transform: none; }
+  }
+  .bets-list > .bet-card { animation: card-in .45s cubic-bezier(.2, .7, .3, 1) both; }
+  .bets-list > .bet-card:nth-child(2) { animation-delay: .05s; }
+  .bets-list > .bet-card:nth-child(3) { animation-delay: .1s; }
+  .bets-list > .bet-card:nth-child(4) { animation-delay: .14s; }
+  .bets-list > .bet-card:nth-child(5) { animation-delay: .18s; }
+  .bets-list > .bet-card:nth-child(n+6) { animation-delay: .22s; }
+
   .ribbons {
     position: absolute;
     top: 0;
@@ -472,7 +566,19 @@
 
   .status-pill.lost { background: var(--red); }
   .status-pill.won  { background: var(--lime-bright); color: #163806; }
-  .status-pill.open { background: #55595c; }
+  .status-pill.open { background: #55595c; padding-left: 20px; position: relative; }
+  .status-pill.open::before {
+    content: "";
+    position: absolute;
+    left: 9px;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    margin-top: -2.5px;
+    border-radius: 50%;
+    background: var(--lime-bright);
+    animation: live-dot 1.4s ease-in-out infinite;
+  }
 
   .empty-state {
     text-align: center;
@@ -1382,9 +1488,25 @@
     width: 100%;
     max-width: var(--app-max);
     z-index: 19;
+    overflow: hidden;
   }
 
   .promo-banner b { font-weight: 800; }
+  .promo-banner::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -90px;
+    width: 70px;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .6), transparent);
+    animation: promo-shine 4.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes promo-shine {
+    0%, 55% { left: -90px; }
+    100%    { left: calc(100% + 20px); }
+  }
 
   /* Floating back-to-top: appears on scrolling down, hides on scrolling back up */
   .back-to-top {
@@ -1946,6 +2068,106 @@
   }
   .wnotice.show .wn-sheet { transform: none; }
 
+  /* ---------- Account sheet ---------- */
+  body.acct-open { overflow: hidden; }
+  .acct-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .acct-modal[hidden] { display: none; }
+  .acct-scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .42);
+    opacity: 0;
+    transition: opacity .2s ease;
+  }
+  .acct-modal.show .acct-scrim { opacity: 1; }
+  .acct-sheet {
+    position: relative;
+    width: min(100%, var(--app-max));
+    background: #fff;
+    border-radius: 16px 16px 0 0;
+    padding: 14px 14px calc(18px + env(safe-area-inset-bottom));
+    box-shadow: 0 -12px 34px rgba(0, 0, 0, .25);
+    transform: translateY(100%);
+    transition: transform .22s ease;
+  }
+  .acct-modal.show .acct-sheet { transform: none; }
+  .acct-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2px 12px;
+  }
+  .acct-title {
+    font-size: clamp(15px, 4vw, 16.5px);
+    font-weight: 800;
+    color: var(--text-dark);
+  }
+  .acct-close {
+    border: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--grey-bg);
+    color: #55595c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .acct-install {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: #252a2d;
+    color: #fff;
+    border-radius: 13px;
+    padding: 13px;
+  }
+  .acct-install svg { flex: none; }
+  .acct-install .ai-txt { flex: 1; min-width: 0; }
+  .ai-title {
+    font-size: clamp(12.5px, 3.2vw, 13.5px);
+    font-weight: 800;
+  }
+  .ai-sub {
+    margin-top: 2px;
+    color: #b9bfc2;
+    font-size: clamp(10.5px, 2.8vw, 11.5px);
+    line-height: 1.35;
+  }
+  .ai-btn {
+    flex: none;
+    border: 0;
+    border-radius: 999px;
+    padding: 8px 14px;
+    background: var(--lime-bright);
+    color: #1f3d00;
+    font: inherit;
+    font-weight: 800;
+    font-size: clamp(10.5px, 2.9vw, 11.5px);
+    cursor: pointer;
+  }
+  .ai-btn[hidden] { display: none; }
+  .acct-hint {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f2f5ef;
+    border: 1px solid #e2e8da;
+    color: #3c4536;
+    font-size: clamp(11px, 2.9vw, 12px);
+    line-height: 1.45;
+  }
+  .acct-hint[hidden] { display: none; }
+
   .wn-art {
     position: absolute;
     left: 50%; top: calc(-147 * var(--k));
@@ -2092,7 +2314,7 @@
       <svg viewBox="0 0 24 24" fill="none"><path fill="currentColor" d="M21 12C21 11.2995 20.917 10.6183 20.7656 9.96387C20.2213 10.1192 19.5843 10.3378 18.9795 10.5605C18.5601 10.715 18.1755 10.8636 17.8789 10.9814C17.7771 12.6507 17.3172 14.0284 16.8574 15.0205C16.632 15.5069 16.4039 15.9025 16.2168 16.1992C16.3984 16.4586 16.6293 16.7868 16.8838 17.1367C17.2697 17.6673 17.6878 18.2176 18.0518 18.6611C19.8628 17.0148 21 14.6403 21 12ZM8.55176 18.3047C8.21664 18.7753 7.82954 19.3042 7.46875 19.7744C8.7999 20.5519 10.3472 21 12 21C13.6094 21 15.1186 20.575 16.4258 19.835C16.0306 19.3479 15.6177 18.7963 15.2666 18.3135C14.9902 17.9335 14.7404 17.5794 14.5498 17.3066C13.1051 17.5515 11.7192 17.5395 10.6621 17.46C10.0944 17.4172 9.61342 17.3532 9.25781 17.2979C9.06927 17.5701 8.82269 17.9242 8.55176 18.3047ZM11.8506 7.83203C11.558 7.97981 11.1445 8.20076 10.6719 8.49023C9.80692 9.02005 8.7777 9.75891 7.91699 10.6689C7.92 10.7153 7.92249 10.7657 7.92676 10.8193C7.95403 11.1623 8.00871 11.6441 8.11816 12.1914C8.32076 13.2044 8.69531 14.3601 9.36035 15.2881C9.40103 15.2951 9.44499 15.3039 9.49219 15.3115C9.80808 15.3625 10.264 15.4236 10.8125 15.4648C11.8241 15.541 13.1176 15.5416 14.418 15.2959C14.4309 15.2766 14.446 15.2576 14.46 15.2363C14.6153 14.9993 14.8287 14.642 15.043 14.1797C15.4339 13.3361 15.8224 12.156 15.8887 10.7256C15.8717 10.7087 15.8549 10.6916 15.8379 10.6748C15.6125 10.4524 15.2872 10.1383 14.874 9.78418C14.1249 9.14209 13.1051 8.38467 11.9053 7.80469C11.8877 7.81348 11.8692 7.82263 11.8506 7.83203ZM15.9072 10.1934C15.9019 10.2364 15.9004 10.2728 15.9004 10.2998C15.9004 10.2639 15.9035 10.2285 15.9072 10.1934ZM16.0312 9.80762C16.0226 9.82345 16.0134 9.83869 16.0059 9.85449C16.0138 9.83856 16.0225 9.82309 16.0312 9.80762ZM16.3711 9.45117C16.2382 9.53104 16.1434 9.63202 16.0742 9.73633C16.1516 9.62298 16.2521 9.52528 16.3711 9.45117ZM16.4727 9.39746C16.452 9.40694 16.4323 9.41739 16.4131 9.42773C16.4325 9.41691 16.4524 9.40705 16.4727 9.39746ZM12.9004 6.0625C14.2535 6.73419 15.3738 7.57825 16.1758 8.26562C16.5655 8.5997 16.8829 8.90179 17.1191 9.13184C17.4303 9.00808 17.8391 8.84894 18.2881 8.68359C18.8399 8.48037 19.488 8.25441 20.1006 8.0752C18.7668 5.32743 16.0769 3.36046 12.9004 3.04492V6.0625ZM10.9004 3.06934C7.82484 3.4441 5.22849 5.36776 3.91699 8.03906C4.49963 8.2337 5.11948 8.47152 5.64844 8.68457C6.0262 8.83672 6.37277 8.98403 6.65039 9.10254C7.63358 8.10852 8.73838 7.33 9.62793 6.78516C10.1296 6.47789 10.5723 6.23932 10.9004 6.07227V3.06934ZM3 12C3 14.5986 4.10198 16.9392 5.86328 18.582C6.19571 18.1495 6.57322 17.6355 6.92285 17.1445C7.16864 16.7994 7.39321 16.475 7.57227 16.2168C6.77879 15.0142 6.37134 13.6544 6.15723 12.584C6.0292 11.9439 5.96473 11.3814 5.93262 10.9775C5.93241 10.9749 5.93185 10.9723 5.93164 10.9697C5.65373 10.8507 5.29448 10.6984 4.90137 10.54C4.34586 10.3163 3.75484 10.0949 3.24219 9.9248C3.0849 10.5911 3 11.2856 3 12ZM23 12C23 18.0751 18.0751 23 12 23C5.92487 23 1 18.0751 1 12C1 5.9934 5.81446 1.11524 11.7949 1.00586C11.8295 1.00225 11.8649 1 11.9004 1C11.9118 1 11.9232 1.00157 11.9346 1.00195C11.9564 1.00183 11.9782 1 12 1C16.8109 1 20.8979 4.08929 22.3916 8.3916C22.4058 8.42569 22.4173 8.46099 22.4277 8.49707C22.7973 9.59759 23 10.775 23 12Z"/></svg>
       SPORTS
     </div>
-    <div class="tab">
+    <div class="tab live">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
       LIVE
     </div>
@@ -2110,6 +2332,14 @@
     </button>
 
     <div class="more-panel" id="morePanel" hidden></div>
+  </div>
+
+  <!-- Live scores ticker -->
+  <div class="live-ticker" aria-hidden="true">
+    <span class="lt-chip">LIVE</span>
+    <div class="live-ticker-viewport">
+      <div class="live-ticker-track" id="ltTrack"></div>
+    </div>
   </div>
   </div>
 
@@ -2359,6 +2589,28 @@
       </div>
     </div>
     <div class="share-toast" id="shareToast" role="status" hidden>Link copied</div>
+  </div>
+
+  <!-- Account sheet -->
+  <div class="acct-modal" id="acctModal" hidden>
+    <div class="acct-scrim" data-acct-close></div>
+    <div class="acct-sheet" role="dialog" aria-modal="true" aria-label="Account">
+      <div class="acct-head">
+        <span class="acct-title">Account</span>
+        <button class="acct-close" type="button" data-acct-close aria-label="Close account">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="acct-install">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--lime-bright)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 19.5h16"/></svg>
+        <div class="ai-txt">
+          <div class="ai-title">Install the betPawa app</div>
+          <div class="ai-sub" id="acctInstallSub">Install for quick access and offline bets.</div>
+        </div>
+        <button class="ai-btn" id="acctInstallBtn" type="button">INSTALL</button>
+      </div>
+      <div class="acct-hint" id="acctInstallHint" hidden></div>
+    </div>
   </div>
 
   <!-- Floating back-to-top pill -->
@@ -3532,6 +3784,7 @@
       closeTicket();
       if (item.dataset.nav === "betslip") openBetslip();
       else if (item.dataset.nav === "mybets") closeBetslip(fromTicket);
+      else if (item.dataset.nav === "account") openAccount();
     });
   });
 
@@ -3652,6 +3905,26 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
+  const ltTrack = document.getElementById("ltTrack");
+  if (ltTrack) {
+    const ltMatches = [
+      ["KCCA FC", "1 - 0", "Express FC", 67],
+      ["Arsenal FC", "2 - 1", "Chelsea FC", 72],
+      ["Real Madrid", "0 - 0", "Sevilla FC", 51],
+    ];
+    const ltItem = ([home, score, away, min]) =>
+      `<span class="lt-item"><b>${home}</b> <span class="lt-score">${score}</span> <b>${away}</b><span class="lt-min" data-m="${min}">${min}\u2032</span></span>`;
+    const ltHalf = `<span class="lt-half">${ltMatches.map(ltItem).join("")}</span>`;
+    ltTrack.innerHTML = ltHalf + ltHalf;
+    setInterval(() => {
+      ltTrack.querySelectorAll(".lt-min").forEach((el) => {
+        const m = parseInt(el.dataset.m, 10) + 1;
+        el.dataset.m = m;
+        el.textContent = (m > 90 ? "90+" : m) + "\u2032";
+      });
+    }, 45000);
+  }
+
   const installBanner = document.getElementById("installBanner");
   const installTxt = document.getElementById("installTxt");
   const installBtn = document.getElementById("installBtn");
@@ -3661,31 +3934,112 @@
     window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
   let installDismissed = false;
   try { installDismissed = localStorage.getItem("betpawa-install-dismissed") === "1"; } catch (e) {}
+  const canOfferBanner = () => installBanner && !isStandalone() && !installDismissed;
 
-  if (installBanner && !isStandalone() && !installDismissed) {
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      installPrompt = e;
-      installBtn.hidden = false;
-      installBanner.hidden = false;
+  const ua = navigator.userAgent;
+  const isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isSafari = /safari/i.test(ua) && !/chrome|crios|fxios|edgios/i.test(ua);
+  const isAndroid = /android/i.test(ua);
+  const manualInstallHint = () => {
+    if (isIOS) return "On iPhone or iPad: tap the Share icon, then \u201cAdd to Home Screen\u201d.";
+    if (isAndroid) return "Open Chrome\u2019s \u22ee menu and tap \u201cAdd to Home screen\u201d or \u201cInstall app\u201d.";
+    return "Open your browser menu and choose \u201cInstall app\u201d or \u201cAdd to Home screen\u201d.";
+  };
+
+  /* Account sheet */
+  const acctModal = document.getElementById("acctModal");
+  const acctInstallBtn = document.getElementById("acctInstallBtn");
+  const acctInstallSub = document.getElementById("acctInstallSub");
+  const acctInstallHint = document.getElementById("acctInstallHint");
+
+  const syncAcctInstall = () => {
+    if (!acctInstallBtn) return;
+    if (isStandalone()) {
+      acctInstallSub.textContent = "You\u2019re using the installed app.";
+      acctInstallBtn.hidden = true;
+      acctInstallHint.hidden = true;
+      return;
+    }
+    acctInstallBtn.hidden = false;
+    acctInstallSub.textContent = installPrompt
+      ? "One tap and betPawa lives on your home screen."
+      : "Install for quick access and offline bets.";
+  };
+
+  const openAccount = () => {
+    if (!acctModal) return;
+    if (document.body.classList.contains("betslip-open")) closeBetslip(true);
+    setNav("account");
+    acctInstallHint.hidden = true;
+    syncAcctInstall();
+    acctModal.hidden = false;
+    void acctModal.offsetWidth;
+    acctModal.classList.add("show");
+    document.body.classList.add("acct-open");
+  };
+
+  const closeAccount = () => {
+    if (!acctModal || acctModal.hidden) return;
+    acctModal.classList.remove("show");
+    document.body.classList.remove("acct-open");
+    setNav("mybets");
+    setTimeout(() => {
+      if (!acctModal.classList.contains("show")) acctModal.hidden = true;
+    }, 220);
+  };
+
+  if (acctModal) {
+    acctModal.querySelectorAll("[data-acct-close]").forEach((el) => el.addEventListener("click", closeAccount));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !acctModal.hidden) closeAccount();
     });
+    acctInstallBtn.addEventListener("click", async () => {
+      if (!installPrompt) {
+        acctInstallHint.textContent = manualInstallHint();
+        acctInstallHint.hidden = false;
+        return;
+      }
+      installPrompt.prompt();
+      const choice = await installPrompt.userChoice;
+      installPrompt = null;
+      syncAcctInstall();
+      if (choice.outcome === "accepted") {
+        if (installBanner) installBanner.hidden = true;
+        closeAccount();
+      } else {
+        acctInstallHint.textContent = manualInstallHint();
+        acctInstallHint.hidden = false;
+      }
+    });
+  }
 
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    installPrompt = e;
+    if (installBtn) installBtn.hidden = false;
+    if (canOfferBanner()) installBanner.hidden = false;
+    syncAcctInstall();
+  });
+
+  window.addEventListener("appinstalled", () => {
+    installPrompt = null;
+    if (installBanner) installBanner.hidden = true;
+    syncAcctInstall();
+  });
+
+  if (canOfferBanner()) {
     installBtn.addEventListener("click", async () => {
       if (!installPrompt) return;
       installPrompt.prompt();
       const choice = await installPrompt.userChoice;
       installPrompt = null;
+      syncAcctInstall();
       if (choice.outcome === "accepted") {
         installBanner.hidden = true;
       } else {
         installBtn.hidden = true;
-        installTxt.textContent = "You can install any time from your browser menu: ⋮ → Add to Home screen.";
+        installTxt.textContent = "You can install any time from your browser menu: \u22ee \u2192 Add to Home screen.";
       }
-    });
-
-    window.addEventListener("appinstalled", () => {
-      installPrompt = null;
-      installBanner.hidden = true;
     });
 
     installClose.addEventListener("click", () => {
@@ -3693,9 +4047,6 @@
       try { localStorage.setItem("betpawa-install-dismissed", "1"); } catch (e) {}
     });
 
-    const ua = navigator.userAgent;
-    const isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    const isSafari = /safari/i.test(ua) && !/chrome|crios|fxios|edgios/i.test(ua);
     if (isIOS && isSafari) {
       installTxt.textContent = "Add betPawa to your home screen: tap Share, then \u201cAdd to Home Screen\u201d.";
       installBtn.hidden = true;
