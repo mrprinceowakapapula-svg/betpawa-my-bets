@@ -232,72 +232,11 @@
     animation: live-dot 1.4s ease-in-out infinite;
   }
 
-  /* ---------- Live scores ticker ---------- */
-  .live-ticker {
-    display: flex;
-    align-items: center;
-    height: clamp(26px, 6.9vw, 30px);
-    background: #1c2123;
-    border-top: 1px solid rgba(255, 255, 255, .07);
-    overflow: hidden;
-  }
-  .lt-chip {
-    flex: none;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    height: 100%;
-    padding: 0 9px 0 10px;
-    background: #d3273e;
-    color: #fff;
-    font-size: clamp(9.5px, 2.5vw, 10.5px);
-    font-weight: 800;
-    letter-spacing: .7px;
-    z-index: 2;
-  }
-  .lt-chip::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #fff;
-    animation: live-dot 1.4s ease-in-out infinite;
-  }
-  .live-ticker-viewport { flex: 1; overflow: hidden; }
-  .live-ticker-track {
-    display: flex;
-    width: max-content;
-    animation: ticker-scroll 26s linear infinite;
-    will-change: transform;
-  }
-  .lt-half {
-    display: flex;
-    align-items: center;
-    gap: 26px;
-    padding-right: 26px;
-    flex: none;
-  }
-  .lt-item {
-    color: #c3c9cc;
-    font-size: clamp(10px, 2.6vw, 11px);
-    font-weight: 600;
-    white-space: nowrap;
-  }
-  .lt-item b { color: #fff; font-weight: 800; }
-  .lt-score { color: var(--lime-bright); font-weight: 800; }
-  .lt-min { color: var(--lime-bright); font-weight: 800; margin-left: 5px; }
-
-  @keyframes ticker-scroll {
-    from { transform: translateX(0); }
-    to   { transform: translateX(-50%); }
-  }
   @keyframes live-dot {
     0%, 100% { opacity: 1; transform: scale(1); }
     50%      { opacity: .25; transform: scale(.65); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .live-ticker-track,
-    .lt-chip::before,
     .sport-nav .tab.live::after,
     .status-pill.open::before,
     .bets-list > .bet-card { animation: none !important; }
@@ -2333,14 +2272,6 @@
 
     <div class="more-panel" id="morePanel" hidden></div>
   </div>
-
-  <!-- Live scores ticker -->
-  <div class="live-ticker" aria-hidden="true">
-    <span class="lt-chip">LIVE</span>
-    <div class="live-ticker-viewport">
-      <div class="live-ticker-track" id="ltTrack"></div>
-    </div>
-  </div>
   </div>
 
   <!-- Bets filter tabs -->
@@ -3904,26 +3835,6 @@
     backToTop.classList.remove("show");
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
-
-  const ltTrack = document.getElementById("ltTrack");
-  if (ltTrack) {
-    const ltMatches = [
-      ["KCCA FC", "1 - 0", "Express FC", 67],
-      ["Arsenal FC", "2 - 1", "Chelsea FC", 72],
-      ["Real Madrid", "0 - 0", "Sevilla FC", 51],
-    ];
-    const ltItem = ([home, score, away, min]) =>
-      `<span class="lt-item"><b>${home}</b> <span class="lt-score">${score}</span> <b>${away}</b><span class="lt-min" data-m="${min}">${min}\u2032</span></span>`;
-    const ltHalf = `<span class="lt-half">${ltMatches.map(ltItem).join("")}</span>`;
-    ltTrack.innerHTML = ltHalf + ltHalf;
-    setInterval(() => {
-      ltTrack.querySelectorAll(".lt-min").forEach((el) => {
-        const m = parseInt(el.dataset.m, 10) + 1;
-        el.dataset.m = m;
-        el.textContent = (m > 90 ? "90+" : m) + "\u2032";
-      });
-    }, 45000);
-  }
 
   const installBanner = document.getElementById("installBanner");
   const installTxt = document.getElementById("installTxt");
