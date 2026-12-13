@@ -1892,14 +1892,13 @@
     position: relative;
     width: 29px;
     height: 29px;
+    animation: pg-turn .8s linear infinite;
   }
 
   .pg-spinner span {
     position: absolute;
     inset: 0;
     transform: rotate(calc(var(--i) * -45deg));
-    animation: pg-fade .8s linear infinite;
-    animation-delay: calc(var(--i) * -.1s);
   }
 
   .pg-spinner span::before {
@@ -1912,6 +1911,7 @@
     margin-left: -1.6px;
     border-radius: 1.6px;
     background: #23272a;
+    opacity: calc(1 - var(--i) * .1);
   }
 
   #pageLoader.center {
@@ -1919,9 +1919,11 @@
     padding-top: 0;
   }
 
-  @keyframes pg-fade {
-    0% { opacity: 1; }
-    100% { opacity: .35; }
+  /* The whole fan orbits; the fixed per-bar fade makes each bar chase the
+     darker one ahead of it. */
+  @keyframes pg-turn {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
   }
 
   /* ═══════════════════════════════════════════════════════════════════
