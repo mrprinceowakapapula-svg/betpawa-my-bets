@@ -28,6 +28,7 @@
     --safe-bot: env(safe-area-inset-bottom, 0px);
     --nav-base: clamp(54px, 14.4vw, 60px);
     --nav-h: calc(var(--nav-base) + var(--safe-bot));
+    --promo-h: 23px;
     --app-max: 100%;
   }
 
@@ -632,6 +633,7 @@
     scrollbar-width: none;
     display: flex;
     flex-direction: column;
+    padding-bottom: var(--promo-h);
   }
 
   .ticket-view::-webkit-scrollbar { display: none; }
@@ -1506,9 +1508,9 @@
     background: var(--lime-bright);
     color: #1f3d00;
     font-weight: 400;
-    font-size: clamp(10.6px, 2.78vw, 11.2px);
+    font-size: clamp(11px, 2.9vw, 11.8px);
     letter-spacing: .1px;
-    line-height: 19px;
+    line-height: var(--promo-h);
     text-align: left;
     padding: 0 12px;
     position: fixed;
@@ -1524,7 +1526,6 @@
   .promo-banner b { font-weight: 800; }
 
   .betslip-open .promo-banner { display: none; }
-  .ticket-open .promo-banner { display: none; }
 
   /* ---------- Install banner ---------- */
   .install-banner {
