@@ -1,4 +1,4 @@
-const CACHE = "betpawa-bets-v181";
+const CACHE = "betpawa-bets-v182";
 const SHELL = [
   "/my-bets.html",
   "/manifest.webmanifest",
@@ -59,7 +59,7 @@ self.addEventListener("fetch", (event) => {
 
   if (req.mode === "navigate") {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: "no-store" })
         .then((res) => {
           const copy = res.clone();
           caches.open(CACHE).then((cache) => cache.put("/my-bets.html", copy));
