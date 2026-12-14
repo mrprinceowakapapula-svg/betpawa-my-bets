@@ -2598,7 +2598,7 @@
        --------------------------------------------------------------------- */
     bets: [
       {
-        type: "Multibet", legs: 4, status: "won", date: "12:18 pm, Sun 13/12/2026", id: "14299746960", odds: "29.81", stake: "150000.00", potential: "4323868.86", bonus: "223693.44", payout: "4697562.30",
+        type: "Multibet", legs: 4, status: "won", big: true, date: "12:18 pm, Sun 13/12/2026", id: "14299746960", odds: "29.81", stake: "150000.00", potential: "4323868.86", bonus: "223693.44", payout: "4697562.30",
         placed: "Sun 13/12/2026 at 12:18 pm",
         selections: [
           { teams: "1461 Trabzon FK - Beyoglu Yeni Carsi", pick: "Double Chance and Both Teams To Score | Full Time - X2 - Yes", odds: "2.12", time: "1:00 pm, Sun 13/12", league: "2. Lig", won: true, score: "1-3" },
@@ -3189,7 +3189,7 @@
     </div>`;
 
   const betCard = (b) => {
-    const bigWin = b.status === "won" && (parseFloat(b.odds) || 0) >= CONFIG.bigWinOdds;
+    const bigWin = b.status === "won" && (b.big || (parseFloat(b.odds) || 0) >= CONFIG.bigWinOdds);
     return `
     <div class="bet-card ${b.status}${b.selections ? " tappable" : ""}" data-id="${b.id}">
       ${b.status === "won" ? (bigWin ? ribbonSilverSVG : ribbonSVG) : ""}
@@ -3369,7 +3369,7 @@
     const won = b.status === "won";
     const stake = parseFloat(b.stake) || 0;
     const odds = parseFloat(b.odds) || 0;
-    const big = won && odds >= CONFIG.bigWinOdds;
+    const big = won && (b.big || odds >= CONFIG.bigWinOdds);
     const gross = stake * odds;
     const bonus = b.bonus != null ? parseFloat(b.bonus) : (won ? gross * TICKET_BONUS_RATE : 0);
     // betPawa drops the WIN BONUS row only when the bonus rounds to nothing
@@ -3527,7 +3527,7 @@
     if (!b) return;
     wnAmount.textContent = `${CUR} ${fmt(parseFloat(b.payout))}`;
     wnOdds.textContent = `With ${b.odds} Odds`;
-    const big = (parseFloat(b.odds) || 0) >= CONFIG.bigWinOdds;
+    const big = !!(b.big || (parseFloat(b.odds) || 0) >= CONFIG.bigWinOdds);
     wnSheet.classList.toggle("big", big);
     wnTitle.textContent = big ? "Boss moves!" : "Winning is your game!";
     wnSub.textContent = "You've just won";
@@ -3941,7 +3941,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=182", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
