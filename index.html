@@ -1466,26 +1466,9 @@
     width: 23px;
     height: 23px;
     flex: none;
-    position: relative;
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
-  }
-
-  .nav-badge {
-    position: absolute;
-    top: -4px;
-    right: -5px;
-    min-width: 12.5px;
-    height: 12.5px;
-    padding: 0 2px;
-    border-radius: 7px;
-    background: var(--lime-bright);
-    color: #142c00;
-    font-size: 9px;
-    font-weight: 800;
-    line-height: 12.5px;
-    text-align: center;
   }
 
   .ico-menu { background-image: url(nav-menu.png); }
@@ -2532,7 +2515,7 @@
       Betslip
     </button>
     <button class="nav-item active">
-      <span class="nav-ico ico-mybets" aria-hidden="true"><span class="nav-badge">1</span></span>
+      <span class="nav-ico ico-mybets" aria-hidden="true"></span>
       My bets
     </button>
     <button class="nav-item">
@@ -3958,7 +3941,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=184", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=185", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
