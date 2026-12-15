@@ -2598,6 +2598,16 @@
        --------------------------------------------------------------------- */
     bets: [
       {
+        type: "Multibet", legs: 4, status: "won", date: "5:27 am, Mon 14/12/2026", id: "14309905375", odds: "34.80", stake: "150000.00", potential: "5071000.80", bonus: "261050.04", payout: "5482050.84",
+        placed: "Mon 14/12/2026 at 5:27 am",
+        selections: [
+          { teams: "AL Jazira U23 - Dubai United U23", pick: "Double Chance and Both Teams To Score | Full Time 1X - Yes", odds: "1.80", time: "3:45 pm, Mon 14/12", league: "U23 Pro League", won: true, score: "1-1" },
+          { teams: "AC Chievo Verona - Villa d'Alme Valle Brembana", pick: "1X2 and Over/Under | Full Time - 1 - Over (2.5)", odds: "2.40", time: "4:30 pm, Mon 14/12", league: "Serie D, Girone B", won: true, score: "3-1" },
+          { teams: "Al Sahel - Al Jahra", pick: "1X2 and Over/Under | Full Time - 1 - Over (1.5)", odds: "3.21", time: "7:35 pm, Mon 14/12", league: "Premier League", won: true, score: "2-0" },
+          { teams: "Espanyol Barcelona - RC Celta de Vigo", pick: "Double Chance and Both Teams To Score | Full Time 1X - Yes", odds: "2.51", time: "11:00 pm, Mon 14/12", league: "LaLiga", won: true, score: "1-1" },
+        ],
+      },
+      {
         type: "Multibet", legs: 4, status: "won", big: true, date: "8:40 am, Sun 13/12/2026", id: "14299746960", odds: "29.81", stake: "150000.00", potential: "4323868.86", bonus: "223693.44", payout: "4697562.30",
         placed: "Sun 13/12/2026 at 8:40 am",
         selections: [
@@ -3941,7 +3951,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=186", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=187", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
