@@ -3951,7 +3951,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=187", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=188", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
