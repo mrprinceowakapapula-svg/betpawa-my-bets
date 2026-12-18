@@ -2616,7 +2616,7 @@
         ],
       },
       {
-        type: "Multibet", legs: 4, status: "won", date: "10:35 am, Tue 15/12/2026", id: "14321509746", odds: "29.55", stake: "150000.00", potential: "4282500.00", bonus: "221931.21", payout: "4654431.21",
+        type: "Multibet", legs: 4, status: "won", big: true, date: "10:35 am, Tue 15/12/2026", id: "14321509746", odds: "29.55", stake: "150000.00", potential: "4282500.00", bonus: "221931.21", payout: "4654431.21",
         placed: "Tue 15/12/2026 at 10:35 am",
         selections: [
           { teams: "Kenya Commercial Bank - Kenya Police FC", pick: "Over/Under | Kenya Commercial Bank | Full Time - Over (1.5)", odds: "2.06", time: "3:00 pm, Tue 15/12", league: "Premier League", won: true, score: "2-2" },
@@ -3979,7 +3979,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=195", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=196", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
