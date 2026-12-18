@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Opening bet…</title>
+<script>
+  (function () {
+    var m = location.pathname.match(/^\/s\/([^\/]+)\/?$/);
+    if (m) {
+      location.replace("/my-bets.html?t=" + encodeURIComponent(decodeURIComponent(m[1])));
+    } else {
+      location.replace("/my-bets.html");
+    }
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=/my-bets.html"></noscript>
+</head>
+<body></body>
+</html>

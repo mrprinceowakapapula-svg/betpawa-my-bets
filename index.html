@@ -888,6 +888,27 @@
 
   .tk-share svg { width: 18.45px; height: 18.45px; }
 
+  .tk-open-bp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    height: 37px;
+    margin-top: 10px;
+    border: 1px solid #d7d9db;
+    border-radius: 7px;
+    background: #fff;
+    color: #1c1c1c;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .1px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .tk-open-bp:active { background: #f2f2f2; }
+
   /* ---------- Share your betslip sheet ---------- */
   .share-modal {
     position: fixed;
@@ -3411,7 +3432,7 @@
     }, ms);
   };
 
-  const openTicket = (b) => {
+  const openTicket = (b, shared = false) => {
     activeTicketBet = b;
     const won = b.status === "won";
     const stake = parseFloat(b.stake) || 0;
@@ -3451,6 +3472,7 @@
           <div class="tk-row total"><span>${TEXT.payout}</span><span class="tk-value"><span class="tk-ugx">${CUR}</span>${fmt(payout)}</span></div>` : ""}
       </div>
       ${won ? `<button class="tk-share" type="button">${SHARE_SVG}${TEXT.share}</button>` : ""}
+      ${shared ? `<a class="tk-open-bp" href="${BETPAWA_URL}" target="_blank" rel="noopener">Open in betPawa</a>` : ""}
       ${selList(b)}
       ${ticketFoot(b)}`;
 
@@ -3484,9 +3506,80 @@
   /* Share your betslip sheet */
   const shareModal = document.getElementById("shareModal");
   const shareToast = document.getElementById("shareToast");
-  const SHARE_URL = "https://betpawa-my-bets.vercel.app";
+  const SHARE_BASE = location.origin;
+  const BETPAWA_URL = "https://www.betpawa.ug/";
+  const SHARE_TTL_MS = 24 * 60 * 60 * 1000;
+  const LINK_SALT = "bp-link-v1";
+  let shareLink = "";
+  let shareLinkReq = 0;
   let shareToastTimer = null;
   let shareHideTimer = null;
+
+  /* One-time ticket links: token = base64(id|expiry|nonce) + short checksum.
+     The link lives 24 h and is consumed on first successful open. */
+  const b64u = (str) => btoa(unescape(encodeURIComponent(str)))
+    .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const unb64u = (str) => decodeURIComponent(escape(atob(str.replace(/-/g, "+").replace(/_/g, "/"))));
+  const linkHash = (str) => {
+    let h = 0x811c9dc5;
+    const full = str + LINK_SALT;
+    for (let i = 0; i < full.length; i++) {
+      h ^= full.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return h.toString(36);
+  };
+  const makeShareToken = (id) => {
+    const exp = Math.floor((Date.now() + SHARE_TTL_MS) / 1000);
+    const nonce = Math.random().toString(36).slice(2, 10);
+    const payload = `${id}|${exp}|${nonce}`;
+    return `${b64u(payload)}.${linkHash(payload)}`;
+  };
+  const parseShareToken = (tok) => {
+    const parts = String(tok || "").split(".");
+    if (parts.length !== 2) return null;
+    let payload;
+    try { payload = unb64u(parts[0]); } catch (e) { return null; }
+    if (linkHash(payload) !== parts[1]) return null;
+    const [id, expRaw] = payload.split("|");
+    const exp = parseInt(expRaw, 10);
+    if (!id || !exp || exp * 1000 < Date.now()) return null;
+    return { id, token: String(tok) };
+  };
+  const shareLinkFor = (b) => (b ? `${SHARE_BASE}/s/${makeShareToken(b.id)}` : `${SHARE_BASE}/`);
+  const shortenShareUrl = (url) => new Promise((resolve) => {
+    const cb = "__bpShort" + Math.random().toString(36).slice(2, 9);
+    const script = document.createElement("script");
+    let settled = false;
+    const done = (val) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+      script.remove();
+      resolve(val || url);
+    };
+    const timer = setTimeout(() => done(url), 4000);
+    window[cb] = (data) => done(data && data.shorturl ? data.shorturl : url);
+    script.onerror = () => done(url);
+    script.src = `https://is.gd/create.php?format=json&callback=${cb}&url=${encodeURIComponent(url)}`;
+    document.head.appendChild(script);
+  });
+  const readShareToken = () => {
+    const m = location.pathname.match(/^\/s\/([^/]+)\/?$/);
+    if (m) return decodeURIComponent(m[1]);
+    try { return new URLSearchParams(location.search).get("t"); } catch (e) { return null; }
+  };
+  const consumeShareToken = (tok) => {
+    const parsed = parseShareToken(tok);
+    if (!parsed) return null;
+    try {
+      const key = "bp-share-used:" + parsed.token;
+      if (localStorage.getItem(key)) return null;
+      localStorage.setItem(key, "1");
+    } catch (e) { /* storage blocked: skip the one-time check */ }
+    return parsed;
+  };
 
   const positionShare = () => {
     const promoOn = getComputedStyle(promoBanner).display !== "none";
@@ -3498,6 +3591,11 @@
 
   const openShare = () => {
     clearTimeout(shareHideTimer);
+    const req = ++shareLinkReq;
+    shareLink = shareLinkFor(activeTicketBet);
+    shortenShareUrl(shareLink).then((short) => {
+      if (req === shareLinkReq) shareLink = short;
+    });
     positionShare();
     shareModal.hidden = false;
     void shareModal.offsetWidth;
@@ -3525,9 +3623,10 @@
   };
 
   const copyShareLink = () => {
+    const url = shareLink || SHARE_BASE + "/";
     const fallback = () => {
       const ta = document.createElement("textarea");
-      ta.value = SHARE_URL;
+      ta.value = url;
       ta.setAttribute("readonly", "");
       ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;";
       document.body.appendChild(ta);
@@ -3537,7 +3636,7 @@
       showShareToast("Link copied");
     };
     if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(SHARE_URL).then(
+      navigator.clipboard.writeText(url).then(
         () => showShareToast("Link copied"),
         fallback
       );
@@ -3624,6 +3723,17 @@
   // Raise the sheet on load: wait for the splash to clear on a fresh start,
   // otherwise a short beat is enough.
   (() => {
+    const token = readShareToken();
+    if (token) {
+      try { history.replaceState(null, "", "/my-bets.html"); } catch (e) { /* ignore */ }
+      const shared = consumeShareToken(token);
+      const sharedBet = shared ? bets.find(b => b.id === shared.id) : null;
+      if (sharedBet) {
+        const splash = document.getElementById("preloader");
+        setTimeout(() => openTicket(sharedBet, true), splash ? 1050 : 80);
+        return;
+      }
+    }
     try { sessionStorage.removeItem(WIN_NOTICE_ACK); } catch (e) { /* private mode */ }
     const splash = document.getElementById("preloader");
     setTimeout(maybeShowWinNotice, splash ? 1600 : 450);
@@ -3640,7 +3750,7 @@
     const kind = btn.dataset.share;
     if (kind === "copy") { copyShareLink(); return; }
     const text = encodeURIComponent(shareMessage());
-    const url = encodeURIComponent(SHARE_URL);
+    const url = encodeURIComponent(shareLink || SHARE_BASE + "/");
     const links = {
       whatsapp: `https://wa.me/?text=${text}%20${url}`,
       x: `https://x.com/intent/post?text=${text}&url=${url}`,
@@ -3988,7 +4098,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=201", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=202", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {

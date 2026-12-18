@@ -1,4 +1,4 @@
-const CACHE = "betpawa-bets-v201";
+const CACHE = "betpawa-bets-v202";
 const SHELL = [
   "/my-bets.html",
   "/manifest.webmanifest",
@@ -58,11 +58,22 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
 
   if (req.mode === "navigate") {
+    const nav = new URL(req.url);
+    const share = nav.origin === self.location.origin && nav.pathname.match(/^\/s\/([^/]+)\/?$/);
+    if (share) {
+      event.respondWith(Response.redirect(
+        new URL("/my-bets.html?t=" + encodeURIComponent(share[1]), self.location.origin).href,
+        302
+      ));
+      return;
+    }
     event.respondWith(
       fetch(req, { cache: "no-store" })
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put("/my-bets.html", copy));
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((cache) => cache.put("/my-bets.html", copy));
+          }
           return res;
         })
         .catch(() => caches.match("/my-bets.html"))
