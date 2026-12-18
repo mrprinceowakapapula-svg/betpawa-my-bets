@@ -1090,7 +1090,7 @@
     margin-top: 3px;
     font-size: clamp(11.7px, 3.02vw, 12.4px);
     font-weight: 500;
-    color: #2b2c2c;
+    color: #4b4e50;
     line-height: 16px;
   }
 
@@ -4103,7 +4103,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=207", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=208", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
