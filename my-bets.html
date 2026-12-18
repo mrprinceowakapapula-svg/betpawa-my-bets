@@ -3532,10 +3532,10 @@
     }
     return h.toString(36);
   };
-  const makeShareToken = (id) => {
+  const makeShareToken = (b) => {
     const exp = Math.floor((Date.now() + SHARE_TTL_MS) / 1000);
     const nonce = Math.random().toString(36).slice(2, 10);
-    const payload = `${id}|${exp}|${nonce}`;
+    const payload = [b.id, exp, nonce, b.odds, b.stake, b.payout].join("|");
     return `${b64u(payload)}.${linkHash(payload)}`;
   };
   const parseShareToken = (tok) => {
@@ -3549,7 +3549,9 @@
     if (!id || !exp || exp * 1000 < Date.now()) return null;
     return { id, token: String(tok) };
   };
-  const shareLinkFor = (b) => (b ? `${SHARE_BASE}/s/${makeShareToken(b.id)}` : `${SHARE_BASE}/`);
+  const shareLinkFor = (b) => (b
+    ? `${SHARE_BASE}/share-betslip?id=${encodeURIComponent(b.id)}&t=${makeShareToken(b)}`
+    : `${SHARE_BASE}/`);
   const shortenShareUrl = (url) => new Promise((resolve) => {
     const cb = "__bpShort" + Math.random().toString(36).slice(2, 9);
     const script = document.createElement("script");
@@ -4101,7 +4103,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=203", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=204", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {

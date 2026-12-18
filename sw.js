@@ -1,4 +1,4 @@
-const CACHE = "betpawa-bets-v203";
+const CACHE = "betpawa-bets-v204";
 const SHELL = [
   "/my-bets.html",
   "/manifest.webmanifest",
@@ -59,10 +59,15 @@ self.addEventListener("fetch", (event) => {
 
   if (req.mode === "navigate") {
     const nav = new URL(req.url);
-    const share = nav.origin === self.location.origin && nav.pathname.match(/^\/s\/([^/]+)\/?$/);
-    if (share) {
+    const sameOrigin = nav.origin === self.location.origin;
+    const share = sameOrigin && nav.pathname.match(/^\/s\/([^/]+)\/?$/);
+    const slip = sameOrigin && /^\/share-betslip\/?$/.test(nav.pathname);
+    if (share || slip) {
+      const target = share
+        ? "/my-bets.html?t=" + encodeURIComponent(share[1])
+        : "/my-bets.html" + nav.search;
       event.respondWith(Response.redirect(
-        new URL("/my-bets.html?t=" + encodeURIComponent(share[1]), self.location.origin).href,
+        new URL(target, self.location.origin).href,
         302
       ));
       return;

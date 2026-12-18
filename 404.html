@@ -10,6 +10,8 @@
     var m = location.pathname.match(/^\/s\/([^\/]+)\/?$/);
     if (m) {
       location.replace("/my-bets.html?t=" + encodeURIComponent(decodeURIComponent(m[1])));
+    } else if (/^\/share-betslip\/?$/.test(location.pathname)) {
+      location.replace("/my-bets.html" + location.search);
     } else {
       location.replace("/my-bets.html");
     }
