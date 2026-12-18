@@ -677,21 +677,21 @@
 
   .tk-sheet {
     flex: 1 0 auto;
-    width: calc(100% - 28px);
+    width: calc(100% - 24px);
     max-width: 640px;
     background: #fff;
-    margin: 0 auto 20px;
-    padding: 0 14px 20px;
-    border-radius: 10px;
+    margin: 0 auto 18px;
+    padding: 0 12px 17px;
+    border-radius: 11px;
     overflow: hidden;
   }
 
-  .tk-sheet.lost { padding-top: 16px; }
+  .tk-sheet.lost { padding-top: 14px; }
 
   /* hero: full-width cutout art, text at ~20% */
   .tk-hero {
     position: relative;
-    margin: 0 -14px;
+    margin: 0 -12px;
     aspect-ratio: 553 / 109;
     background: url(hero-art-hd.png) no-repeat left top;
     background-size: 100% 100%;
@@ -750,8 +750,8 @@
   .tk-head {
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding-top: 7px;
+    gap: 5px;
+    padding-top: 5px;
   }
 
   .tk-type { font-size: clamp(12.9px, 3.28vw, 13px); font-weight: 700; color: #222426; }
@@ -800,8 +800,8 @@
   /* leg-count pills */
   .tk-pills {
     display: flex;
-    gap: 6px;
-    margin: 10px 0 12px;
+    gap: 5px;
+    margin: 7px 0 8px;
   }
 
   .tk-pill {
@@ -833,7 +833,7 @@
   .tk-summary {
     background: #f2f2f2;
     border-radius: 8px;
-    padding: 10px 11px;
+    padding: 8px 9px;
   }
 
   .tk-row {
@@ -842,8 +842,8 @@
     justify-content: space-between;
     gap: 8px;
     padding: 0;
-    font-size: clamp(11.4px, 2.95vw, 12px);
-    line-height: 24px;
+    font-size: clamp(11.2px, 2.9vw, 11.8px);
+    line-height: 21.5px;
     color: #3f4143;
   }
 
@@ -854,7 +854,7 @@
   .tk-value {
     font-weight: 700;
     font-size: clamp(12.8px, 3.32vw, 13.6px);
-    line-height: 24px;
+    line-height: 21.5px;
     color: #1e2022;
     white-space: nowrap;
   }
@@ -1038,7 +1038,7 @@
 
   /* selections */
   .tk-sels {
-    margin-top: 12px;
+    margin-top: 9px;
     border-top: 1px solid #ececec;
   }
 
@@ -1047,7 +1047,7 @@
     border-top: 0;
   }
 
-  .tk-sel { padding: 13px 0; }
+  .tk-sel { padding: 10px 0; }
 
   .tk-sel + .tk-sel { border-top: 1px solid #ececec; }
 
@@ -1086,12 +1086,12 @@
   .tk-match {
     display: flex;
     align-items: center;
-    gap: 6px;
-    margin-top: 5px;
+    gap: 5px;
+    margin-top: 3px;
     font-size: clamp(11.7px, 3.02vw, 12.4px);
     font-weight: 500;
     color: #2b2c2c;
-    line-height: 17px;
+    line-height: 16px;
   }
 
   .tk-ball { width: 16px; height: 16px; flex: none; color: #75797a; }
@@ -1107,19 +1107,19 @@
   .tk-score { flex: none; font-weight: 600; color: #2b2b2b; }
 
   .tk-league {
-    margin-top: 3px;
+    margin-top: 2px;
     font-size: clamp(11.7px, 3.02vw, 12.4px);
     color: #8a8a8a;
-    line-height: 17px;
+    line-height: 16px;
     text-wrap: pretty;
   }
 
   .tk-market {
-    margin-top: 4px;
+    margin-top: 2px;
     font-size: clamp(11.2px, 2.9vw, 12px);
     font-weight: 600;
     color: #242628;
-    line-height: 17px;
+    line-height: 16px;
     text-wrap: pretty;
   }
 
@@ -1127,20 +1127,20 @@
 
   /* placement footer */
   .tk-foot {
-    margin-top: 4px;
-    padding-top: 17px;
+    margin-top: 6px;
+    padding-top: 15px;
     border-top: 1px solid #ececec;
     text-align: center;
   }
 
-  .tk-placed { font-size: 13.2px; color: #8a8a8a; line-height: 20px; }
+  .tk-placed { font-size: 13px; color: #8a8a8a; }
 
   .tk-legend {
     display: flex;
     justify-content: center;
-    gap: 14px;
-    margin-top: 15px;
-    font-size: 12.8px;
+    gap: 11px;
+    margin-top: 12px;
+    font-size: 12.5px;
     color: #2b2b2b;
   }
 
@@ -1173,12 +1173,12 @@
   }
 
   .tk-terms {
-    margin-top: 14px;
-    margin-bottom: 6px;
-    padding: 16px 12px 0;
+    margin-top: 10px;
+    margin-bottom: 7px;
+    padding: 13px 13px 0;
     border-top: 1px solid #ececec;
-    font-size: 12.8px;
-    line-height: 21px;
+    font-size: 12.5px;
+    line-height: 19.5px;
     text-align: center;
     color: #8a8c8e;
   }
@@ -4103,7 +4103,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=206", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=207", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
