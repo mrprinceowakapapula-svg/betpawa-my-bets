@@ -693,14 +693,14 @@
     position: relative;
     margin: 0 -11px;
     aspect-ratio: 553 / 109;
-    background: url(hero-art.png) no-repeat left top;
+    background: url(hero-art-hd.png) no-repeat left top;
     background-size: 100% 100%;
     container-type: inline-size;
   }
 
   .tk-hero.big {
     aspect-ratio: 844 / 201;
-    background-image: url(hero-art-30.png);
+    background-image: url(hero-art-30-hd.png);
   }
 
   .tk-hero-text {
@@ -2415,8 +2415,8 @@
   <div class="wnotice" id="winNotice" hidden>
     <div class="wn-scrim" id="wnScrim"></div>
     <div class="wn-sheet" role="dialog" aria-modal="true" aria-label="Winning is your game!">
-      <img class="wn-art wn-art-gold" src="win-notice-art.png" alt="">
-      <img class="wn-art wn-art-big" src="win-notice-art-30.png" alt="">
+      <img class="wn-art wn-art-gold" src="win-notice-art-hd.png" alt="">
+      <img class="wn-art wn-art-big" src="win-notice-art-30-hd.png" alt="">
       <button class="wn-close" id="wnClose" type="button" aria-label="Close">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
@@ -3167,13 +3167,13 @@
     }
   });
 
-  const trophySVG = `<img class="trophy" src="trophy.png" alt="">`;
+  const trophySVG = `<img class="trophy" src="trophy-hd.png" alt="">`;
 
-  const trophySilverSVG = `<img class="trophy big" src="trophy-silver.png" alt="">`;
+  const trophySilverSVG = `<img class="trophy big" src="trophy-silver-hd.png" alt="">`;
 
-  const ribbonSVG = `<img class="ribbons" src="ribbon-strip-v44.png" alt="">`;
+  const ribbonSVG = `<img class="ribbons" src="ribbon-strip-v44-hd.png" alt="">`;
 
-  const ribbonSilverSVG = `<img class="ribbons big" src="ribbon-strip-30.png" alt="">`;
+  const ribbonSilverSVG = `<img class="ribbons big" src="ribbon-strip-30-hd.png" alt="">`;
 
   const row = (label, value, cls = "") =>
     `<div class="detail-row${cls ? " " + cls : ""}"><span class="label">${label}</span><span class="value">${value}</span></div>`;
@@ -3437,7 +3437,7 @@
         <span class="tk-type">${b.type}</span>
         ${b.legs ? `<span class="tk-count">${b.legs}</span>` : ""}
         <span class="tk-head-right">
-          ${won ? (big ? trophySilverSVG : `<img class="trophy" src="mini-trophy.png" alt="">`) : ""}
+          ${won ? (big ? trophySilverSVG : `<img class="trophy" src="mini-trophy-hd.png" alt="">`) : ""}
           <span class="status-pill ${b.status}">${b.status}</span>
         </span>
       </div>
@@ -3988,7 +3988,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=197", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=198", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
