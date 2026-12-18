@@ -3209,8 +3209,14 @@
 
   const keepLineNumbers = (text) => text.replace(/\s+\(/g, "\u00A0(");
 
-  const pickHTML = (text) =>
-    text.split(" | ").map(part => `<span class="pk-seg">${keepLineNumbers(part)}</span>`).join(" | ");
+  const pickHTML = (text) => {
+    const parts = text.split(" | ");
+    const html = parts.map(part => `<span class="pk-seg">${keepLineNumbers(part)}</span>`).join(" | ");
+    // Long picks drop their trailing short token (Yes/No) onto the next line,
+    // flush with the start of the pick, like the betPawa ticket.
+    if (text.length > 50 && /\s\S{1,4}$/.test(text)) return html.replace(/ (\S{1,4})(<\/span>)$/, "<br>$1$2");
+    return html;
+  };
 
   const selList = (b) => `
     <div class="tk-sels">
@@ -4104,7 +4110,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=209", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=210", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
