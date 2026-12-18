@@ -2576,6 +2576,9 @@
     winBonusRate: 0.21,   // betslip win bonus = stake × this
     ticketBonusRate: 0.03, // settled-ticket bonus = this share of gross winnings
     bigWinOdds: 30,       // win notice: tickets at/above these odds use the champion sheet
+    // Genuine betPawa link opened by the ticket's "Open in betPawa" button.
+    // Use a real share-betslip URL you have from betPawa; leave "" to open the homepage.
+    betpawaShareUrl: "https://www.betpawa.ug/share-betslip?id=X0OXTE2&t=vFfO",
 
     /* Wording shown in the bet cards, tickets and ticket footer. */
     labels: {
@@ -3507,7 +3510,7 @@
   const shareModal = document.getElementById("shareModal");
   const shareToast = document.getElementById("shareToast");
   const SHARE_BASE = location.origin;
-  const BETPAWA_URL = "https://www.betpawa.ug/";
+  const BETPAWA_URL = CONFIG.betpawaShareUrl || "https://www.betpawa.ug/";
   const SHARE_TTL_MS = 24 * 60 * 60 * 1000;
   const LINK_SALT = "bp-link-v1";
   let shareLink = "";
@@ -4098,7 +4101,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=202", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=203", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
