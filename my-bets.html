@@ -1892,7 +1892,6 @@
     position: relative;
     width: 29px;
     height: 29px;
-    animation: pg-turn 1.4s linear infinite;
   }
 
   .pg-spinner span {
@@ -1906,12 +1905,14 @@
     position: absolute;
     top: 1px;
     left: 50%;
-    width: 3.2px;
-    height: 8px;
-    margin-left: -1.6px;
-    border-radius: 1.6px;
-    background: #23272a;
-    opacity: calc(1 - var(--i) * .1);
+    width: 3px;
+    height: 7px;
+    margin-left: -1.5px;
+    border-radius: 1.5px;
+    background: #1c1c1c;
+    transform-origin: 50% 50%;
+    animation: pg-stick .8s ease-in-out infinite;
+    animation-delay: calc(var(--i) * .1s);
   }
 
   #pageLoader.center {
@@ -1919,11 +1920,11 @@
     padding-top: 0;
   }
 
-  /* The whole fan orbits; the fixed per-bar fade makes each bar chase the
-     darker one ahead of it. */
-  @keyframes pg-turn {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+  /* Every bar is the same solid black stick; they pulse one by one around
+     the ring instead of the whole fan orbiting. */
+  @keyframes pg-stick {
+    0%, 100% { transform: scaleY(.4); }
+    50% { transform: scaleY(1); }
   }
 
   /* ═══════════════════════════════════════════════════════════════════
@@ -3988,7 +3989,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=199", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=200", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
