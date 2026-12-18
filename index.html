@@ -1104,7 +1104,7 @@
     text-overflow: ellipsis;
   }
 
-  .tk-score { flex: none; font-weight: 700; color: #2b2b2b; }
+  .tk-score { flex: none; font-weight: 600; color: #2b2b2b; }
 
   .tk-league {
     margin-top: 1px;
@@ -1117,7 +1117,7 @@
   .tk-market {
     margin-top: 1px;
     font-size: clamp(11.2px, 2.9vw, 12px);
-    font-weight: 700;
+    font-weight: 600;
     color: #242628;
     line-height: 16px;
     text-wrap: pretty;
@@ -4103,7 +4103,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=204", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=205", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
