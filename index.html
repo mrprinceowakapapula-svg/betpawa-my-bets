@@ -1120,10 +1120,11 @@
     font-weight: 600;
     color: #242628;
     line-height: 16px;
-    text-wrap: pretty;
+    text-wrap: wrap;
+    overflow-wrap: break-word;
   }
 
-  .tk-market .pk-seg { white-space: nowrap; }
+  .tk-market .pk-seg { white-space: normal; }
 
   /* placement footer */
   .tk-foot {
@@ -4103,7 +4104,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=208", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=209", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
