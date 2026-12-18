@@ -224,6 +224,8 @@
 
   .sport-nav .tab svg { width: 20px; height: 20px; stroke-width: 1.9; }
 
+  .sport-nav .tab.active { color: var(--lime-bright); }
+
   @media (prefers-reduced-motion: reduce) {
     .bets-list > .bet-card { animation: none !important; }
   }
@@ -1440,6 +1442,219 @@
   .betslip-open .back-to-top,
   .ticket-open .back-to-top { display: none; }
 
+  /* ---------- Home view ---------- */
+  .home-view { display: none; }
+  .home-open .home-view { display: block; }
+
+  .home-open .bet-tabs,
+  .home-open .install-banner,
+  .home-open .hide-lost,
+  .home-open .bets-list,
+  .home-open .bets-foot { display: none !important; }
+
+  .home-view {
+    padding: 10px 12px 20px;
+    color: #1d1f1e;
+  }
+
+  .hm-leagues {
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+    padding: 2px 0 13px;
+    scrollbar-width: none;
+  }
+  .hm-leagues::-webkit-scrollbar { display: none; }
+
+  .hm-league {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 7px 9px 7px 11px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, .07);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: #1d1f1e;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .hm-flag {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex: none;
+    display: block;
+  }
+  .hm-flag svg { display: block; width: 100%; height: 100%; }
+  .hm-league em {
+    font-style: normal;
+    background: #e4e6e5;
+    color: #3b3f41;
+    border-radius: 999px;
+    padding: 2px 6px;
+    margin-left: 1px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .hm-sec-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 4px 0 10px;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -.1px;
+  }
+  .hm-sec-head svg { width: 16px; height: 16px; flex: none; color: #1d1f1e; }
+
+  .hm-combos {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    margin: 0 -12px;
+    padding: 0 12px 14px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .hm-combos::-webkit-scrollbar { display: none; }
+
+  .hm-combo {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+    padding: 12px 12px 10px;
+  }
+  .hm-combo-time {
+    display: flex;
+    gap: 8px;
+    font-size: 12.5px;
+    color: #5d6163;
+    margin-bottom: 6px;
+  }
+  .hm-combo-time b { color: #26292b; font-weight: 600; }
+  .hm-combo-teams { font-size: 15px; font-weight: 800; line-height: 1.35; color: #17191a; }
+  .hm-combo-league { font-size: 11.5px; color: #8b8f91; margin: 4px 0 8px; }
+  .hm-combo-sel {
+    display: flex;
+    gap: 4px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #7c8082;
+  }
+  .hm-combo-sel b { color: #1d1f1e; font-weight: 700; white-space: nowrap; }
+  .hm-combo-odds {
+    margin-top: 9px;
+    background: #ececec;
+    border-radius: 8px;
+    padding: 9px 0;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: #1d1f1e;
+  }
+
+  .hm-foot-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 3px 2px 10px;
+  }
+  .hm-sport {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 17px;
+    font-weight: 800;
+  }
+  .hm-sport svg { width: 23px; height: 23px; flex: none; }
+  .hm-count-pill {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--lime-bright);
+    color: #1f3d00;
+    border-radius: 999px;
+    padding: 4px 9px 4px 12px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .hm-count-pill svg { width: 13px; height: 13px; }
+
+  .hm-1up {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+    padding: 11px 13px 11px 16px;
+    margin-bottom: 11px;
+    font-size: 15px;
+    color: #1d1f1e;
+  }
+  .hm-1up .switch { width: 48px; height: 28px; }
+  .hm-1up .switch .slider::before { width: 22px; height: 22px; }
+  .hm-1up .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  .hm-matches { display: flex; flex-direction: column; gap: 11px; }
+
+  .hm-match {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+    padding: 12px 12px 13px 16px;
+  }
+  .hm-match-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #6a6e70;
+  }
+  .hm-match-top .hm-time { display: flex; gap: 7px; align-items: baseline; }
+  .hm-match-top .hm-time b { color: #26292b; font-weight: 600; }
+  .hm-stats { display: flex; color: #24272a; }
+  .hm-stats svg { width: 17px; height: 17px; }
+  .hm-match-team { font-size: 15.5px; font-weight: 800; line-height: 1.4; color: #17191a; }
+  .hm-match-league { font-size: 11.5px; color: #8b8f91; margin: 6px 0 10px; }
+  .hm-odds-row { display: flex; align-items: stretch; gap: 7px; }
+  .hm-odd {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    background: #f2f2f2;
+    border-radius: 9px;
+    padding: 8px 8px;
+    font-size: 12.5px;
+    color: #55595b;
+  }
+  .hm-odd b { font-size: 14px; font-weight: 800; color: #17191a; white-space: nowrap; }
+  .hm-odd-v { display: flex; align-items: center; gap: 3px; }
+  .hm-flame { width: 13px; height: 13px; color: #ff6b12; flex: none; }
+  .hm-odd-arrow {
+    flex: 0 0 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f2f2f2;
+    border-radius: 9px;
+    color: #17191a;
+  }
+  .hm-odd-arrow svg { width: 12px; height: 12px; }
+
   /* ---------- Bottom nav ---------- */
   .bottom-nav {
     position: fixed;
@@ -2244,6 +2459,106 @@
 
     <div class="more-panel" id="morePanel" hidden></div>
   </div>
+  </div>
+
+  <!-- Home view -->
+  <div class="home-view" id="homeView" hidden>
+    <div class="hm-leagues">
+      <button class="hm-league" type="button">
+        <span class="hm-flag" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M9.5 0h5v24h-5zM0 9.5h24v5H0z" fill="#e1251b"/></svg></span>
+        Premier League <em>27</em>
+      </button>
+      <button class="hm-league" type="button">
+        <span class="hm-flag" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="8" height="24" fill="#009246"/><rect x="8" width="8" height="24" fill="#fff"/><rect x="16" width="8" height="24" fill="#ce2b37"/></svg></span>
+        Serie A <em>18</em>
+      </button>
+      <button class="hm-league" type="button">
+        <span class="hm-flag" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#aa151b"/><rect y="6" width="24" height="12" fill="#f1bf00"/></svg></span>
+        LaLiga <em>20</em>
+      </button>
+    </div>
+
+    <div class="hm-sec-head">
+      Popular Match Combos
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".9" fill="currentColor" stroke="none"/></svg>
+    </div>
+
+    <div class="hm-combos">
+      <div class="hm-combo">
+        <div class="hm-combo-time"><span>3:30 pm</span><b>Sat 19/12</b></div>
+        <div class="hm-combo-teams">Brentford FC<br>Newcastle United</div>
+        <div class="hm-combo-league">England / Premier League</div>
+        <div class="hm-combo-sel"><b>• 1</b><span>1X2 | Full Time</span></div>
+        <div class="hm-combo-sel"><b>• Yes</b><span>Both Teams To Score | Full Time</span></div>
+        <div class="hm-combo-sel"><b>• Under 4.5</b><span>Over/Under | Full Time</span></div>
+        <div class="hm-combo-odds">5.68</div>
+      </div>
+      <div class="hm-combo">
+        <div class="hm-combo-time"><span>4:00 pm</span><b>Sat 19/12</b></div>
+        <div class="hm-combo-teams">Sevilla<br>Racing Santander</div>
+        <div class="hm-combo-league">Spain / LaLiga</div>
+        <div class="hm-combo-sel"><b>• 1</b><span>1X2 | Full Time</span></div>
+        <div class="hm-combo-sel"><b>• Yes</b><span>Both Teams To Score | Full Time</span></div>
+        <div class="hm-combo-sel"><b>• Under 4.5</b><span>Over/Under | Full Time</span></div>
+        <div class="hm-combo-odds">4.82</div>
+      </div>
+      <div class="hm-combo">
+        <div class="hm-combo-time"><span>6:00 pm</span><b>Sat 19/12</b></div>
+        <div class="hm-combo-teams">Manchester City<br>Hull City</div>
+        <div class="hm-combo-league">England / Premier League</div>
+        <div class="hm-combo-sel"><b>• 1</b><span>1X2 | Full Time</span></div>
+        <div class="hm-combo-sel"><b>• Yes</b><span>Both Teams To Score | Full Time</span></div>
+        <div class="hm-combo-sel"><b>• Over 2.5</b><span>Over/Under | Full Time</span></div>
+        <div class="hm-combo-odds">3.35</div>
+      </div>
+    </div>
+
+    <div class="hm-foot-head">
+      <span class="hm-sport">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.6l3.3 2.4-1.3 3.9h-4L8.7 10z"/><path d="M12 2.5v5.1M20.8 9.2l-5.5.8M17.4 20.1 14 16M6.6 20.1 10 16M3.2 9.2l5.5.8"/></svg>
+        Football
+      </span>
+      <span class="hm-count-pill">997 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>
+    </div>
+
+    <div class="hm-1up">
+      <span>Show 1UP &amp; 2UP</span>
+      <label class="switch">
+        <input type="checkbox" id="hm1up">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="hm-matches">
+      <div class="hm-match">
+        <div class="hm-match-top">
+          <span class="hm-time"><span>3:30 pm</span><b>Sat 19/12</b></span>
+          <span class="hm-stats" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></span>
+        </div>
+        <div class="hm-match-team">Brentford FC<br>Newcastle United</div>
+        <div class="hm-match-league">Football / England / Premier League</div>
+        <div class="hm-odds-row">
+          <div class="hm-odd"><span>1</span><span class="hm-odd-v"><svg class="hm-flame" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.7 1.5c.5 3-1.4 4.5-2.8 6.2-1.3 1.5-2.4 3.1-2.4 5.4 0 2.2 1.5 4.1 3.7 4.7-.9-.9-1.2-2.1-.8-3.5.4-1.5 1.6-2.5 2.6-3.7.8-1 1.5-2.1 1.5-3.6 1.8 1.6 3.5 4.1 3.5 7 0 3.8-2.9 7-7 7s-7.2-3-7.2-7.2c0-4.9 4-7.2 6-9.5.8-1 2.1-1.8 2.9-2.8z"/></svg><b>1.93</b></span></div>
+          <div class="hm-odd"><span>X</span><span class="hm-odd-v"><b>3.85</b></span></div>
+          <div class="hm-odd"><span>2</span><span class="hm-odd-v"><b>3.69</b></span></div>
+          <div class="hm-odd-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></div>
+        </div>
+      </div>
+      <div class="hm-match">
+        <div class="hm-match-top">
+          <span class="hm-time"><span>6:00 pm</span><b>Sat 19/12</b></span>
+          <span class="hm-stats" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></span>
+        </div>
+        <div class="hm-match-team">Manchester City<br>Hull City</div>
+        <div class="hm-match-league">Football / England / Premier League</div>
+        <div class="hm-odds-row">
+          <div class="hm-odd"><span>1</span><span class="hm-odd-v"><b>1.45</b></span></div>
+          <div class="hm-odd"><span>X</span><span class="hm-odd-v"><b>4.60</b></span></div>
+          <div class="hm-odd"><span>2</span><span class="hm-odd-v"><b>6.80</b></span></div>
+          <div class="hm-odd-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Bets filter tabs -->
@@ -3830,7 +4145,31 @@
   syncOdds();
   syncStake();
 
+  const setSportTab = (which) => {
+    document.querySelectorAll("#tabsScroll .tab").forEach((tab, i) => {
+      tab.classList.toggle("active", which === "home" && i === 0);
+    });
+  };
+
+  const homeView = document.getElementById("homeView");
+  const closeHome = () => {
+    document.body.classList.remove("home-open");
+    homeView.hidden = true;
+    setSportTab(null);
+  };
+
+  const openHome = (silent = false) => {
+    if (document.body.classList.contains("betslip-open")) closeBetslip(true);
+    homeView.hidden = false;
+    document.body.classList.add("home-open");
+    setSportTab("home");
+    setNav(null);
+    window.scrollTo({ top: 0 });
+    if (!silent) showLoading(480);
+  };
+
   const openBetslip = () => {
+    closeHome();
     betslipView.hidden = false;
     betslipView.scrollTop = 0;
     document.body.classList.add("betslip-open");
@@ -3841,6 +4180,7 @@
   const closeBetslip = (silent = false) => {
     betslipView.hidden = true;
     document.body.classList.remove("betslip-open");
+    closeHome();
     setNav("mybets");
     if (!silent) showLoading(380);
   };
@@ -3852,6 +4192,7 @@
       if (item.dataset.nav === "betslip") openBetslip();
       else if (item.dataset.nav === "mybets") closeBetslip(fromTicket);
       else if (item.dataset.nav === "account") openAccount();
+      else if (item.dataset.nav === "sports") openHome();
     });
   });
 
@@ -3891,14 +4232,18 @@
   });
 
   const navTabs = Array.from(document.querySelectorAll("#tabsScroll .tab"));
+  navTabs[0].addEventListener("click", () => openHome());
   morePanel.innerHTML = navTabs.map(tab => {
     const label = (tab.getAttribute("aria-label") || tab.textContent).trim().toUpperCase();
     const icon = tab.querySelector("svg")?.outerHTML || "";
     return `<div class="menu-item">${icon}${label}</div>`;
   }).join("");
 
-  morePanel.querySelectorAll(".menu-item").forEach(item => {
-    item.addEventListener("click", closeMore);
+  morePanel.querySelectorAll(".menu-item").forEach((item, i) => {
+    item.addEventListener("click", () => {
+      closeMore();
+      if (i === 0) openHome();
+    });
   });
 
   /* Swipe / drag the sport nav sideways */
@@ -4015,6 +4360,7 @@
 
   const openAccount = () => {
     if (!acctModal) return;
+    closeHome();
     if (document.body.classList.contains("betslip-open")) closeBetslip(true);
     setNav("account");
     acctInstallHint.hidden = true;
@@ -4110,7 +4456,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=211", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=212", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
