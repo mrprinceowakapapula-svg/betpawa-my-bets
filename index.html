@@ -809,13 +809,13 @@
   .tk-pill {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    min-height: 18.6px;
-    padding: 2px 5px 2px 11px;
+    gap: 9px;
+    min-height: 22px;
+    padding: 2px 10px 2px 11px;
     border: 1.5px solid #c2d98b;
     border-radius: 999px;
-    font-size: clamp(11.2px, 2.88vw, 11.5px);
-    font-weight: 700;
+    font-size: clamp(12px, 3.2vw, 12.6px);
+    font-weight: 800;
     color: #1a1a1a;
     line-height: 1;
   }
@@ -1068,9 +1068,10 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: clamp(13.4px, 3.5vw, 14px);
-    font-weight: 700;
-    color: #516b12;
+    font-size: clamp(13.6px, 3.6vw, 14.4px);
+    font-weight: 800;
+    letter-spacing: .2px;
+    color: #5a7a1b;
     line-height: 16px;
   }
 
@@ -4400,7 +4401,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=225", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=226", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
