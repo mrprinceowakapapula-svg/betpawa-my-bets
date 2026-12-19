@@ -1799,7 +1799,7 @@
     padding: 0;
     border-radius: 50%;
     background: var(--lime-bright);
-    box-shadow: 0 0 0 2px #252a2d;
+    box-shadow: 0 0 0 1px #252a2d;
     color: #1a2400;
     font-size: clamp(8px, 2.3vw, 9px);
     font-weight: 800;
@@ -4426,7 +4426,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=243", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=244", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
