@@ -2252,37 +2252,6 @@
     to { transform: rotate(360deg); }
   }
 
-  /* ═══════════════════════════════════════════════════════════════════
-     Win notice — the white "Winning is your game!" sheet from the
-     reference capture; it rises over the Settled view when Settled is
-     pressed on a new won ticket. Every measurement below is a capture
-     pixel; --k scales them down on narrower phones (452 px design
-     width).
-     ═══════════════════════════════════════════════════════════════════ */
-  body.wn-open { overflow: hidden; }
-
-  .wnotice { position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
-  .wnotice[hidden] { display: none; }
-  .wn-scrim {
-    position: absolute; inset: 0;
-    background: rgba(0, 0, 0, .60);
-    opacity: 0; transition: opacity .24s ease;
-  }
-  .wnotice.show .wn-scrim { opacity: 1; }
-
-  .wn-sheet {
-    --k: min(1px, 0.221239vw);
-    position: relative;
-    width: min(100%, 452px);
-    height: calc(470 * var(--k));
-    background: #fff;
-    border-radius: calc(14 * var(--k)) calc(14 * var(--k)) 0 0;
-    transform: translateY(102%);
-    transition: transform .32s cubic-bezier(.22, .9, .28, 1);
-    font-family: "Roboto", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-  }
-  .wnotice.show .wn-sheet { transform: none; }
-
   /* ---------- Account sheet ---------- */
   body.acct-open { overflow: hidden; }
   .acct-modal {
@@ -2382,104 +2351,6 @@
     line-height: 1.45;
   }
   .acct-hint[hidden] { display: none; }
-
-  .wn-art {
-    position: absolute;
-    left: 50%; top: calc(-147 * var(--k));
-    width: calc(236 * var(--k)); height: calc(246 * var(--k));
-    margin-left: calc(-118 * var(--k));
-    pointer-events: none;
-  }
-
-  .wn-art-big {
-    display: none;
-    top: calc(-167 * var(--k));
-    width: calc(260 * var(--k)); height: calc(274 * var(--k));
-    margin-left: calc(-130 * var(--k));
-  }
-  .wn-sheet.big .wn-art-gold { display: none; }
-  .wn-sheet.big .wn-art-big { display: block; }
-
-  .wn-close {
-    position: absolute; top: calc(21 * var(--k)); right: calc(16 * var(--k));
-    width: calc(42 * var(--k)); height: calc(42 * var(--k));
-    border: 0; padding: 0; border-radius: 50%;
-    background: #e5e6e8; color: #26272a;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer;
-  }
-  .wn-close svg { width: calc(20 * var(--k)); height: calc(20 * var(--k)); display: block; }
-
-  .wn-title, .wn-sub, .wn-amount, .wn-odds {
-    position: absolute; left: 0; right: 0;
-    text-align: center; line-height: 1;
-  }
-  .wn-title {
-    top: calc(130.9 * var(--k));
-    font-size: calc(24 * var(--k)); font-weight: 700;
-    color: #141617;
-  }
-  .wn-sub {
-    top: calc(177.7 * var(--k));
-    font-size: calc(18 * var(--k)); font-weight: 400;
-    color: #757777;
-  }
-  .wn-amount {
-    top: calc(213.9 * var(--k));
-    font-size: calc(31.5 * var(--k)); font-weight: 700;
-    color: #111213;
-  }
-  .wn-odds {
-    top: calc(266.7 * var(--k));
-    font-size: calc(18 * var(--k)); font-weight: 400;
-    color: #757777;
-  }
-
-  .wn-opt {
-    position: absolute; left: calc(16 * var(--k)); top: calc(309.5 * var(--k));
-    display: flex; align-items: flex-start; gap: calc(11 * var(--k));
-    cursor: pointer;
-  }
-  .wn-opt input { position: absolute; opacity: 0; width: 0; height: 0; }
-  .wn-box {
-    flex: 0 0 auto;
-    width: calc(21 * var(--k)); height: calc(21 * var(--k));
-    margin-top: calc(.5 * var(--k));
-    border: calc(2 * var(--k)) solid #cfd0d2;
-    border-radius: calc(4.5 * var(--k));
-    background: #fff;
-    box-sizing: border-box;
-  }
-  .wn-opt input:checked + .wn-box {
-    background: #9ce800; border-color: #9ce800;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
-    background-size: 76% 76%; background-position: center; background-repeat: no-repeat;
-  }
-  .wn-txt {
-    font-size: calc(18 * var(--k)); line-height: 1;
-    color: #232425;
-    padding-top: calc(.4 * var(--k));
-  }
-
-  .wn-share {
-    position: absolute; left: calc(16 * var(--k)); right: calc(16 * var(--k));
-    top: calc(357 * var(--k)); height: calc(52 * var(--k));
-    border: 0; padding: 0; border-radius: calc(12 * var(--k));
-    background: #9ce800; color: #0b1500;
-    font-family: inherit;
-    font-size: calc(18 * var(--k)); font-weight: 700;
-    cursor: pointer;
-  }
-
-  .wn-view {
-    position: absolute; left: 0; right: 0;
-    top: calc(436.7 * var(--k));
-    border: 0; padding: 0; background: none;
-    font-family: inherit;
-    font-size: calc(18 * var(--k)); font-weight: 700;
-    color: #111213; line-height: 1;
-    cursor: pointer;
-  }
 
 </style>
 </head>
@@ -2905,29 +2776,6 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 15 7-7 7 7"/></svg>
         Back to top
       </button>
-    </div>
-  </div>
-
-  <!-- First-launch win notice (installed app) -->
-  <div class="wnotice" id="winNotice" hidden>
-    <div class="wn-scrim" id="wnScrim"></div>
-    <div class="wn-sheet" role="dialog" aria-modal="true" aria-label="Winning is your game!">
-      <img class="wn-art wn-art-gold" src="win-notice-art-hd.png" alt="">
-      <img class="wn-art wn-art-big" src="win-notice-art-30-rebuilt.png" alt="">
-      <button class="wn-close" id="wnClose" type="button" aria-label="Close">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-      <div class="wn-title" id="wnTitle">Winning is your game!</div>
-      <div class="wn-sub" id="wnSub">You've just won</div>
-      <div class="wn-amount" id="wnAmount">UGX 4,767,546.16</div>
-      <div class="wn-odds" id="wnOdds">With 30.85 Odds</div>
-      <label class="wn-opt">
-        <input type="checkbox" id="wnMute">
-        <span class="wn-box"></span>
-        <span class="wn-txt">Turn off win notifications for 30 days</span>
-      </label>
-      <button class="wn-share" id="wnShare" type="button">SHARE YOUR WIN</button>
-      <button class="wn-view" id="wnView" type="button">VIEW BETSLIP</button>
     </div>
   </div>
 
@@ -4137,76 +3985,6 @@
     return `Check out my ${what} on betPawa — ${b.type} · ID #${b.id} · Odds ${b.odds}`;
   };
 
-  /* Win notice — opens over the Open betslip on every refresh, reading the
-     newest won ticket so any edited ticket is reflected in the sheet. */
-  const winNotice = document.getElementById("winNotice");
-  const wnAmount = document.getElementById("wnAmount");
-  const wnOdds = document.getElementById("wnOdds");
-  const wnTitle = document.getElementById("wnTitle");
-  const wnSub = document.getElementById("wnSub");
-  const wnSheet = winNotice.querySelector(".wn-sheet");
-  const WIN_NOTICE_ACK = "bp-win-ack"; // one sheet per page load
-  let wnHideTimer = null;
-
-  const latestWin = () => bets.find(b => b.status === "won") || null;
-
-  const winNoticeAcked = () => {
-    try { return sessionStorage.getItem(WIN_NOTICE_ACK) === "1"; }
-    catch (e) { return false; }
-  };
-
-  const openWinNotice = (countIt = true) => {
-    const b = latestWin();
-    if (!b) return;
-    wnAmount.textContent = `${CUR} ${fmt(parseFloat(b.payout))}`;
-    wnOdds.textContent = `With ${b.odds} Odds`;
-    const big = !!(b.big || (parseFloat(b.odds) || 0) >= CONFIG.bigWinOdds);
-    wnSheet.classList.toggle("big", big);
-    wnTitle.textContent = big ? "Boss moves!" : "Winning is your game!";
-    wnSub.textContent = "You've just won";
-    wnSheet.setAttribute("aria-label", wnTitle.textContent);
-    clearTimeout(wnHideTimer);
-    document.body.classList.add("wn-open");
-    winNotice.hidden = false;
-    void winNotice.offsetWidth;
-    winNotice.classList.add("show");
-    if (countIt) {
-      try { sessionStorage.setItem(WIN_NOTICE_ACK, "1"); } catch (e) { /* private mode */ }
-    }
-  };
-
-  const maybeShowWinNotice = () => {
-    if (winNoticeAcked()) return;
-    openWinNotice();
-  };
-
-  const closeWinNotice = () => {
-    if (winNotice.hidden) return;
-    winNotice.classList.remove("show");
-    document.body.classList.remove("wn-open");
-    clearTimeout(wnHideTimer);
-    wnHideTimer = setTimeout(() => {
-      if (!winNotice.classList.contains("show")) winNotice.hidden = true;
-    }, 340);
-  };
-
-  document.getElementById("wnClose").addEventListener("click", closeWinNotice);
-  document.getElementById("wnScrim").addEventListener("click", closeWinNotice);
-  document.getElementById("wnShare").addEventListener("click", () => {
-    const b = latestWin();
-    if (b) activeTicketBet = b;
-    closeWinNotice();
-    setTimeout(openShare, 240);
-  });
-  document.getElementById("wnView").addEventListener("click", () => {
-    const b = latestWin();
-    closeWinNotice();
-    if (b) setTimeout(() => openTicket(b), 280);
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !winNotice.hidden) closeWinNotice();
-  });
-
   // Raise the sheet on load: wait for the splash to clear on a fresh start,
   // otherwise a short beat is enough.
   (() => {
@@ -4221,9 +3999,6 @@
         return;
       }
     }
-    try { sessionStorage.removeItem(WIN_NOTICE_ACK); } catch (e) { /* private mode */ }
-    const splash = document.getElementById("preloader");
-    setTimeout(maybeShowWinNotice, splash ? 1600 : 450);
   })();
 
   ticketSheet.addEventListener("click", (e) => {
@@ -4616,7 +4391,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=221", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=222", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
