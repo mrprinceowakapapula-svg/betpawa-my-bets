@@ -1579,7 +1579,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin: 3px 2px 17px;
+    margin: 3px 1px 17px;
   }
   .hm-sport {
     display: flex;
@@ -1588,19 +1588,20 @@
     font-size: 17px;
     font-weight: 800;
   }
-  .hm-sport svg { width: 23px; height: 23px; flex: none; }
+  .hm-sport svg { width: 24px; height: 24px; flex: none; }
   .hm-count-pill {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
     background: var(--lime-bright);
     color: #1f3d00;
     border-radius: 999px;
-    padding: 4px 9px 4px 12px;
-    font-size: 13px;
+    padding: 3px 10px 3px 9px;
+    font-size: 14px;
+    line-height: 1.2;
     font-weight: 800;
   }
-  .hm-count-pill svg { width: 13px; height: 13px; }
+  .hm-count-pill svg { width: 16px; height: 16px; }
 
   .hm-1up {
     display: flex;
@@ -2602,10 +2603,10 @@
 
     <div class="hm-foot-head">
       <span class="hm-sport">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.35"/><path d="M12 7.45 17 11.03 16.1 16.23 7.9 16.23 7 11.03Z"/><path d="M12 2.65v4.8M21.18 10.22 17 11.03M18.51 18.71 16.1 16.23M5.49 18.71 7.9 16.23M2.82 10.22 7 11.03"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.35"/><path d="M12 7.45 17 11.03 16.1 16.23 7.9 16.23 7 11.03Z"/><path d="M12 2.65v4.8M21.18 10.22 17 11.03M18.51 18.71 16.1 16.23M5.49 18.71 7.9 16.23M2.82 10.22 7 11.03"/></svg>
         Football
       </span>
-      <span class="hm-count-pill">997 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>
+      <span class="hm-count-pill">998 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>
     </div>
 
     <div class="hm-1up">
@@ -2690,8 +2691,8 @@
     </div>
 
     <button class="hm-viewall" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.35"/><path d="M12 7.45 17 11.03 16.1 16.23 7.9 16.23 7 11.03Z"/><path d="M12 2.65v4.8M21.18 10.22 17 11.03M18.51 18.71 16.1 16.23M5.49 18.71 7.9 16.23M2.82 10.22 7 11.03"/></svg>
-      View All Football (997)
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.35"/><path d="M12 7.45 17 11.03 16.1 16.23 7.9 16.23 7 11.03Z"/><path d="M12 2.65v4.8M21.18 10.22 17 11.03M18.51 18.71 16.1 16.23M5.49 18.71 7.9 16.23M2.82 10.22 7 11.03"/></svg>
+      View All Football (998)
     </button>
 
     <div class="hm-live-head">
@@ -4614,7 +4615,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=217", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=218", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
