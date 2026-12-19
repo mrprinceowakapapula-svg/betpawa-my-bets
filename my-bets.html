@@ -2259,7 +2259,7 @@
     margin-left: -1.6px;
     border-radius: 1.6px;
     background: #23272a;
-    opacity: calc(1 - var(--i) * .1);
+    opacity: 1;
   }
 
   #pageLoader.center {
@@ -4425,7 +4425,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=246", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=247", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
