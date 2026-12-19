@@ -1188,9 +1188,10 @@
   }
 
   .tk-terms a {
-    color: #6f7274;
-    font-weight: 700;
+    color: #7d8183;
+    font-weight: 600;
     text-decoration: underline;
+    text-decoration-thickness: 1px;
     text-underline-offset: 2px;
   }
 
@@ -4401,7 +4402,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=231", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=232", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
