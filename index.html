@@ -1191,7 +1191,7 @@
     color: #7d8183;
     font-weight: 600;
     text-decoration: underline;
-    text-decoration-thickness: 1.5px;
+    text-decoration-thickness: 1px;
     text-underline-offset: 2px;
   }
 
@@ -2924,7 +2924,7 @@
       emptyVirtuals: "No virtuals bets yet.",
       termsHTML: `All bets are accepted and settled in accordance with our
         <a href="#" onclick="return false">Terms and Conditions</a>
-        and <a href="#" onclick="return false">Rules.</a>`,
+        and <a href="#" onclick="return false">Rules</a>.`,
     },
 
     /* ---------------------------------------------------------------------
@@ -4402,7 +4402,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=234", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=235", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
