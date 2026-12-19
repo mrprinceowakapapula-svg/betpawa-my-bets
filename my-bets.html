@@ -467,13 +467,28 @@
   }
 
   .leg-count {
-    background: var(--grey-bg);
-    color: #4d5450;
-    font-size: clamp(11px, 2.95vw, 12px);
-    font-weight: 900;
-    border-radius: 20px;
-    padding: 2.5px 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid #e6e6e6;
+    border-radius: 50%;
+    background: #fff;
+    font-size: clamp(12px, 3.1vw, 12.8px);
+    font-weight: 800;
+    color: var(--text-dark);
   }
+
+  .card-pills {
+    display: flex;
+    gap: 5px;
+    padding: 4px 14px 0;
+    margin-bottom: 9px;
+  }
+
+  .tk-pill.pend { border-color: #e2e2e2; }
+  .tk-pill.pend .dot { background: #7b8386; }
 
   .trophy { width: 24px; height: auto; margin-left: auto; }
   .trophy.big { width: 22px; }
@@ -608,12 +623,12 @@
     display: flex;
     justify-content: space-between;
     gap: 8px;
-    padding: 0 14px 7px;
-    font-size: clamp(12px, 3.2vw, 13px);
+    padding: 0 14px 10px;
+    font-size: clamp(12.5px, 3.45vw, 13.6px);
     color: var(--text-grey);
   }
 
-  .bet-meta .id { font-weight: 600; color: #555; white-space: nowrap; }
+  .bet-meta .id { font-weight: 500; color: #555; white-space: nowrap; }
 
   .bet-details {
     background: #f2f2f2;
@@ -1381,7 +1396,7 @@
   .detail-row {
     display: flex;
     justify-content: space-between;
-    padding: 3.5px 0;
+    padding: 1.5px 0;
     font-size: clamp(11.5px, 3.05vw, 12.5px);
   }
 
@@ -1770,6 +1785,27 @@
     position: relative;
     border: none;
     background: none;
+  }
+
+  .nav-ico-wrap { position: relative; display: flex; }
+
+  .nav-badge {
+    position: absolute;
+    top: -6px;
+    right: -12px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 9px;
+    background: var(--lime-bright);
+    color: #1a2400;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .bottom-nav .nav-ico {
@@ -2840,7 +2876,10 @@
       Betslip
     </button>
     <button class="nav-item active">
-      <span class="nav-ico ico-mybets" aria-hidden="true"></span>
+      <span class="nav-ico-wrap">
+        <span class="nav-ico ico-mybets" aria-hidden="true"></span>
+        <span class="nav-badge">1</span>
+      </span>
       My bets
     </button>
     <button class="nav-item">
@@ -2925,6 +2964,10 @@
                      Leave it out to auto-fill the ticket from the lists below.
        --------------------------------------------------------------------- */
     bets: [
+      {
+        type: "Multibet", legs: 3, status: "open", date: "1:19 am, Sun 20/12/2026", id: "14385025521", odds: "7.48", stake: "1.00", payout: "7.70",
+        placed: "Sun 20/12/2026 at 1:19 am",
+      },
       {
         type: "Multibet", legs: 3, status: "lost", date: "10:45 am, Sat 19/12/2026", id: "14369802777", odds: "36.81", stake: "150000.00", payout: null,
         placed: "Sat 19/12/2026 at 10:45 am",
@@ -3587,8 +3630,9 @@
         <span class="bet-type">${b.type}</span>
         ${b.legs ? `<span class="leg-count">${b.legs}</span>` : ""}
         ${b.status === "won" ? (bigWin ? trophySilverSVG : trophySVG) : ""}
-        <span class="status-pill ${b.status}">${b.status}</span>
+        ${b.status !== "open" ? `<span class="status-pill ${b.status}">${b.status}</span>` : ""}
       </div>
+      ${b.status === "open" && b.legs ? `<div class="card-pills"><span class="tk-pill pend"><span class="dot"></span>${b.legs}</span></div>` : ""}
       <div class="bet-meta">
         <span>${b.date}</span>
         <span class="id">ID: #${b.id}</span>
@@ -4380,7 +4424,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=239", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=240", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
