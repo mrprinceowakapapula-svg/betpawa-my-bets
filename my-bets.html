@@ -2948,12 +2948,12 @@
        --------------------------------------------------------------------- */
     bets: [
       {
-        type: "Multibet", legs: 3, status: "lost", date: "10:45 am, Sat 19/12/2026", id: "14369802777", odds: "36.81", stake: "1.00", payout: null,
+        type: "Multibet", legs: 3, status: "lost", date: "10:45 am, Sat 19/12/2026", id: "14369802777", odds: "36.81", stake: "150000.00", payout: null,
         placed: "Sat 19/12/2026 at 10:45 am",
         selections: [
-          { teams: "Cordoba CF B - CD San Roque de Lepe", pick: "1X2 | Full Time - 1", odds: "3.39", time: "2:30 pm, Sat 19/12", league: "Tercera Federacion, Group 10", won: false, score: "1-1" },
+          { teams: "Cordoba CF B - CD San Roque de Lepe", pick: "Double Chance and Both Teams To Score | Full Time - 1X - No", odds: "3.39", time: "2:30 pm, Sat 19/12", league: "Tercera Federacion, Group 10", won: false, score: "1-1" },
           { teams: "Nakhon Pathom United FC - Khon Kaen United FC", pick: "1X2 | Full Time - 1", odds: "3.00", time: "3:00 pm, Sat 19/12", league: "Thai League 2", won: true, score: "3-2" },
-          { teams: "RC Arbaa - USM Blida", pick: "1X2 | Full Time - 1", odds: "3.62", time: "4:00 pm, Sat 19/12", league: "Ligue 2", won: false, score: "0-2" },
+          { teams: "RC Arbaa - USM Blida", pick: "1X2 | Full Time - 2", odds: "3.62", time: "4:00 pm, Sat 19/12", league: "Ligue 2", won: true, score: "0-2" },
         ],
       },
       {
@@ -4402,7 +4402,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=232", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=233", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
