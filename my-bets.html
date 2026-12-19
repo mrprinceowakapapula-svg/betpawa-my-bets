@@ -2946,7 +2946,7 @@
        --------------------------------------------------------------------- */
     bets: [
       {
-        type: "Multibet", legs: 3, status: "won", big: true, date: "10:45 am, Sat 19/12/2026", id: "14369802777", odds: "36.81", stake: "150000.00", potential: "5371500.00", bonus: "165645.00", payout: "5687145.00",
+        type: "Multibet", legs: 3, status: "lost", date: "10:45 am, Sat 19/12/2026", id: "14369802777", odds: "36.81", stake: "150000.00", payout: null,
         placed: "Sat 19/12/2026 at 10:45 am",
         selections: [
           { teams: "Cordoba CF B - CD San Roque de Lepe", pick: "Double Chance and Both Teams To Score | Full Time - 1X - No", odds: "3.39", time: "2:30 pm, Sat 19/12", league: "Tercera Federacion, Group 10", won: false, score: "1-1" },
@@ -4400,7 +4400,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=223", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=224", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
