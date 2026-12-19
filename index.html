@@ -821,8 +821,8 @@
   }
 
   .tk-pill .dot {
-    width: 8px;
-    height: 8px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
     background: #74a806;
   }
@@ -1075,8 +1075,8 @@
   }
 
   .tk-leg-odds i {
-    width: 8px;
-    height: 8px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
     background: #74a806;
   }
@@ -1154,8 +1154,8 @@
   }
 
   .tk-legend i {
-    width: 9px;
-    height: 9px;
+    width: 10.5px;
+    height: 10.5px;
     border-radius: 50%;
     background: #8b8d8f;
   }
@@ -4400,7 +4400,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=224", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=225", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
