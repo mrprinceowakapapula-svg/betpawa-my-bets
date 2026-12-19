@@ -1224,35 +1224,18 @@
     gap: 10px;
   }
 
-  .sf-logo { display: block; width: 106px; height: auto; }
+  .sf-logo { display: block; width: 101px; height: auto; margin-left: -4px; }
 
   .sf-country {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    height: 36px;
-    padding: 0 10px 0 11px;
+    display: block;
+    padding: 0;
     border: 0;
-    border-radius: 18px;
-    background: #32373a;
-    color: #fff;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 600;
+    background: none;
+    line-height: 0;
     cursor: pointer;
   }
 
-  .sf-country .flag {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    overflow: hidden;
-    flex: none;
-    background: #000;
-  }
-
-  .sf-country .flag img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .sf-country .chev { width: 14px; height: 14px; opacity: .8; }
+  .sf-country img { display: block; width: 116px; height: auto; }
 
   .sf-partner {
     display: flex;
@@ -2697,13 +2680,9 @@
     <div class="tk-sheet" id="ticketSheet"></div>
     <div class="site-foot">
       <div class="sf-top">
-        <img class="sf-logo" src="betpawa-foot.png" alt="betPawa">
+        <img class="sf-logo" src="foot-betpawa.png" alt="betPawa">
         <button class="sf-country" type="button">
-          <span class="flag">
-            <img src="uganda-flag.png" alt="">
-          </span>
-          Uganda
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+          <img src="foot-uganda.png" alt="Uganda">
         </button>
       </div>
       <div class="sf-partner">Official Partner</div>
@@ -4401,7 +4380,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=238", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=239", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
