@@ -1592,14 +1592,15 @@
   .hm-count-pill {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     background: var(--lime-bright);
     color: #1f3d00;
     border-radius: 999px;
     padding: 3px 10px 3px 9px;
     font-size: 14px;
     line-height: 1.2;
-    font-weight: 800;
+    font-weight: 700;
+    letter-spacing: -.2px;
   }
   .hm-count-pill svg { width: 16px; height: 16px; }
 
@@ -2603,10 +2604,10 @@
 
     <div class="hm-foot-head">
       <span class="hm-sport">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.35"/><path d="M12 7.45 17 11.03 16.1 16.23 7.9 16.23 7 11.03Z"/><path d="M12 2.65v4.8M21.18 10.22 17 11.03M18.51 18.71 16.1 16.23M5.49 18.71 7.9 16.23M2.82 10.22 7 11.03"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.35"/><path d="M12 7.05 16.55 10.99 15.75 16.38 8.25 16.38 7.45 10.99Z"/><path d="M12 2.65v4.4M21.18 10.22 16.55 10.99M18.51 18.71 15.75 16.38M5.49 18.71 8.25 16.38M2.82 10.22 7.45 10.99"/></svg>
         Football
       </span>
-      <span class="hm-count-pill">998 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>
+      <span class="hm-count-pill">998 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>
     </div>
 
     <div class="hm-1up">
@@ -2691,7 +2692,7 @@
     </div>
 
     <button class="hm-viewall" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.35"/><path d="M12 7.45 17 11.03 16.1 16.23 7.9 16.23 7 11.03Z"/><path d="M12 2.65v4.8M21.18 10.22 17 11.03M18.51 18.71 16.1 16.23M5.49 18.71 7.9 16.23M2.82 10.22 7 11.03"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.35"/><path d="M12 7.05 16.55 10.99 15.75 16.38 8.25 16.38 7.45 10.99Z"/><path d="M12 2.65v4.4M21.18 10.22 16.55 10.99M18.51 18.71 15.75 16.38M5.49 18.71 8.25 16.38M2.82 10.22 7.45 10.99"/></svg>
       View All Football (998)
     </button>
 
@@ -2700,7 +2701,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
         Live
       </span>
-      <span class="hm-count-pill">19 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>
+      <span class="hm-count-pill">19 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>
     </div>
 
     <div class="hm-live-card">
@@ -4615,7 +4616,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=218", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=219", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
