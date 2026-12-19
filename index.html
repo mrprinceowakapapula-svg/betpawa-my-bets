@@ -2238,8 +2238,8 @@
 
   .pg-spinner {
     position: relative;
-    width: 34.5px;
-    height: 34.5px;
+    width: 33px;
+    height: 33px;
     animation: pg-turn 1.4s linear infinite;
   }
 
@@ -4425,7 +4425,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=247", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=248", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
