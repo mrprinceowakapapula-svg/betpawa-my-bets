@@ -2263,8 +2263,7 @@
   }
 
   #pageLoader.center {
-    align-items: center;
-    padding-top: 0;
+    padding-top: calc(clamp(140px, 50vw, 338px) + 42px);
   }
 
   /* The whole fan orbits; the fixed per-bar fade makes each bar chase the
@@ -4426,7 +4425,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=245", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=246", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
