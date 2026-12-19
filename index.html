@@ -2230,7 +2230,7 @@
     padding-top: clamp(140px, 50vw, 338px);
     opacity: 0;
     pointer-events: none;
-    transition: opacity .16s ease;
+    transition: opacity .1s ease;
   }
 
   #pageLoader.show { opacity: 1; pointer-events: auto; }
@@ -2240,7 +2240,7 @@
     position: relative;
     width: 33px;
     height: 33px;
-    animation: pg-turn 1.4s linear infinite;
+    animation: pg-turn .65s linear infinite;
   }
 
   .pg-spinner span {
@@ -3777,7 +3777,7 @@
   const navBar = document.querySelector(".bottom-nav");
   let pageLoaderTimer = null;
   let pageLoaderFade = null;
-  const showLoading = (ms = 300) => {
+  const showLoading = (ms = 200) => {
     clearTimeout(pageLoaderTimer);
     clearTimeout(pageLoaderFade);
     const betslipOpen = document.body.classList.contains("betslip-open");
@@ -3794,7 +3794,7 @@
     pageLoader.classList.add("show");
     pageLoaderTimer = setTimeout(() => {
       pageLoader.classList.remove("show");
-      pageLoaderFade = setTimeout(() => { pageLoader.hidden = true; }, 180);
+      pageLoaderFade = setTimeout(() => { pageLoader.hidden = true; }, 100);
     }, ms);
   };
 
@@ -3848,7 +3848,7 @@
     ticketView.style.top = topStack.getBoundingClientRect().bottom + "px";
     ticketView.scrollTop = 0;
     document.body.classList.add("ticket-open");
-    showLoading(480);
+    showLoading(280);
   };
 
   const closeTicket = () => {
@@ -4133,7 +4133,7 @@
     setSportTab("home");
     setNav(null);
     window.scrollTo({ top: 0 });
-    if (!silent) showLoading(480);
+    if (!silent) showLoading(280);
   };
 
   const openBetslip = () => {
@@ -4142,7 +4142,7 @@
     betslipView.scrollTop = 0;
     document.body.classList.add("betslip-open");
     setNav("betslip");
-    showLoading(480);
+    showLoading(280);
   };
 
   const closeBetslip = (silent = false) => {
@@ -4150,7 +4150,7 @@
     document.body.classList.remove("betslip-open");
     closeHome();
     setNav("mybets");
-    if (!silent) showLoading(380);
+    if (!silent) showLoading(220);
   };
 
   navItems.forEach(item => {
@@ -4259,7 +4259,7 @@
     if (document.body.classList.contains("ticket-open") && el.closest(".bottom-nav")) return;
     if (el.id === "navMore" || el.id === "amtToggle" || el.id === "backToTop") return;
     const isNav = el.closest(".bottom-nav, .sport-nav, .bet-tabs, .bet-card, .bs-head");
-    showLoading(isNav ? 420 : 280);
+    showLoading(isNav ? 240 : 180);
   }, true);
 
   /* Floating back-to-top: appears while scrolling down, hides when scrolling back up */
@@ -4424,7 +4424,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=250", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=251", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
