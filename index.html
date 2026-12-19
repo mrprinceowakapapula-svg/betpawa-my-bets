@@ -2921,8 +2921,8 @@
       emptyOpen: "No open bets yet.",
       emptySettled: "No settled bets yet.",
       emptyVirtuals: "No virtuals bets yet.",
-      termsHTML: `All bets are accepted and settled in accordance with our<br>
-        <a href="#" onclick="return false">Terms and Conditions</a>
+      termsHTML: `All bets are accepted and settled in accordance<br>
+        with our <a href="#" onclick="return false">Terms and Conditions</a>
         and <a href="#" onclick="return false">Rules</a>.`,
     },
 
@@ -4401,7 +4401,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=236", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=237", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
