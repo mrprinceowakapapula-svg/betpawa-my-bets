@@ -1774,10 +1774,10 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2px;
-    padding: 3px 0 8px;
+    gap: 3px;
+    padding: 2px 0 8px;
     color: #b1b5b8;
-    font-size: clamp(11.8px, 3.2vw, 12.2px);
+    font-size: clamp(10.8px, 2.9vw, 11.3px);
     font-weight: 400;
     letter-spacing: .1px;
     line-height: 15px;
@@ -1791,15 +1791,16 @@
 
   .nav-badge {
     position: absolute;
-    top: -6px;
-    right: -12px;
-    min-width: 18px;
-    height: 18px;
-    padding: 0 4px;
-    border-radius: 9px;
+    top: 0;
+    right: -10px;
+    box-sizing: border-box;
+    min-width: 16px;
+    height: 16px;
+    padding: 0;
+    border-radius: 8px;
     background: var(--lime-bright);
     color: #1a2400;
-    font-size: 11px;
+    font-size: 9.5px;
     font-weight: 800;
     line-height: 1;
     letter-spacing: 0;
@@ -1809,8 +1810,8 @@
   }
 
   .bottom-nav .nav-ico {
-    width: 23px;
-    height: 23px;
+    width: 25px;
+    height: 25px;
     flex: none;
     background-repeat: no-repeat;
     background-position: center;
@@ -2880,7 +2881,7 @@
         <span class="nav-ico ico-mybets" aria-hidden="true"></span>
         <span class="nav-badge">1</span>
       </span>
-      My bets
+      My Bets
     </button>
     <button class="nav-item">
       <span class="nav-ico ico-account" aria-hidden="true"></span>
@@ -4424,7 +4425,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=240", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=241", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
