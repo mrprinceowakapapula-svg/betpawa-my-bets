@@ -2900,11 +2900,11 @@
       if (!seen) sessionStorage.setItem("pl-seen", "1");
     } catch (e) { /* storage unavailable: still show the splash once */ }
     if (seen) { pl.remove(); return; }
-    // The sheet lives under a second, then fades away: always gone inside 1 s.
+    // The sheet fades away well inside a second, even with slow first paint.
     setTimeout(() => {
       pl.classList.add("hide");
       setTimeout(() => pl.remove(), 200);
-    }, 780);
+    }, 650);
   })();
 
   /* ═══════════════════════════════════════════════════════════════════════
@@ -4028,7 +4028,7 @@
       const sharedBet = shared ? bets.find(b => b.id === shared.id) : null;
       if (sharedBet) {
         const splash = document.getElementById("preloader");
-        setTimeout(() => openTicket(sharedBet, true), splash ? 980 : 80);
+        setTimeout(() => openTicket(sharedBet, true), splash ? 850 : 80);
         return;
       }
     }
@@ -4424,7 +4424,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=249", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=250", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
