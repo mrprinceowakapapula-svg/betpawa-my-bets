@@ -1097,7 +1097,7 @@
     line-height: 16px;
   }
 
-  .tk-ball { width: 19.5px; height: 19.5px; flex: none; color: #75797a; }
+  .tk-ball { width: 17.5px; height: 17.5px; flex: none; color: #75797a; }
 
   .tk-teams {
     flex: 1;
@@ -4401,7 +4401,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=227", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=228", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
