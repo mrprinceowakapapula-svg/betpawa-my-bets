@@ -1045,8 +1045,8 @@
   }
 
   .tk-sheet.lost .tk-sels {
-    margin-top: 0;
-    border-top: 0;
+    margin-top: 11px;
+    border-top: 1px solid #ececec;
   }
 
   .tk-sel { padding: 10px 0; }
@@ -4401,7 +4401,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=237", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=238", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
