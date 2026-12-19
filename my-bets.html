@@ -2481,6 +2481,323 @@
     cursor: pointer;
   }
 
+  /* ---------- Visual polish layer (app chrome, cards, ticket) ---------- */
+  .bet-tabs {
+    background: linear-gradient(180deg, #f7f8f8 0%, #f0f2f1 100%);
+    border-bottom: 1px solid #e2e5e3;
+  }
+  .bet-tab { transition: color .15s ease; }
+  .bet-tab.active::after {
+    left: 24%;
+    right: 24%;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: linear-gradient(90deg, #a6ee00, #83cf00);
+    box-shadow: 0 0 8px rgba(156,232,0,.45);
+  }
+  .tab-count { background: linear-gradient(180deg, #e2e5e3, #d2d5d3); }
+
+  .hide-lost {
+    background: linear-gradient(180deg, #fff 0%, #fcfdfc 100%);
+    border: 1px solid rgba(18,26,21,.06);
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(18,26,21,.05), 0 6px 16px rgba(18,26,21,.07);
+  }
+  .hide-lost .eye { color: #5f6664; }
+
+  .switch .slider {
+    background: #dfe2e0;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,.12);
+  }
+  .switch .slider::before { box-shadow: 0 2px 5px rgba(0,0,0,.22); }
+  .switch input:checked + .slider {
+    background: linear-gradient(180deg, #a6ee00, #8fd600);
+    box-shadow: 0 2px 8px rgba(140,214,0,.35), inset 0 1px 2px rgba(0,0,0,.06);
+  }
+
+  .bet-card {
+    border: 1px solid rgba(18,26,21,.05);
+    box-shadow: 0 1px 2px rgba(18,26,21,.05), 0 8px 20px rgba(18,26,21,.07);
+    transition: transform .16s ease, box-shadow .16s ease;
+  }
+  .bet-card.won { background: linear-gradient(180deg, #fff 0%, #fdfff6 100%); }
+  .bet-card.open { background: linear-gradient(180deg, #fff 0%, #f9fbfa 100%); }
+  .bet-card.tappable:active {
+    transform: scale(.992);
+    box-shadow: 0 1px 2px rgba(18,26,21,.05), 0 4px 12px rgba(18,26,21,.08);
+  }
+  .leg-count {
+    background: #eff6e1;
+    color: #3d5a10;
+    box-shadow: inset 0 0 0 1px #dbe9bd;
+  }
+  .status-pill { letter-spacing: .1px; }
+  .status-pill.won {
+    background: linear-gradient(180deg, #a8f000, #8dd400);
+    box-shadow: 0 2px 6px rgba(140,214,0,.32);
+  }
+  .status-pill.lost {
+    background: linear-gradient(180deg, #dd4327, #c13318);
+    box-shadow: 0 2px 6px rgba(204,55,27,.28);
+  }
+  .status-pill.open {
+    background: linear-gradient(180deg, #646b6e, #4e5558);
+    box-shadow: 0 2px 6px rgba(40,45,48,.25);
+  }
+  .bet-details {
+    background: linear-gradient(180deg, #f5f6f6, #edefee);
+    border: 1px solid #e7eae8;
+    border-radius: 10px;
+    padding: 8px 12px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+  }
+  .detail-row .label { color: #6c7170; }
+  .detail-row.payout .value { color: #173a06; }
+  .detail-row.payout .ugx { color: #5b7826; }
+
+  .empty-open h3 { color: #2f3431; }
+  .empty-open .browse-btn,
+  .bs-empty .bs-browse {
+    background: linear-gradient(180deg, #abf200, #93dc00);
+    border-radius: 11px;
+    box-shadow: 0 5px 14px rgba(126,204,0,.32), inset 0 1px 0 rgba(255,255,255,.4);
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .empty-open .browse-btn:active,
+  .bs-empty .bs-browse:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 6px rgba(126,204,0,.28), inset 0 1px 0 rgba(255,255,255,.3);
+  }
+
+  .promo-banner {
+    background: linear-gradient(90deg, #a9f000 0%, #95df00 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 -2px 8px rgba(0,0,0,.08);
+  }
+
+  .bottom-nav {
+    background: linear-gradient(180deg, #2c3235 0%, #22272a 100%);
+    border-top: 1px solid rgba(255,255,255,.06);
+    box-shadow: 0 -6px 18px rgba(0,0,0,.16);
+  }
+  .bottom-nav::after { background: #22272a; }
+  .bottom-nav .nav-item { transition: color .15s ease; }
+  .bottom-nav .nav-item.active { text-shadow: 0 0 12px rgba(156,232,0,.35); }
+  .bottom-nav .nav-item.active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 24px;
+    height: 2.5px;
+    border-radius: 0 0 3px 3px;
+    background: var(--lime-bright);
+    box-shadow: 0 0 9px rgba(156,232,0,.55);
+  }
+
+  .betslip-view {
+    background: radial-gradient(130% 55% at 50% 0%, #21282c 0%, #171b1e 55%, #121518 100%);
+  }
+  .bs-tabs { box-shadow: inset 0 1px 2px rgba(0,0,0,.25); }
+  .bs-tab.active {
+    background: linear-gradient(180deg, #4f5559, #454b4f);
+    box-shadow: 0 1px 3px rgba(0,0,0,.25);
+  }
+  .bs-bonus {
+    background: linear-gradient(135deg, #0f6579, #0a576b);
+    box-shadow: 0 4px 12px rgba(0,0,0,.18);
+  }
+  .bs-empty h3 { letter-spacing: .1px; }
+  .install-banner {
+    background: linear-gradient(180deg, #2b3134, #22272a);
+    box-shadow: 0 4px 12px rgba(0,0,0,.12);
+  }
+
+  .share-card {
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,.6);
+    box-shadow: 0 2px 6px rgba(0,0,0,.08), 0 18px 46px rgba(0,0,0,.26);
+  }
+  .share-btn {
+    border-radius: 10px;
+    border-color: #d5d9d7;
+    box-shadow: 0 1px 2px rgba(0,0,0,.06);
+    transition: background .12s ease, transform .12s ease;
+  }
+  .share-btn:active { transform: scale(.96); }
+
+  /* Ticket enhancements */
+  .ticket-view {
+    background: linear-gradient(180deg, #f4f6f5 0%, #eef0ef 320px, #f1f3f2 100%);
+  }
+  .tk-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding: 9px 14px 12px 10px;
+    background: rgba(243,245,244,.9);
+    -webkit-backdrop-filter: blur(12px) saturate(1.2);
+    backdrop-filter: blur(12px) saturate(1.2);
+    border-bottom: 1px solid rgba(18,26,21,.05);
+  }
+  .tk-back {
+    width: 32px;
+    height: 32px;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid #e6e9e7;
+    box-shadow: 0 1px 3px rgba(0,0,0,.08);
+    transition: background .12s ease, transform .12s ease;
+  }
+  .tk-back:active { background: #f2f4f3; transform: scale(.94); }
+  .tk-betid {
+    padding: 6px 13px 6px 12px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid #e6e9e7;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    line-height: 1.2;
+    letter-spacing: .15px;
+  }
+  .tk-sheet {
+    border-radius: 18px;
+    border: 1px solid rgba(18,26,21,.05);
+    box-shadow: 0 1px 2px rgba(18,26,21,.05), 0 12px 30px rgba(18,26,21,.10);
+  }
+  .tk-head { padding-top: 9px; }
+  .tk-type { letter-spacing: .1px; }
+  .tk-count {
+    width: 20px;
+    height: 20px;
+    background: #eef6dd;
+    border-color: #d8e8b4;
+    color: #2f4d05;
+  }
+  .tk-pills { margin: 9px 0 10px; }
+  .tk-pill {
+    min-height: 20px;
+    padding: 3px 7px 3px 11px;
+    background: #f3f9e9;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  .tk-pill .dot { box-shadow: 0 0 0 2px rgba(116,168,6,.15); }
+  .tk-pill.miss { background: #fdf1ee; }
+  .tk-pill.miss .dot { box-shadow: 0 0 0 2px rgba(204,55,27,.14); }
+
+  .tk-summary {
+    background: linear-gradient(180deg, #f7f8f8 0%, #eef0ef 100%);
+    border: 1px solid #e8ebea;
+    border-radius: 12px;
+    padding: 10px 12px 11px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 1px 2px rgba(18,26,21,.03);
+  }
+  .tk-row { color: #4a4e50; }
+  .tk-value { font-variant-numeric: tabular-nums; }
+  .tk-row.total {
+    margin-top: 3px;
+    padding-top: 7px;
+    border-top: 1px dashed #d3d8d5;
+    font-size: clamp(12px, 3.1vw, 12.6px);
+  }
+  .tk-row.total .tk-value {
+    font-size: clamp(14.6px, 3.85vw, 15.6px);
+    color: #173a06;
+  }
+  .tk-row.total .tk-ugx { color: #5d7a2a; }
+
+  .tk-share {
+    height: 42px;
+    margin-top: 14px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #abf200 0%, #93dc00 100%);
+    color: #123300;
+    letter-spacing: .25px;
+    box-shadow: 0 5px 14px rgba(126,204,0,.32), inset 0 1px 0 rgba(255,255,255,.45);
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+  }
+  .tk-share svg { width: 19px; height: 19px; }
+  .tk-share:active {
+    transform: translateY(1px) scale(.997);
+    box-shadow: 0 2px 6px rgba(126,204,0,.28), inset 0 1px 0 rgba(255,255,255,.35);
+    filter: brightness(.98);
+  }
+  .tk-open-bp {
+    height: 42px;
+    margin-top: 9px;
+    border-radius: 12px;
+    border-color: #d7dbd9;
+    background: linear-gradient(180deg, #fff, #f7f8f8);
+    box-shadow: 0 1px 2px rgba(18,26,21,.05);
+    transition: background .12s ease;
+  }
+  .tk-open-bp:active { background: #eef0ef; }
+
+  .tk-sels {
+    margin-top: 12px;
+    border-top: 0;
+  }
+  .tk-sheet.lost .tk-sels { margin-top: 12px; }
+  .tk-sel {
+    padding: 10px 11px;
+    background: #fafbfa;
+    border: 1px solid #edf0ee;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(18,26,21,.035);
+  }
+  .tk-sel + .tk-sel {
+    margin-top: 8px;
+    border-top: 1px solid #edf0ee;
+  }
+  .tk-sel:has(.tk-leg-odds.miss) {
+    background: #fffafa;
+    border-color: #f4dcd7;
+  }
+  .tk-time { color: #8d9193; font-weight: 500; }
+  .tk-leg-odds {
+    gap: 5px;
+    padding: 3px 8px 3px 7px;
+    border-radius: 999px;
+    background: #f0f7e0;
+    color: #46630b;
+    line-height: 1.15;
+  }
+  .tk-leg-odds i {
+    width: 7px;
+    height: 7px;
+    box-shadow: 0 0 0 2px rgba(116,168,6,.18);
+  }
+  .tk-leg-odds.miss { background: #fdeeea; color: var(--red); }
+  .tk-leg-odds.miss i { box-shadow: 0 0 0 2px rgba(204,55,27,.16); }
+  .tk-match { margin-top: 6px; color: #3f4345; }
+  .tk-teams { font-weight: 600; color: #303436; }
+  .tk-score {
+    padding: 1.5px 6px;
+    border-radius: 6px;
+    background: #eef1ef;
+    font-size: clamp(11.4px, 2.96vw, 12px);
+    font-weight: 700;
+    color: #1f2224;
+    line-height: 1.25;
+    letter-spacing: .1px;
+  }
+  .tk-league { margin-top: 4px; color: #898d8f; }
+  .tk-market { margin-top: 4px; color: #1d2022; font-weight: 650; }
+  .tk-foot {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed #e1e4e2;
+  }
+  .tk-placed { color: #8d9193; line-height: 1.5; }
+  .tk-legend { color: #3b3f41; gap: 12px; }
+  .tk-terms {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top-color: #eff1f0;
+    color: #939799;
+  }
+  .tk-terms a { color: #6b6f71; }
+
 </style>
 </head>
 <body>
@@ -4616,7 +4933,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=219", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=220", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
