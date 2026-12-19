@@ -1774,10 +1774,10 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 3px;
+    gap: clamp(2px, .76vw, 3px);
     padding: 2px 0 8px;
     color: #b1b5b8;
-    font-size: clamp(10.8px, 2.9vw, 11.3px);
+    font-size: clamp(10.5px, 2.88vw, 11.3px);
     font-weight: 400;
     letter-spacing: .1px;
     line-height: 15px;
@@ -1792,15 +1792,15 @@
   .nav-badge {
     position: absolute;
     top: 0;
-    right: -10px;
+    right: -9px;
     box-sizing: border-box;
-    min-width: 16px;
-    height: 16px;
+    min-width: clamp(13px, 3.85vw, 15.2px);
+    height: clamp(13px, 3.85vw, 15.2px);
     padding: 0;
-    border-radius: 8px;
+    border-radius: 50%;
     background: var(--lime-bright);
     color: #1a2400;
-    font-size: 9.5px;
+    font-size: clamp(8px, 2.3vw, 9px);
     font-weight: 800;
     line-height: 1;
     letter-spacing: 0;
@@ -1810,8 +1810,8 @@
   }
 
   .bottom-nav .nav-ico {
-    width: 25px;
-    height: 25px;
+    width: clamp(21px, 6.36vw, 25px);
+    height: clamp(21px, 6.36vw, 25px);
     flex: none;
     background-repeat: no-repeat;
     background-position: center;
@@ -4425,7 +4425,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=241", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=242", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
