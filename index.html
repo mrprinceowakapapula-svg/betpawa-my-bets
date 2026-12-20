@@ -233,6 +233,7 @@
   .nav-more {
     background: #2f3437;
     border: none;
+    border-left: 1px solid #4b5053;
     color: var(--lime-bright);
     width: clamp(44px, 11.3vw, 48px);
     display: flex;
@@ -4737,7 +4738,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=256", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=257", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
