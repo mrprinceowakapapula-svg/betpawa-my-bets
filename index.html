@@ -1305,7 +1305,7 @@
   .tk-live-reuse svg,
   .tk-live-share svg { width: 17px; height: 17px; flex: none; }
 
-  .tk-reuse-ic { display: block; width: 16.9px; height: 17.5px; flex: none; }
+  .tk-reuse-ic { display: block; width: 16.908px; height: 17.512px; flex: none; image-rendering: pixelated; }
 
   .tk-live-reuse i {
     display: inline-flex;
@@ -5181,7 +5181,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=268", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=269", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
