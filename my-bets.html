@@ -2042,6 +2042,8 @@
 
   .nav-ico-wrap { position: relative; display: flex; }
 
+  .nav-badge[hidden] { display: none; }
+
   .nav-badge {
     position: absolute;
     top: 0;
@@ -3132,7 +3134,7 @@
     <button class="nav-item active">
       <span class="nav-ico-wrap">
         <span class="nav-ico ico-mybets" aria-hidden="true"></span>
-        <span class="nav-badge">1</span>
+        <span class="nav-badge" id="navBadge">1</span>
       </span>
       My Bets
     </button>
@@ -4028,6 +4030,9 @@
   const openCountEl = document.getElementById("openCount");
   openCountEl.textContent = openBetsCount || "";
   openCountEl.hidden = !openBetsCount;
+  const navBadge = document.getElementById("navBadge");
+  navBadge.textContent = openBetsCount || "";
+  navBadge.hidden = !openBetsCount;
 
   document.getElementById("hideLost").addEventListener("change", (e) => {
     hideLost = e.target.checked;
@@ -4732,7 +4737,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=254", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=255", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
