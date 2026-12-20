@@ -3218,12 +3218,12 @@
        --------------------------------------------------------------------- */
     bets: [
       {
-        type: "Multibet", legs: 3, status: "open", date: "10:27 am, Sun 20/12/2026", id: "14385025521", odds: "31.48", stake: "1.00", potential: "30.48", bonus: "0.94", payout: "32.42",
+        type: "Multibet", legs: 3, status: "won", big: true, date: "10:27 am, Sun 20/12/2026", id: "14393214859", odds: "31.48", stake: "150000.00", potential: "4572646.95", bonus: "141679.40", payout: "4864326.35",
         placed: "Sun 20/12/2026 at 10:27 am",
         selections: [
-          { teams: "Mombasa United FC - Posta Rangers FC", pick: "1X2 | Full Time - 1", odds: "3.29", live: "2H | 48'", league: "Premier League", score: "0 - 0" },
-          { teams: "Colchester United - Fleetwood Town", pick: "1X2 | Full Time - 1", odds: "2.79", live: "1H | 11'", league: "League Two", score: "0 - 0" },
-          { teams: "FC Vaduz - FC Lugano", pick: "1X2 | Full Time - 1", odds: "3.43", live: "1H | 10'", league: "Super League", score: "0 - 0" },
+          { teams: "Albacete Balompie - RCD Mallorca", pick: "Double Chance and Both Teams To Score | Full Time - X2 - Yes", odds: "3.29", time: "4:00 pm, Sun 20/12", league: "LaLiga 2", won: true, score: "1-1", underline: true },
+          { teams: "Colchester United - Fleetwood Town", pick: "Double Chance and Both Teams To Score | Full Time - X2 - No", odds: "2.79", time: "4:00 pm, Sun 20/12", league: "League Two", won: true, score: "0-1", underline: true },
+          { teams: "Rayo Vallecano - Malaga CF", pick: "Both Teams To Score | First Half - Yes", odds: "3.43", time: "4:00 pm, Sun 20/12", league: "LaLiga", won: true, score: "3-2", underline: true },
         ],
       },
       {
@@ -4732,7 +4732,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=253", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=254", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
