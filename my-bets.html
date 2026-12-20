@@ -1479,6 +1479,26 @@
 
   .tk-sheet.open:not(.inplay) .tk-pills { margin: 10px 0 8px; }
 
+  .tk-sheet.open:not(.inplay) {
+    width: calc(100% - 31px);
+    margin-left: 14px;
+    margin-right: auto;
+    padding-left: 12.4px;
+    padding-right: 12.4px;
+  }
+
+  .tk-sheet.open:not(.inplay) .tk-live-reuse,
+  .tk-sheet.open:not(.inplay) .tk-live-share {
+    gap: 8.5px;
+    font-size: 11.4px;
+  }
+
+  .tk-sheet.open:not(.inplay) .tk-live-reuse i {
+    width: 21.5px;
+    height: 21.5px;
+    font-size: 11px;
+  }
+
   .tk-sheet.open:not(.inplay) .tk-sel { padding: 12px 0 8px; }
 
   .tk-sheet.open:not(.inplay) .tk-foot { margin-top: 10px; }
@@ -4758,7 +4778,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=262", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=263", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
