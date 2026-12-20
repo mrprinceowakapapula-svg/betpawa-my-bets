@@ -1305,7 +1305,9 @@
   .tk-live-reuse svg,
   .tk-live-share svg { width: 17px; height: 17px; flex: none; }
 
-  .tk-reuse-ic { display: block; width: 16.908px; height: 17.512px; flex: none; image-rendering: pixelated; }
+  .tk-reuse-ic { display: block; width: 16.908px; height: 17.512px; flex: none; }
+  .tk-live-reuse .tk-reuse-ic,
+  .tk-live-share .tk-reuse-ic { width: 16.908px; height: 17.512px; }
 
   .tk-live-reuse i {
     display: inline-flex;
@@ -4065,7 +4067,7 @@
 
   const SHARE_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3.55"/><circle cx="6" cy="12" r="3.55"/><circle cx="18" cy="19" r="3.55"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>`;
 
-  const REUSE_SVG = `<img class="tk-reuse-ic" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAdCAIAAAA2M5tmAAAE3klEQVR42q2WX0xaVxzHz+Ve5F4kePUCBmdNXIvSqoAPtYjNlLA0rujWLE1rbHzysa5LtizN3uz7liV9m1mbdsYMIZ2ZbjZNnFuMNqnIIhEWrW0j/4ThBZmgR+4f7h6uRaS60WTfnId7zu/ezz3n9zu/8zuIIAjgOAmCwDAMgiAYhkkkkiLr3t6eVCqVSqUAAJ7nURQttCJFUI7jOI7DcbyIksvl3kSfNH4AFQQBQZDCBwAAhBAAkEwmY7FYKpWSSCRqtbq2tpYkSQghQRB5SjAYjEQi7e3tx89U1Pb29tzc3MLCgtfrTafTyWQyk8mgKEqSpEajqaio6Ozs7O7uPnXqlLimwcFBt9t99+7drq4uAAB24MEjxL9v3/7y8ePHOI7ncjmlUokT5YRckc1m4T4TjcWfr79cXVv/weG8fv36rVtDAIAV35+h8OZ+lhU52NHggNnZ31wu15MnTyorKy9cuGC326urq9VqtUqlghCGw+FYLPbq1Sun0xkIBO7duwcAuHjxolKppCgqkUgcRlkQhJwg5ATh19nfP7jc805t3Xud1m9HvguGIiyXy7225lsimQqGIl99/Y3B2NrcYhz65NMWg6nFYPp+dEx84RC67F356MrHlVWq3g+vTE79UgTKMhzcZwpHnq+//OzzL5pbjF1WG6XSGIytP078JJoOl//06dPFxcWmpqabN29euvR+UeikUhSAg824tPTHo0ePysrKOI5Tq9XiVuV5fn9/HxT6NBr9a2FhQSaTXb169U1ioeJxen5+/v79+ziOUxRF07RCocAwrKqqSsyFQ6jD4VhcXFSpVBaLBfyrNBpVW1vbwMDA5uYmjuOJREKj0chkMr1ef/78+SPQra0tFEV1Ot3Zs2fBf8liMVss5lRqhySVPC+gKAIA4Lgchr1OLZZlg8GgrkH/7mnd1M/Tb8b62MbnjnTTmb09mM13MTGjcByXy+UqlQqUJjGTxWlCmHU6nZFIpKenx2QyAAAkIpRl2fypU7rEb9PptMvlevjwYTgcPvQphmG7u7sAgGg0CoAJvKV2dnZWV1chhPlASVAULSsr02q1qVTK7/eXCGJZHgAgRmZjYwNCWFdXV12tPoQSBGG32xUKxcrKSiAQKgWaP5XT6V2Px1NeXm4wGPJWCQCAIIi+vj6tVuvz+ZaWlkqB5s9lj8czOzur1WptNtsRKIIgOt1pkiQDgYDP54vF4qU71O12P3v2jKIos9l8JIKCIHAcNz09bbVatVrtnTt3hAJxHCecoLGxsTNnzjQ2No6OjhaOY3kfdXR0rK2t0TTtcrkYhunv7z937lyh+wpF0/TMzMyDBw+kUum1a9fsdnthvUKHh4fF92QyWUNDA4TQ7/e73e5QKMQwjFiXCnGZTGZ5eXlkZGR8fPzFixc2m21oaKimpkYsmuIMDmpU/idbW1tTU1MTExPi9jKZTK2trQaDQaFQZDKZYDDo8Xi8Xm88Hq+pqbFarTdu3DAajcdX06KqOzMzMzk56fP5NjY2WJbFcZwkSZ7nU6kUgiAVFRVNTU3d3d29vb0kSYoJCQDIJyRy0mUiGo0mEgmHw+H3+6PRqFwux3GcIIjm5maz2azX6+vr6088GU6C5sUwDE3THMdJJBKCICiKKtw5EEK5XP7W0FJUdK/5f6BF+gfTb//ApeRf4QAAAABJRU5ErkJggg==">`;
+  const REUSE_SVG = `<svg class="tk-reuse-ic" viewBox="0 0 28 29" aria-hidden="true"><path d="M24.20 13.78A10.60 10.60 0 1 1 20.78 6.35L24.28 9.50" fill="none" stroke="#2c2d2e" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M24.28 9.50V3.67M24.28 9.50H18.40" fill="none" stroke="#2c2d2e" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
   const FIELD_SVG = `<svg viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1.3" y="1.5" width="17.4" height="13" rx="2.5"/><path d="M10 1.5v13"/><circle cx="10" cy="8" r="3"/><path d="M1.3 5.4c1.7.4 2.7 1.4 2.7 2.6s-1 2.2-2.7 2.6M18.7 5.4c-1.7.4-2.7 1.4-2.7 2.6s1 2.2 2.7 2.6"/></svg>`;
 
@@ -5181,7 +5183,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=269", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=270", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
