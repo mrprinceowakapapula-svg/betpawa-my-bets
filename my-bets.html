@@ -1209,6 +1209,226 @@
     text-underline-offset: 2px;
   }
 
+  /* ---------- Live / open ticket sheet ---------- */
+  .tk-sheet.live {
+    width: calc(100% - 28px);
+    margin-top: 14px;
+    padding: 13px 13px 17px;
+  }
+
+  .tk-sheet.live .tk-head { padding-top: 0; }
+  .tk-sheet.live .tk-row { align-items: center; }
+  .tk-sheet.live .tk-ugx { line-height: 1; }
+  .tk-sheet.live .tk-head-right .status-pill {
+    min-height: 21px;
+    padding: 3px 9px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .status-pill.live { background: #f87800; color: #fff; }
+
+  .tk-sheet.live .tk-pills { margin: 9px 0; }
+
+  .tk-cashout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+    padding-top: 9px;
+    border-top: 1px solid #e6e6e6;
+  }
+
+  .tk-cashout-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.8px;
+    font-weight: 500;
+    color: #1d2122;
+    line-height: 1;
+  }
+
+  .tk-cashout-label svg { display: block; width: 19px; height: 13px; flex: none; }
+
+  .tk-request {
+    width: 76px;
+    height: 34px;
+    border: 0;
+    border-radius: 8px;
+    background: #252a2d;
+    color: #fff;
+    font-family: inherit;
+    font-size: 12.8px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .tk-request:active { background: #1b1f21; }
+
+  .tk-live-actions {
+    display: flex;
+    gap: 9px;
+    margin-top: 9px;
+  }
+
+  .tk-live-reuse,
+  .tk-live-share {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 34px;
+    border: 1px solid #c9c9c9;
+    border-radius: 8px;
+    background: #fff;
+    color: #1d2122;
+    font-family: inherit;
+    font-size: 12.8px;
+    font-weight: 800;
+    letter-spacing: 0;
+    cursor: pointer;
+  }
+
+  .tk-live-reuse { flex: 0 0 44.6%; }
+  .tk-live-share { flex: 1; }
+
+  .tk-live-reuse:active,
+  .tk-live-share:active { background: #f2f2f2; }
+
+  .tk-live-reuse svg,
+  .tk-live-share svg { width: 17px; height: 17px; flex: none; }
+
+  .tk-live-reuse i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    border: 1px solid #e4e4e4;
+    border-radius: 50%;
+    font-style: normal;
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .tk-live-note {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 7px;
+    padding: 12px 0 15px;
+    border-top: 1px solid #ececec;
+    border-bottom: 1px solid #ececec;
+  }
+
+  .tk-live-note svg { width: 25px; height: 21px; flex: none; }
+
+  .tk-live-note p {
+    font-size: 11.3px;
+    line-height: 15px;
+    color: #1d2122;
+    letter-spacing: 0;
+  }
+
+  .tk-live-note .tk-read {
+    color: #1d2122;
+    font-weight: 800;
+    text-decoration: underline;
+    text-decoration-thickness: 1.2px;
+    text-underline-offset: 2px;
+  }
+
+  .tk-live-sels { margin-top: 0; border-top: 0; }
+
+  .tk-live-sel { padding: 11px 0; }
+
+  .tk-live-sel .tk-sel-top { justify-content: flex-start; gap: 0; }
+  .tk-live-sel .tk-ball { width: 15.5px; height: 15.5px; }
+  .tk-live-sel .tk-league { font-size: 11.4px; }
+
+  .tk-live-tag {
+    display: inline-flex;
+    align-items: center;
+    height: 17px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #f87800;
+    color: #fff;
+    font-size: 10.8px;
+    font-weight: 800;
+    letter-spacing: .1px;
+    line-height: 1;
+  }
+
+  .tk-live-time {
+    margin-left: 7px;
+    font-size: 10.4px;
+    font-weight: 800;
+    color: #d97a00;
+    line-height: 16px;
+  }
+
+  .tk-live-sel .tk-leg-odds {
+    margin-left: auto;
+    gap: 5px;
+    font-size: 13.6px;
+    color: #1d2122;
+  }
+
+  .tk-live-sel .tk-leg-odds i { background: #7d8385; }
+
+  .tk-match.live {
+    margin-top: 3px;
+    font-size: 11.4px;
+    font-weight: 500;
+    color: #2c2e30;
+  }
+
+  .tk-live-sel .tk-teams {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+
+  .tk-score.live { color: #d97a00; font-size: 11px; font-weight: 800; letter-spacing: .2px; }
+
+  .tk-market.live {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 3px;
+    font-size: 11.4px;
+    font-weight: 800;
+    color: #1d2122;
+  }
+
+  .tk-pick { min-width: 0; }
+
+  .tk-live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex: none;
+    height: 21px;
+    padding: 0 9px;
+    border: 1px solid #e2e2e2;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 11.8px;
+    font-weight: 800;
+    color: #1d2122;
+    line-height: 1;
+  }
+
+  .tk-live-badge svg { display: block; width: 15px; height: 12px; flex: none; }
+
+  .tk-sheet.live .tk-foot { margin-top: 4px; padding-top: 13px; }
+  .tk-sheet.live .tk-placed { font-size: 13.4px; }
+
   /* ---------- Site footer under the ticket ---------- */
   .site-foot {
     flex: none;
@@ -2965,8 +3185,13 @@
        --------------------------------------------------------------------- */
     bets: [
       {
-        type: "Multibet", legs: 3, status: "open", date: "1:19 am, Sun 20/12/2026", id: "14385025521", odds: "7.48", stake: "1.00", payout: "7.70",
-        placed: "Sun 20/12/2026 at 1:19 am",
+        type: "Multibet", legs: 3, status: "open", date: "10:27 am, Sun 20/12/2026", id: "14385025521", odds: "31.48", stake: "1.00", potential: "30.48", bonus: "0.94", payout: "32.42",
+        placed: "Sun 20/12/2026 at 10:27 am",
+        selections: [
+          { teams: "Mombasa United FC - Posta Rangers FC", pick: "1X2 | Full Time - 1", odds: "3.29", live: "2H | 48'", league: "Premier League", score: "0 - 0" },
+          { teams: "Colchester United - Fleetwood Town", pick: "1X2 | Full Time - 1", odds: "2.79", live: "1H | 11'", league: "League Two", score: "0 - 0" },
+          { teams: "FC Vaduz - FC Lugano", pick: "1X2 | Full Time - 1", odds: "3.43", live: "1H | 10'", league: "Super League", score: "0 - 0" },
+        ],
       },
       {
         type: "Multibet", legs: 3, status: "lost", date: "10:45 am, Sat 19/12/2026", id: "14369802777", odds: "36.81", stake: "150000.00", payout: null,
@@ -3562,6 +3787,14 @@
 
   const SHARE_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3.55"/><circle cx="6" cy="12" r="3.55"/><circle cx="18" cy="19" r="3.55"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>`;
 
+  const REUSE_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 11.2a8.2 8.2 0 1 1-2.4-5.8"/><path d="M18.4 2.6v3.4h-3.4"/></svg>`;
+
+  const FIELD_SVG = `<svg viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1.3" y="1.5" width="17.4" height="13" rx="2.5"/><path d="M10 1.5v13"/><circle cx="10" cy="8" r="3"/><path d="M1.3 5.4c1.7.4 2.7 1.4 2.7 2.6s-1 2.2-2.7 2.6M18.7 5.4c-1.7.4-2.7 1.4-2.7 2.6s1 2.2 2.7 2.6"/></svg>`;
+
+  const CASHOUT_SVG = `<svg viewBox="0 0 24 16" fill="none" stroke="#7da70e" stroke-width="2" stroke-linejoin="round"><rect x="1.5" y="1.5" width="21" height="13" rx="3"/><circle cx="12" cy="8" r="2.5"/><circle cx="5.6" cy="8" r="1" fill="#7da70e" stroke="none"/><circle cx="18.4" cy="8" r="1" fill="#7da70e" stroke="none"/></svg>`;
+
+  const NOTE_SVG = `<svg viewBox="0 0 28 24" fill="none" aria-hidden="true"><text x="8.5" y="13" fill="#f87800" font-family="Roboto, Arial, sans-serif" font-size="9.6" font-weight="700" text-anchor="middle">3</text><path d="M2.5 14.8c1.3 5.6 6.8 8.4 12.2 6.5 5.2-1.8 8.1-7 9-10.7" stroke="#f87800" stroke-width="4.5" stroke-linecap="round"/></svg>`;
+
   const keepLineNumbers = (text) => text.replace(/\s+\(/g, "\u00A0(");
 
   const pickHTML = (text) => {
@@ -3591,8 +3824,35 @@
         </div>`).join("")}
     </div>`;
 
+  const liveSelList = (b) => `
+    <div class="tk-sels tk-live-sels">
+      ${b.selections.map(s => `
+        <div class="tk-sel tk-live-sel">
+          <div class="tk-sel-top">
+            <span class="tk-live-tag">Live</span>
+            <span class="tk-live-time">${s.live}</span>
+            <span class="tk-leg-odds live"><i></i>${s.odds}</span>
+          </div>
+          <div class="tk-match live">
+            ${BALL_SVG}
+            <span class="tk-teams">${s.teams}</span>
+            <span class="tk-score live">${s.score}</span>
+          </div>
+          <div class="tk-league">${s.league}</div>
+          <div class="tk-market live">
+            <span class="tk-pick">${pickHTML(s.pick)}</span>
+            <span class="tk-live-badge">Live${FIELD_SVG}</span>
+          </div>
+        </div>`).join("")}
+    </div>`;
+
   const legPills = (b) => {
-    if (!b.legs || !b.selections || b.status === "open") return "";
+    if (!b.legs || !b.selections) return "";
+    if (b.status === "open") {
+      return `<div class="tk-pills">
+        <div class="tk-pill pend"><span class="dot"></span>${b.selections.length || b.legs}</div>
+      </div>`;
+    }
     const wonCount = b.selections.filter(s => s.won !== false).length;
     const lostCount = b.selections.length - wonCount;
     return `<div class="tk-pills">
@@ -3800,6 +4060,7 @@
 
   const openTicket = (b, shared = false) => {
     activeTicketBet = b;
+    const live = b.status === "open";
     const won = b.status === "won";
     const stake = parseFloat(b.stake) || 0;
     const odds = parseFloat(b.odds) || 0;
@@ -3811,7 +4072,7 @@
     const payout = b.payout != null ? parseFloat(b.payout) : gross + (showBonus ? bonus : 0);
     const potential = b.potential != null ? parseFloat(b.potential) : gross - stake;
 
-    ticketSheet.className = `tk-sheet ${b.status}`;
+    ticketSheet.className = `tk-sheet ${b.status}${live ? " live" : ""}`;
     ticketSheet.innerHTML = `
       ${won ? `
         <div class="tk-hero${big ? " big" : ""}">
@@ -3825,24 +4086,38 @@
         ${b.legs ? `<span class="tk-count">${b.legs}</span>` : ""}
         <span class="tk-head-right">
           ${won ? (big ? trophySilverSVG : `<img class="trophy" src="mini-trophy-hd.png" alt="">`) : ""}
-          <span class="status-pill ${b.status}">${b.status}</span>
+          ${live ? `<span class="status-pill live">Live</span>` : `<span class="status-pill ${b.status}">${b.status}</span>`}
         </span>
       </div>
       ${legPills(b)}
       <div class="tk-summary">
         <div class="tk-row"><span>${TEXT.odds}</span><span class="tk-value">${b.odds}</span></div>
         <div class="tk-row"><span>${TEXT.stake}</span><span class="tk-value"><span class="tk-ugx">${CUR}</span>${fmt(stake)}</span></div>
-        ${won || b.status === "open" ? `
+        ${won || live ? `
           <div class="tk-row"><span>${TEXT.potential}</span><span class="tk-value"><span class="tk-ugx">${CUR}</span>${fmt(potential)}</span></div>
           ${showBonus ? `<div class="tk-row"><span>${TEXT.bonus}</span><span class="tk-value"><span class="tk-ugx">${CUR}</span>${fmt(bonus)}</span></div>` : ""}
           <div class="tk-row total"><span>${TEXT.payout}</span><span class="tk-value"><span class="tk-ugx">${CUR}</span>${fmt(payout)}</span></div>` : ""}
+        ${live ? `
+          <div class="tk-cashout">
+            <span class="tk-cashout-label">${CASHOUT_SVG}Cashout</span>
+            <button class="tk-request" type="button">Request</button>
+          </div>` : ""}
       </div>
+      ${live ? `
+        <div class="tk-live-actions">
+          <button class="tk-live-reuse" type="button">${REUSE_SVG}<span>Re-use</span><i>${b.selections ? b.selections.length : b.legs}</i></button>
+          <button class="tk-live-share" type="button">${SHARE_SVG}<span>Share</span></button>
+        </div>
+        <div class="tk-live-note">
+          ${NOTE_SVG}
+          <p>Scores here can lag behind the real game. We always settle your bet on the official result. <a href="#" onclick="return false" class="tk-read">Read more.</a></p>
+        </div>` : ""}
       ${won ? `<button class="tk-share" type="button">${SHARE_SVG}${TEXT.share}</button>` : ""}
       ${shared ? `<a class="tk-open-bp" href="${BETPAWA_URL}" target="_blank" rel="noopener">Open in betPawa</a>` : ""}
-      ${selList(b)}
+      ${live && b.selections ? liveSelList(b) : selList(b)}
       ${ticketFoot(b)}`;
 
-    ticketTopbar.hidden = false;
+    ticketTopbar.hidden = live;
     ticketBetId.textContent = `${TEXT.betId} #${b.id}`;
     ticketView.hidden = false;
     ticketView.style.top = topStack.getBoundingClientRect().bottom + "px";
@@ -4035,7 +4310,7 @@
   })();
 
   ticketSheet.addEventListener("click", (e) => {
-    if (e.target.closest(".tk-share")) openShare();
+    if (e.target.closest(".tk-share, .tk-live-share")) openShare();
   });
 
   shareModal.addEventListener("click", (e) => {
@@ -4424,7 +4699,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=251", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=252", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
