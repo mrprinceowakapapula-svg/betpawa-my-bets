@@ -1501,6 +1501,8 @@
 
   .tk-sheet.open:not(.inplay) .tk-sel { padding: 12px 0 8px; }
 
+  .tk-sheet.open:not(.inplay) .tk-cashout { border-top-color: #e4e4e4; }
+
   .tk-sheet.open:not(.inplay) .tk-foot { margin-top: 10px; }
 
   /* ---------- Site footer under the ticket ---------- */
@@ -4778,7 +4780,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=263", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=264", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
