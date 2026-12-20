@@ -2522,6 +2522,10 @@
     padding-top: calc(clamp(140px, 50vw, 338px) + 42px);
   }
 
+  #pageLoader.tabbed {
+    padding-top: 21px;
+  }
+
   /* The whole fan orbits; the fixed per-bar fade makes each bar chase the
      darker one ahead of it. */
   @keyframes pg-turn {
@@ -3975,23 +3979,6 @@
   const hideLostPanel = document.querySelector(".hide-lost");
   const spokes = Array.from({ length: 8 }, (_, i) => `<span style="--i:${i}"></span>`).join("");
   const spinnerHTML = `<div class="loader" role="status" aria-label="Loading more bets"><div class="spinner">${spokes}</div></div>`;
-  const LOADER_TABS = ["open", "virtuals"];
-  let loaderTimer = null;
-
-  const stopLoader = () => {
-    clearTimeout(loaderTimer);
-    betsList.querySelector(".loader")?.remove();
-    betsList.removeAttribute("aria-busy");
-  };
-
-  const showLoader = () => {
-    betsList.insertAdjacentHTML("beforeend", spinnerHTML);
-    betsList.setAttribute("aria-busy", "true");
-    loaderTimer = setTimeout(() => {
-      betsList.querySelector(".loader")?.remove();
-      betsList.removeAttribute("aria-busy");
-    }, 800);
-  };
 
   /* Site footer under the settled list */
   const betsFoot = document.getElementById("betsFoot");
@@ -4076,7 +4063,7 @@
   const navBar = document.querySelector(".bottom-nav");
   let pageLoaderTimer = null;
   let pageLoaderFade = null;
-  const showLoading = (ms = 200) => {
+  const showLoading = (ms = 200, tabbed = false) => {
     clearTimeout(pageLoaderTimer);
     clearTimeout(pageLoaderFade);
     const betslipOpen = document.body.classList.contains("betslip-open");
@@ -4089,6 +4076,7 @@
       ? window.innerHeight - promoBanner.getBoundingClientRect().top
       : navBar.getBoundingClientRect().height) + "px";
     pageLoader.classList.toggle("center", ticketOpen);
+    pageLoader.classList.toggle("tabbed", tabbed && !ticketOpen && !betslipOpen);
     pageLoader.hidden = false;
     pageLoader.classList.add("show");
     pageLoaderTimer = setTimeout(() => {
@@ -4556,12 +4544,10 @@
   document.querySelectorAll(".bet-tab").forEach(tab => {
     tab.addEventListener("click", () => {
       if (tab.classList.contains("active")) return;
-      stopLoader();
       document.querySelectorAll(".bet-tab").forEach(t => t.classList.remove("active"));
       tab.classList.add("active");
       hideLostPanel.hidden = tab.dataset.tab !== "settle";
       renderBets(tab.dataset.tab);
-      if (LOADER_TABS.includes(tab.dataset.tab)) showLoader();
     });
   });
 
@@ -4573,7 +4559,7 @@
     if (document.body.classList.contains("ticket-open") && el.closest(".bottom-nav")) return;
     if (el.id === "navMore" || el.id === "amtToggle" || el.id === "backToTop") return;
     const isNav = el.closest(".bottom-nav, .sport-nav, .bet-tabs, .bet-card, .bs-head");
-    showLoading(isNav ? 240 : 180);
+    showLoading(isNav ? 240 : 180, !!el.closest(".bet-tabs"));
   }, true);
 
   /* Floating back-to-top: appears while scrolling down, hides when scrolling back up */
@@ -4738,7 +4724,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=259", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=260", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
