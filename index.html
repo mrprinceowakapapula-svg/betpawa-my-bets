@@ -1302,8 +1302,8 @@
   .tk-live-reuse:active,
   .tk-live-share:active { background: #f2f2f2; }
 
-  .tk-live-reuse svg,
-  .tk-live-share svg { width: 17px; height: 17px; flex: none; }
+  .tk-live-reuse svg { width: 17px; height: 17px; flex: none; }
+  .tk-live-share svg { width: 16px; height: 16px; flex: none; }
 
   .tk-reuse-ic { display: block; width: 16.908px; height: 17.512px; flex: none; }
   .tk-live-reuse .tk-reuse-ic,
@@ -4065,7 +4065,7 @@
 
   const BALL_SVG = `<svg class="tk-ball" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.7 16.09 10.67 14.53 15.48 9.47 15.48 7.91 10.67 12 7.7Z"/><path d="M12 3v4.7M20.56 9.22l-4.47 1.45M17.29 19.28l-2.76-3.8M6.71 19.28l2.76-3.8M3.44 9.22l4.47 1.45"/></svg>`;
 
-  const SHARE_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3.55"/><circle cx="6" cy="12" r="3.55"/><circle cx="18" cy="19" r="3.55"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>`;
+  const SHARE_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3.1"/><circle cx="18" cy="4.5" r="3.1"/><circle cx="18" cy="19.5" r="3.1"/><path d="M9.48 9.83L14.52 6.67M9.48 14.17L14.52 17.33"/></svg>`;
 
   const REUSE_SVG = `<svg class="tk-reuse-ic" viewBox="0 0 28 29" aria-hidden="true"><path d="M24.14 13.78A10.55 10.55 0 1 1 21.06 6.69L23.04 8.67" fill="none" stroke="#2c2d2e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.28 4.34L23.04 8.67L18.71 7.91" fill="none" stroke="#2c2d2e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
@@ -5183,7 +5183,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=271", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=272", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
