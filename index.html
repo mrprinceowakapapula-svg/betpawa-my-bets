@@ -1102,6 +1102,10 @@
 
   .tk-leg-odds.miss i { background: var(--red); }
 
+  .tk-sheet.open .tk-leg-odds { color: #1d2122; }
+
+  .tk-sheet.open .tk-leg-odds i { background: #7d8385; }
+
   .tk-match {
     display: flex;
     align-items: center;
@@ -1462,6 +1466,22 @@
 
   .tk-sheet.live .tk-foot { margin-top: 4px; padding-top: 13px; }
   .tk-sheet.live .tk-placed { font-size: 13.4px; }
+
+  /* Pending open ticket (pre-match legs) */
+  .ticket-view.pending-open .tk-topbar {
+    gap: 11px;
+    padding: 10px 14px 10px 13px;
+  }
+
+  .ticket-view.pending-open .tk-betid {
+    font-size: clamp(14.5px, 3.84vw, 15.5px);
+  }
+
+  .tk-sheet.open:not(.inplay) .tk-pills { margin: 10px 0 8px; }
+
+  .tk-sheet.open:not(.inplay) .tk-sel { padding: 12px 0 8px; }
+
+  .tk-sheet.open:not(.inplay) .tk-foot { margin-top: 10px; }
 
   /* ---------- Site footer under the ticket ---------- */
   .site-foot {
@@ -3225,6 +3245,15 @@
        --------------------------------------------------------------------- */
     bets: [
       {
+        type: "Multibet", legs: 3, status: "open", date: "11:53 pm, Sun 20/12/2026", id: "14400976180", odds: "10.87", stake: "1.00", potential: "9.88", bonus: "0.32", payout: "11.19",
+        placed: "Sun 20/12/2026 at 11:53 pm",
+        selections: [
+          { teams: "Macarthur FC - Central Coast Mariners", pick: "1X2 | Full Time - 1", odds: "1.78", time: "11:00 am, Mon 21/12", league: "A-League", underline: true },
+          { teams: "SS Lazio U20 - Hellas Verona U20", pick: "1X2 | Full Time - 1", odds: "1.88", time: "1:00 pm, Mon 21/12", league: "Campionato Primavera 1", underline: true },
+          { teams: "Ulinzi Stars FC - Aps Bomet FC", pick: "1X2 | Full Time - 1", odds: "3.25", time: "1:00 pm, Mon 21/12", league: "Premier League", underline: true },
+        ],
+      },
+      {
         type: "Multibet", legs: 3, status: "won", big: true, date: "10:27 am, Sun 20/12/2026", id: "14393214859", odds: "31.48", stake: "150000.00", potential: "4572646.95", bonus: "141679.40", payout: "4864326.35",
         placed: "Sun 20/12/2026 at 10:27 am",
         selections: [
@@ -3857,7 +3886,7 @@
           <div class="tk-match">
             ${BALL_SVG}
             <span class="tk-teams">${s.teams}</span>
-            ${s.hideScore ? "" : `<span class="tk-score">${s.score}</span>`}
+            ${s.hideScore || !s.score ? "" : `<span class="tk-score">${s.score}</span>`}
           </div>
           <div class="tk-league">${s.league}</div>
           <div class="tk-market">${pickHTML(s.pick)}</div>
@@ -4088,6 +4117,7 @@
   const openTicket = (b, shared = false) => {
     activeTicketBet = b;
     const live = b.status === "open";
+    const inplay = live && b.inplay === true;
     const won = b.status === "won";
     const stake = parseFloat(b.stake) || 0;
     const odds = parseFloat(b.odds) || 0;
@@ -4099,7 +4129,8 @@
     const payout = b.payout != null ? parseFloat(b.payout) : gross + (showBonus ? bonus : 0);
     const potential = b.potential != null ? parseFloat(b.potential) : gross - stake;
 
-    ticketSheet.className = `tk-sheet ${b.status}${live ? " live" : ""}`;
+    ticketSheet.className = `tk-sheet ${b.status}${live ? " live" : ""}${inplay ? " inplay" : ""}`;
+    ticketView.classList.toggle("pending-open", live && !inplay);
     ticketSheet.innerHTML = `
       ${won ? `
         <div class="tk-hero${big ? " big" : ""}">
@@ -4113,7 +4144,7 @@
         ${b.legs ? `<span class="tk-count">${b.legs}</span>` : ""}
         <span class="tk-head-right">
           ${won ? (big ? trophySilverSVG : `<img class="trophy" src="mini-trophy-hd.png" alt="">`) : ""}
-          ${live ? `<span class="status-pill live">Live</span>` : `<span class="status-pill ${b.status}">${b.status}</span>`}
+          ${inplay ? `<span class="status-pill live">Live</span>` : (live ? "" : `<span class="status-pill ${b.status}">${b.status}</span>`)}
         </span>
       </div>
       ${legPills(b)}
@@ -4134,17 +4165,18 @@
         <div class="tk-live-actions">
           <button class="tk-live-reuse" type="button">${REUSE_SVG}<span>Re-use</span><i>${b.selections ? b.selections.length : b.legs}</i></button>
           <button class="tk-live-share" type="button">${SHARE_SVG}<span>Share</span></button>
-        </div>
+        </div>` : ""}
+      ${inplay ? `
         <div class="tk-live-note">
           ${NOTE_SVG}
           <p>Scores here can lag behind the real game. We always settle your bet on the official result. <a href="#" onclick="return false" class="tk-read">Read more.</a></p>
         </div>` : ""}
       ${won ? `<button class="tk-share" type="button">${SHARE_SVG}${TEXT.share}</button>` : ""}
       ${shared ? `<a class="tk-open-bp" href="${BETPAWA_URL}" target="_blank" rel="noopener">Open in betPawa</a>` : ""}
-      ${live && b.selections ? liveSelList(b) : selList(b)}
+      ${inplay && b.selections ? liveSelList(b) : selList(b)}
       ${ticketFoot(b)}`;
 
-    ticketTopbar.hidden = live;
+    ticketTopbar.hidden = inplay;
     ticketBetId.textContent = `${TEXT.betId} #${b.id}`;
     ticketView.hidden = false;
     ticketView.style.top = topStack.getBoundingClientRect().bottom + "px";
@@ -4726,7 +4758,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=261", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=262", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
