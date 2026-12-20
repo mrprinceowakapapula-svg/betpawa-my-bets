@@ -152,7 +152,7 @@
     cursor: pointer;
   }
 
-  .amt-toggle svg { width: 20px; height: 20px; }
+  .amt-toggle svg { width: 19.4px; height: 19.4px; }
 
   .amt-toggle .eye-on { display: none; }
   .wallet.amounts-visible .amt-toggle .eye-off { display: none; }
@@ -2657,8 +2657,8 @@
     </button>
     <div class="wallet">
       <button class="amt-toggle" id="amtToggle" aria-label="Show amounts" aria-pressed="false">
-        <svg class="eye-off" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M9.88 9.88a3 3 0 0 0 4.24 4.24"/><path d="m1 1 22 22"/></svg>
-        <svg class="eye-on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <svg class="eye-off" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M9.88 9.88a3 3 0 0 0 4.24 4.24"/><path d="m1 1 22 22"/></svg>
+        <svg class="eye-on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>
       </button>
       <span class="amt-text" id="amtText">UGX *******</span>
       <button class="add-btn" aria-label="Add funds">
@@ -4738,7 +4738,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=258", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=259", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
