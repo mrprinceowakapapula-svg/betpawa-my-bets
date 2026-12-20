@@ -4559,6 +4559,8 @@
     if (document.body.classList.contains("ticket-open") && el.closest(".bottom-nav")) return;
     if (el.id === "navMore" || el.id === "amtToggle" || el.id === "backToTop") return;
     const isNav = el.closest(".bottom-nav, .sport-nav, .bet-tabs, .bet-card, .bs-head");
+    const tabBtn = el.closest(".bet-tab");
+    if (tabBtn && document.querySelector(".bet-tab.active")?.dataset.tab === "open" && tabBtn.dataset.tab === "settle") return;
     showLoading(isNav ? 240 : 180, !!el.closest(".bet-tabs"));
   }, true);
 
@@ -4724,7 +4726,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=260", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=261", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
