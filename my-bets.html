@@ -1118,7 +1118,6 @@
   }
 
   .tk-ball { width: 17.5px; height: 17.5px; flex: none; color: #75797a; }
-  .tk-sel:not(.tk-live-sel) .tk-ball { transform: scale(1.1304); }
 
   .tk-teams {
     flex: 1;
@@ -4064,7 +4063,7 @@
   const row = (label, value, cls = "") =>
     `<div class="detail-row${cls ? " " + cls : ""}"><span class="label">${label}</span><span class="value">${value}</span></div>`;
 
-  const BALL_SVG = `<svg class="tk-ball" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.7 16.09 10.67 14.53 15.48 9.47 15.48 7.91 10.67 12 7.7Z"/><path d="M12 3v4.7M20.56 9.22l-4.47 1.45M17.29 19.28l-2.76-3.8M6.71 19.28l2.76-3.8M3.44 9.22l4.47 1.45"/></svg>`;
+  const BALL_SVG = `<svg class="tk-ball" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.8"/><path d="M12 6.4 17.33 10.27 15.29 16.53 8.71 16.53 6.67 10.27 12 6.4Z"/><path d="M12 2.2v4.2M21.32 8.97l-3.99 1.3M17.76 19.93l-2.47-3.4M6.24 19.93l2.47-3.4M2.68 8.97l3.99 1.3"/></svg>`;
 
   const SHARE_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3.1"/><circle cx="18" cy="4.5" r="3.1"/><circle cx="18" cy="19.5" r="3.1"/><path d="M9.48 9.83L14.52 6.67M9.48 14.17L14.52 17.33"/></svg>`;
 
@@ -5184,7 +5183,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=275", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=276", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
