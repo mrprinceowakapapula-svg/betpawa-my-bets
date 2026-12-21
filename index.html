@@ -3408,7 +3408,7 @@
 
   const CONFIG = {
     currency: "UGX",      // printed in front of every amount
-    balance: "658120.67", // wallet balance in the header
+    balance: "5816412.17", // wallet balance in the header (658120.67 + 5158291.50 won payout)
     winBonusRate: 0.21,   // betslip win bonus = stake × this
     ticketBonusRate: 0.03, // settled-ticket bonus = this share of gross winnings
     bigWinOdds: 30,       // win notice: tickets at/above these odds use the champion sheet
@@ -5271,7 +5271,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=283", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=284", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
