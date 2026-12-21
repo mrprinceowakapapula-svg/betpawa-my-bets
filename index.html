@@ -2413,6 +2413,7 @@
   }
 
   .bs-sel-top svg { width: 15px; height: 15px; flex: none; }
+  .bs-sel-top .tk-ball { color: currentColor; }
 
   .bs-teams {
     color: #fff;
@@ -3153,6 +3154,8 @@
       <p>Browse matches to add selections.</p>
       <button class="bs-browse" type="button">BROWSE MATCHES</button>
     </div>
+
+    <div class="bs-sels" id="bsSels"></div>
 
     <div class="bs-panel">
       <div class="bs-accept on" id="bsAccept" role="switch" aria-checked="true" tabindex="0">
@@ -4624,6 +4627,7 @@
   })();
 
   ticketSheet.addEventListener("click", (e) => {
+    if (e.target.closest(".tk-live-reuse")) { reuseFromTicket(); return; }
     if (e.target.closest(".tk-share, .tk-live-share")) openShare();
   });
 
@@ -4683,6 +4687,12 @@
   const bsBonus = document.getElementById("bsBonus");
   const money = (v) => `${CUR} ${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   const parseMoney = (el) => parseFloat(el.textContent.replace(/[^\d.]/g, "")) || 0;
+  const bsSels = document.getElementById("bsSels");
+  const BS_REMOVE_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>`;
+  let betslipBet = null;        // index into bets the betslip was re-used from
+  let betslipLegs = [];         // selection indices currently in the betslip
+  let betslipStakeLinked = false;
+  const bsFromBet = () => (betslipBet != null && bets[betslipBet] && bets[betslipBet].selections) ? bets[betslipBet] : null;
   const syncOdds = () => {
     const total = Array.from(betslipView.querySelectorAll(".bs-odds"))
       .reduce((acc, el) => acc * (parseFloat(el.textContent) || 0), 1);
@@ -4691,14 +4701,92 @@
   const bonusPerStake = parseMoney(bsBonus) / (parseFloat(bsStake.value) || 1);
   const syncStake = () => {
     const stake = parseFloat(bsStake.value) || 0;
-    const returns = stake * parseMoney(bsOdds);
-    const bonus = stake * bonusPerStake;
-    bsPotential.textContent = money(returns - stake);
+    const bet = bsFromBet();
+    const linked = bet && betslipStakeLinked && betslipLegs.length === bet.selections.length;
+    const selOdds = Array.from(betslipView.querySelectorAll(".bs-odds"))
+      .reduce((acc, el) => acc * (parseFloat(el.textContent) || 0), 1);
+    const odds = linked ? (parseFloat(bet.odds) || selOdds) : selOdds;
+    const gross = stake * odds;
+    const bonus = linked && bet.bonus != null && bet.bonus !== "" ? parseFloat(bet.bonus) : stake * bonusPerStake;
+    const potential = linked && bet.potential != null && bet.potential !== "" ? parseFloat(bet.potential) : gross - stake;
+    const payout = linked && bet.payout != null && bet.payout !== "" ? parseFloat(bet.payout) : (stake ? gross + bonus : 0);
+    bsOdds.textContent = odds.toFixed(2);
+    bsPotential.textContent = money(potential);
     bsBonus.textContent = money(bonus);
-    bsPayout.textContent = money(stake ? returns + bonus : 0);
+    bsPayout.textContent = money(payout);
     bsPlace.textContent = stake ? `PLACE BET ${CUR} ${bsStake.value.trim()}` : "PLACE BET";
   };
-  bsStake.addEventListener("input", syncStake);
+  const renderBetslipSelections = () => {
+    const bet = bsFromBet();
+    if (!bet) {
+      betslipBet = null; betslipLegs = []; betslipStakeLinked = false;
+      bsSels.innerHTML = "";
+      syncBetslipCount();
+      return;
+    }
+    betslipLegs = betslipLegs.filter(j => bet.selections[j]);
+    if (!betslipLegs.length) { betslipBet = null; betslipStakeLinked = false; }
+    bsSels.innerHTML = betslipLegs.map(j => {
+      const s = bet.selections[j];
+      return `<div class="bs-selection" data-leg="${j}">
+      <button class="bs-remove" type="button" data-bs-remove="${j}" aria-label="Remove selection">${BS_REMOVE_SVG}</button>
+      <div class="bs-sel-body">
+        <div class="bs-sel-top">${BALL_SVG}<span class="bs-teams">${s.teams}</span></div>
+        <div class="bs-sel-bottom">
+          <span class="bs-pick">${s.pick}</span>
+          <span class="bs-odds">${s.odds}</span>
+        </div>
+      </div>
+    </div>`;
+    }).join("");
+    syncBetslipCount();
+  };
+  const syncBetslipAfterEdits = () => {
+    if (betslipBet == null) return;
+    const bet = bets[betslipBet];
+    if (!bet || !bet.selections) {
+      betslipBet = null; betslipLegs = []; betslipStakeLinked = false;
+      bsSels.innerHTML = "";
+      syncBetslipCount();
+      syncStake();
+      return;
+    }
+    if (betslipStakeLinked && bet.stake != null && bet.stake !== "") bsStake.value = String(bet.stake);
+    renderBetslipSelections();
+    syncStake();
+  };
+  const reuseFromTicket = () => {
+    if (!activeTicketBet) return;
+    const i = bets.indexOf(activeTicketBet);
+    if (i < 0 || !activeTicketBet.selections || !activeTicketBet.selections.length) return;
+    betslipBet = i;
+    betslipLegs = activeTicketBet.selections.map((_, j) => j);
+    betslipStakeLinked = true;
+    bsStake.value = activeTicketBet.stake != null && activeTicketBet.stake !== "" ? String(activeTicketBet.stake) : "1";
+    renderBetslipSelections();
+    syncStake();
+    closeTicket();
+    openBetslip();
+  };
+  betslipView.addEventListener("click", (e) => {
+    const rm = e.target.closest("[data-bs-remove]");
+    if (!rm) return;
+    const j = +rm.dataset.bsRemove;
+    betslipLegs = betslipLegs.filter(x => x !== j);
+    betslipStakeLinked = false;
+    if (!betslipLegs.length) betslipBet = null;
+    renderBetslipSelections();
+    syncStake();
+  });
+  betslipView.querySelector(".bs-clear").addEventListener("click", () => {
+    betslipBet = null; betslipLegs = []; betslipStakeLinked = false;
+    renderBetslipSelections();
+    syncStake();
+  });
+  bsStake.addEventListener("input", () => {
+    betslipStakeLinked = false;
+    syncStake();
+  });
   syncOdds();
   syncStake();
 
@@ -4913,6 +5001,7 @@
   const afterEditsChanged = () => {
     if (!ticketView.hidden) closeTicket();
     renderBets(document.querySelector(".bet-tab.active").dataset.tab);
+    syncBetslipAfterEdits();
     const c = bets.filter(b => b.status === "open").length;
     const oc = document.getElementById("openCount");
     if (oc) { oc.textContent = c || ""; oc.hidden = !c; }
@@ -5183,7 +5272,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=276", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=277", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
