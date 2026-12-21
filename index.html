@@ -889,22 +889,22 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 7.5px;
+    gap: 9px;
     width: 100%;
-    height: 37px;
+    height: 43px;
     margin-top: 15px;
     border: none;
-    border-radius: 7px;
+    border-radius: 8.5px;
     background: var(--lime-bright);
     color: #143a00;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 700;
     letter-spacing: .1px;
     cursor: pointer;
   }
 
-  .tk-share svg { width: 18.45px; height: 18.45px; }
+  .tk-share svg { width: 20px; height: 20px; }
 
   .tk-open-bp {
     display: flex;
@@ -3423,7 +3423,7 @@
       payout: "PAYOUT",
       potential: "POTENTIAL WINNINGS",
       bonus: "WIN BONUS",
-      share: "SHARE YOUR WIN",
+      share: "Share Your Win",
       congrats: "Congratulations on",
       winning: "WINNING",
       placedOn: "Bet placed on",
@@ -5271,7 +5271,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=282", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=283", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
