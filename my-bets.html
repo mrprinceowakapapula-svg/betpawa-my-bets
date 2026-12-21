@@ -1326,46 +1326,35 @@
   .tk-live-note {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 6px;
     margin-top: 7px;
     padding: 12px 0 15px;
     border-top: 1px solid #ececec;
     border-bottom: 1px solid #ececec;
   }
 
-  .tk-live-note svg.tk-note-loader { width: 26px; height: 26px; flex: none; }
-
-  .tk-note-ring {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: tk-note-spin 1.08s linear infinite, tk-note-arc 1.8s ease-in-out infinite;
-  }
+  .tk-live-note svg.tk-note-loader { width: 16px; height: 13.9px; flex: none; position: relative; top: 3px; }
 
   .tk-note-num {
     font-family: "Roboto", Arial, sans-serif;
-    font-size: 10.5px;
+    font-size: 21px;
     font-weight: 600;
     fill: #d97a00;
     text-anchor: middle;
     opacity: 0;
-    animation: tk-note-count 1.8s linear infinite;
+    animation: tk-note-count 3s linear infinite;
   }
 
   .tk-note-num.n2 { animation-delay: .6s; }
   .tk-note-num.n3 { animation-delay: 1.2s; }
+  .tk-note-num.n4 { animation-delay: 1.8s; }
+  .tk-note-num.n5 { animation-delay: 2.4s; }
 
-  @keyframes tk-note-spin {
-    to { transform: rotate(360deg); }
-  }
-
-  @keyframes tk-note-arc {
-    0%, 100% { stroke-dasharray: 16 49.4; }
-    50% { stroke-dasharray: 47 18.4; }
-  }
+  .tk-note-pin { fill: #f87800; }
 
   @keyframes tk-note-count {
-    0%, 33.33% { opacity: 1; }
-    33.34%, 100% { opacity: 0; }
+    0%, 20% { opacity: 1; }
+    20.01%, 100% { opacity: 0; }
   }
 
   .tk-live-note p {
@@ -1421,6 +1410,10 @@
   }
 
   .tk-live-sel .tk-leg-odds i { background: #7d8385; }
+
+  .tk-live-sel .tk-leg-odds.won { color: #567615; }
+
+  .tk-live-sel .tk-leg-odds.won i { background: #71ab00; }
 
   .tk-match.live {
     margin-top: 3px;
@@ -3461,9 +3454,9 @@
         type: "Multibet", legs: 3, status: "open", inplay: true, date: "8:07 pm, Mon 21/12/2026", id: "14409405483", odds: "2.61", stake: "1.00", potential: "1.61", bonus: "0.07", payout: "2.68",
         placed: "Mon 21/12/2026 at 8:07 pm",
         selections: [
-          { teams: "Mombasa United FC - Posta Rangers FC", pick: "1X2 | Full Time - 1", odds: "1.40", live: "2H | 67'", league: "Premier League", score: "1 - 0" },
-          { teams: "Colchester United - Fleetwood Town", pick: "1X2 | Full Time - 1", odds: "1.40", live: "2H | 58'", league: "League Two", score: "1 - 0" },
-          { teams: "FC Vaduz - FC Lugano", pick: "1X2 | Full Time - 1", odds: "1.33", live: "1H | 31'", league: "Super League", score: "0 - 0" },
+          { teams: "Chelsea FC - Aston Villa", pick: "1X2 1UP | Full Time - 1", odds: "1.50", live: "2H | 50'", league: "Premier League", score: "0 - 2" },
+          { teams: "Athletic Bilbao - Real Betis Seville", pick: "1X2 1UP | Full Time - 1", odds: "1.43", live: "2H | 45'", league: "LaLiga", score: "0 - 1" },
+          { teams: "FC Famalicao - FC Porto", pick: "1X2 1UP | Full Time - 2", odds: "1.22", live: "1H | 20'", league: "Liga Portugal", score: "0 - 1", won: true },
         ],
       },
       {
@@ -4093,7 +4086,7 @@
 
   const CASHOUT_SVG = `<svg viewBox="0 0 24 16" fill="none" stroke="#789b2b" stroke-width="2" stroke-linejoin="round"><rect x="1" y="1.5" width="22" height="13" rx="3"/><circle cx="12" cy="8" r="2.35" fill="#e6f88a" stroke-width="2.1"/><circle cx="5.1" cy="8" r="0.85" fill="#789b2b" stroke="none"/><circle cx="18.9" cy="8" r="0.85" fill="#789b2b" stroke="none"/></svg>`;
 
-  const NOTE_SVG = `<svg class="tk-note-loader" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle class="tk-note-ring" cx="14" cy="14" r="10.4" stroke="#f87800" stroke-width="3.6" stroke-linecap="round"/><text class="tk-note-num n1" x="14" y="17.6">1</text><text class="tk-note-num n2" x="14" y="17.6">2</text><text class="tk-note-num n3" x="14" y="17.6">3</text></svg>`;
+  const NOTE_SVG = `<svg class="tk-note-loader" viewBox="0 0 31 27" fill="none" aria-hidden="true"><text class="tk-note-num n1" x="4.8" y="15">1</text><text class="tk-note-num n2" x="4.8" y="15">2</text><text class="tk-note-num n3" x="4.8" y="15">3</text><text class="tk-note-num n4" x="4.8" y="15">4</text><text class="tk-note-num n5" x="4.8" y="15">5</text><path class="tk-note-pin" d="M22.6 26C20 23 15.9 18.6 15.9 14a6.6 6.6 0 1 1 13.2 0c0 4.6-3.9 9-6.5 12Z"/></svg>`;
 
   const keepLineNumbers = (text) => text.replace(/\s+\(/g, "\u00A0(");
 
@@ -4131,7 +4124,7 @@
           <div class="tk-sel-top">
             <span class="tk-live-tag">Live</span>
             <span class="tk-live-time">${s.live}</span>
-            <span class="tk-leg-odds live"><i></i>${s.odds}</span>
+            <span class="tk-leg-odds live${s.won ? " won" : ""}"><i></i>${s.odds}</span>
           </div>
           <div class="tk-match live">
             ${BALL_SVG}
@@ -4438,7 +4431,7 @@
       </div>
       ${live ? `
         <div class="tk-live-actions">
-          <button class="tk-live-reuse" type="button">${REUSE_SVG}<span>Re-use</span><i>${b.selections ? b.selections.length : b.legs}</i></button>
+          <button class="tk-live-reuse" type="button">${REUSE_SVG}<span>Re-use</span><i>${b.selections ? b.selections.filter(s => s.won !== true).length : b.legs}</i></button>
           <button class="tk-live-share" type="button">${SHARE_SVG}<span>Share</span></button>
         </div>` : ""}
       ${inplay ? `
@@ -4777,7 +4770,7 @@
     const i = bets.indexOf(activeTicketBet);
     if (i < 0 || !activeTicketBet.selections || !activeTicketBet.selections.length) return;
     betslipBet = i;
-    betslipLegs = activeTicketBet.selections.map((_, j) => j);
+    betslipLegs = activeTicketBet.selections.map((_, j) => j).filter(j => activeTicketBet.selections[j].won !== true);
     betslipStakeLinked = true;
     bsStake.value = activeTicketBet.stake != null && activeTicketBet.stake !== "" ? String(activeTicketBet.stake) : "1";
     renderBetslipSelections();
@@ -5289,7 +5282,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=288", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=289", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
