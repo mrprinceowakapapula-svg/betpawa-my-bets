@@ -3459,12 +3459,12 @@
        --------------------------------------------------------------------- */
     bets: [
       {
-        type: "Multibet", legs: 3, status: "open", date: "11:53 pm, Sun 20/12/2026", id: "14400976180", odds: "10.87", stake: "1.00", potential: "9.88", bonus: "0.32", payout: "11.19",
-        placed: "Sun 20/12/2026 at 11:53 pm",
+        type: "Multibet", legs: 3, status: "open", date: "9:39 am, Mon 21/12/2026", id: "14400976180", odds: "33.38", stake: "155000.00", potential: "4858050.00", bonus: "150241.50", payout: "5158291.50",
+        placed: "Mon 21/12/2026 at 9:39 am",
         selections: [
-          { teams: "Macarthur FC - Central Coast Mariners", pick: "1X2 | Full Time - 1", odds: "1.78", time: "11:00 am, Mon 21/12", league: "A-League", underline: true },
-          { teams: "SS Lazio U20 - Hellas Verona U20", pick: "1X2 | Full Time - 1", odds: "1.88", time: "1:00 pm, Mon 21/12", league: "Campionato Primavera 1", underline: true },
-          { teams: "Ulinzi Stars FC - Aps Bomet FC", pick: "1X2 | Full Time - 1", odds: "3.25", time: "1:00 pm, Mon 21/12", league: "Premier League", underline: true },
+          { teams: "Sassuolo Calcio U20 - AS Roma U20", pick: "1X2 and Both Teams To Score | Full Time - 2 - No", odds: "3.10", time: "3:00 pm, Mon 21/12", league: "Campionato Primavera 1", underline: true },
+          { teams: "Mumbai City - Inter Kashi FC", pick: "Double Chance and Both Teams To Score | Full Time - 12 - Yes", odds: "3.00", time: "5:00 pm, Mon 21/12", league: "Indian Super League", underline: true },
+          { teams: "Safa - Qarabag FK", pick: "Over/Under | Qarabag FK | Full Time - Over (3.5)", odds: "3.59", time: "5:00 pm, Mon 21/12", league: "Premier League", underline: true },
         ],
       },
       {
@@ -4256,7 +4256,7 @@
   }
 
   /* Saved bet-detail edits (Account \u2192 Edit bet details) */
-  const BET_EDITS_KEY = "betpawa-bet-edits-v1";
+  const BET_EDITS_KEY = "betpawa-bet-edits-v2";
   const BET_FIELDS = ["id", "odds", "stake", "potential", "bonus", "payout"];
   const BET_SEL_KEYS = ["teams", "pick", "league", "time", "odds"];
   const BET_BASE = bets.map(b => JSON.parse(JSON.stringify(b)));
@@ -5272,7 +5272,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=277", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=278", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
