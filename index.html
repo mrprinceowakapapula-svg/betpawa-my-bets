@@ -3458,12 +3458,12 @@
        --------------------------------------------------------------------- */
     bets: [
       {
-        type: "Multibet", legs: 3, status: "open", date: "9:39 am, Mon 21/12/2026", id: "14400976180", odds: "33.38", stake: "155000.00", potential: "4858050.00", bonus: "150241.50", payout: "5158291.50",
+        type: "Multibet", legs: 3, status: "lost", date: "9:39 am, Mon 21/12/2026", id: "14400976180", odds: "33.38", stake: "155000.00", payout: null,
         placed: "Mon 21/12/2026 at 9:39 am",
         selections: [
-          { teams: "Sassuolo Calcio U20 - AS Roma U20", pick: "1X2 and Both Teams To Score | Full Time - 2 - No", odds: "3.10", time: "3:00 pm, Mon 21/12", league: "Campionato Primavera 1", underline: true },
-          { teams: "Mumbai City - Inter Kashi FC", pick: "Double Chance and Both Teams To Score | Full Time - 12 - Yes", odds: "3.00", time: "5:00 pm, Mon 21/12", league: "Indian Super League", underline: true },
-          { teams: "Safa - Qarabag FK", pick: "Over/Under | Qarabag FK | Full Time - Over (3.5)", odds: "3.59", time: "5:00 pm, Mon 21/12", league: "Premier League", underline: true },
+          { teams: "Sassuolo Calcio U20 - AS Roma U20", pick: "Both Teams To Score | First Half - Yes", odds: "3.10", time: "3:00 pm, Mon 21/12", league: "Campionato Primavera 1", won: false, score: "1-1" },
+          { teams: "Mardin 1969 Spor - Pendikspor", pick: "Double Chance and Both Teams To Score | Full Time - 1X - Yes", odds: "3.00", time: "5:00 pm, Mon 21/12", league: "1. Lig", won: false, score: "1-1" },
+          { teams: "Safa - Qarabag FK", pick: "Over/Under | Safa | Full Time - Over (1.5)", odds: "3.59", time: "5:00 pm, Mon 21/12", league: "Premier League", won: false, score: "2-2" },
         ],
       },
       {
@@ -5271,7 +5271,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=280", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=281", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
