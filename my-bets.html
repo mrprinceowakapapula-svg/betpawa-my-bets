@@ -964,88 +964,103 @@
 
   /* Won ticket: spacing matched to reference */
   .tk-sheet.won {
-    width: calc(100% - 26.8px);
-    padding: 0 13.9px 17px;
+    width: calc(100% - 26.4px);
+    padding: 0 12.1px 17px;
     border-radius: 12px;
   }
 
   .ticket-view.won-ticket .tk-topbar {
-    gap: 11.5px;
-    padding: 10px 14px 26px 13.7px;
+    gap: 10.35px;
+    padding: 10.2px 14px 24.11px 12.6px;
   }
 
   .ticket-view.won-ticket .tk-betid {
-    font-size: clamp(16.6px, 4.26vw, 17.2px);
+    font-size: clamp(15.5px, 4.32vw, 16.8px);
+    letter-spacing: 0;
+    position: relative;
+    top: -0.9px;
   }
 
-  .tk-sheet.won .tk-hero { margin: 0 -13.9px; }
+  .tk-sheet.won .tk-hero { margin: 0 -12.1px; }
 
   .tk-sheet.won .tk-hero.big .tk-hero-text {
-    left: 23.36%;
-    top: 20.7%;
-    gap: 2.17cqw;
+    left: 23.33%;
+    top: 21%;
+    gap: 1.91cqw;
   }
 
-  .tk-sheet.won .tk-hero.big .tk-hero-text span { font-size: 4.06cqw; }
+  .tk-sheet.won .tk-hero.big .tk-hero-text span { font-size: 4.08cqw; }
   .tk-sheet.won .tk-hero.big .tk-hero-text strong { font-size: 4.65cqw; }
 
-  .tk-sheet.won .tk-head { padding-top: 2.2px; }
-  .tk-sheet.won .tk-type { font-size: clamp(14.5px, 3.74vw, 15px); }
+  .tk-sheet.won .tk-head { padding-top: 1.14px; }
+  .tk-sheet.won .tk-type { font-size: clamp(13.6px, 3.8vw, 14.8px); }
 
   .tk-sheet.won .tk-count {
     position: relative;
-    top: 1.3px;
+    top: 0.95px;
     width: 21px;
     height: 21px;
     border-color: #e6e6e6;
-    font-size: 13.4px;
+    font-size: 12.4px;
   }
 
   .tk-sheet.won .tk-head-right .trophy,
   .tk-sheet.won .tk-head-right .trophy.big {
-    width: 20.1px;
-    margin-right: 1px;
-    transform: translateY(0.7px);
+    width: 19px;
+    margin-right: 0.55px;
+    transform: translateY(1.2px);
   }
 
   .tk-sheet.won .tk-head-right .status-pill {
     position: relative;
-    top: 2px;
-    font-size: clamp(12.2px, 3.2vw, 12.7px);
-    padding: 3.1px 8.5px 3.6px;
+    top: 2.9px;
+    font-size: clamp(11.7px, 3.2vw, 12.4px);
+    padding: 2.2px 8.65px 3.7px;
     min-height: 0;
   }
 
-  .tk-sheet.won .tk-pills { margin: 9.6px 0 8.72px; }
+  .tk-sheet.won .tk-pills { margin: 10.11px 0 8.35px; }
 
   .tk-sheet.won .tk-pill {
     gap: 8px;
-    padding: 2px 8.5px 2px 11.5px;
+    height: 20.8px;
+    min-height: 0;
+    padding: 2px 7.85px 2px 10.64px;
   }
 
-  .tk-sheet.won .tk-summary { padding: 8.4px 8.3px 6.6px; }
+  .tk-sheet.won .tk-summary { padding: 6.94px 7.9px 6.96px; }
 
   .tk-sheet.won .tk-row {
-    font-size: clamp(13px, 3.42vw, 13.8px);
+    align-items: center;
+    font-size: clamp(11.8px, 3.25vw, 12.8px);
     line-height: 22.4px;
   }
 
   .tk-sheet.won .tk-value {
-    font-size: clamp(14.8px, 3.82vw, 15.3px);
+    position: relative;
+    top: -0.4px;
+    font-size: clamp(13.5px, 3.75vw, 14.9px);
     line-height: 22.4px;
   }
 
   .tk-sheet.won .tk-ugx {
-    font-size: clamp(10.4px, 2.72vw, 11px);
+    font-size: clamp(9.8px, 2.62vw, 10.5px);
     line-height: 0;
   }
 
-  .tk-sheet.won .tk-share { margin-top: 17.49px; }
-  .tk-sheet.won .tk-sels { margin-top: 7.1px; }
-  .tk-sheet.won .tk-sel { padding: 11.34px 0 10.03px; }
-  .tk-sheet.won .tk-match { margin-top: 5.32px; }
-  .tk-sheet.won .tk-league { margin-top: 1.97px; }
-  .tk-sheet.won .tk-market { margin-top: 2.01px; }
+  .tk-sheet.won .tk-share {
+    margin-top: 16.79px;
+    height: 40.25px;
+    padding-bottom: 2.4px;
+    font-size: clamp(13.8px, 3.76vw, 15px);
+  }
+
+  .tk-sheet.won .tk-share svg { position: relative; top: 0.5px; }
+  .tk-sheet.won .tk-sels { margin-top: 7.9px; }
+  .tk-sheet.won .tk-sel { padding: 10.45px 0 7.3px; }
+  .tk-sheet.won .tk-match { margin-top: 4.05px; }
+  .tk-sheet.won .tk-league { margin-top: 0.55px; }
+  .tk-sheet.won .tk-market { margin-top: 3.45px; }
 
   /* ---------- Share your betslip sheet ---------- */
   .share-modal {
@@ -5443,7 +5458,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=311", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=312", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
