@@ -507,8 +507,8 @@
   .tk-pill.pend { border-color: #e2e2e2; }
   .tk-pill.pend .dot { background: #7b8386; }
 
-  .trophy { width: 24px; height: auto; margin-left: auto; }
-  .trophy.big { width: 26px; }
+  .trophy { width: 20.4px; height: auto; margin-left: auto; }
+  .trophy.big { width: 20.4px; }
 
   .status-pill {
     font-size: clamp(11px, 2.95vw, 12px);
@@ -519,8 +519,8 @@
     margin-left: auto;
     text-transform: capitalize;
   }
-  .bet-card.won .trophy + .status-pill { margin-left: -4px; }
-  .bet-card.won .trophy.big + .status-pill { margin-left: -4px; }
+  .bet-card.won .trophy + .status-pill { margin-left: -2.5px; }
+  .bet-card.won .trophy.big + .status-pill { margin-left: -2.5px; }
 
   .status-pill.lost { background: var(--red); }
   .status-pill.won  { background: var(--lime-bright); color: #163806; }
@@ -813,13 +813,14 @@
   }
 
   .tk-head-right .trophy {
-    width: 24px;
+    width: 22.3px;
     margin-left: 0;
+    margin-right: 2px;
     transform: translateY(-3px);
   }
 
   .tk-head-right .trophy.big {
-    width: 24px;
+    width: 22.3px;
   }
 
   .tk-head-right .status-pill {
@@ -4109,13 +4110,13 @@
     }
   });
 
-  const trophySVG = `<img class="trophy" src="trophy-copper-hd.png" alt="">`;
+  const trophySVG = `<img class="trophy" src="trophy-copper-hq.png" alt="">`;
 
-  const trophySilverSVG = `<img class="trophy big" src="trophy-silver-hd.png" alt="">`;
+  const trophySilverSVG = `<img class="trophy big" src="trophy-silver-hq.png" alt="">`;
 
-  const ribbonSVG = `<img class="ribbons" src="ribbon-copper-hd.png" alt="">`;
+  const ribbonSVG = `<img class="ribbons" src="ribbon-copper-hq.png" alt="">`;
 
-  const ribbonSilverSVG = `<img class="ribbons big" src="ribbon-silver-hd.png" alt="">`;
+  const ribbonSilverSVG = `<img class="ribbons big" src="ribbon-silver-hq.png" alt="">`;
 
   const row = (label, value, cls = "") =>
     `<div class="detail-row${cls ? " " + cls : ""}"><span class="label">${label}</span><span class="value">${value}</span></div>`;
@@ -4455,7 +4456,7 @@
         <span class="tk-type">${b.type}</span>
         ${b.legs ? `<span class="tk-count">${b.legs}</span>` : ""}
         <span class="tk-head-right">
-          ${won ? (big ? trophySilverSVG : `<img class="trophy" src="trophy-copper-hd.png" alt="">`) : ""}
+          ${won ? (big ? trophySilverSVG : `<img class="trophy" src="trophy-copper-hq.png" alt="">`) : ""}
           ${inplay ? `<span class="status-pill live">Live</span>` : (live ? "" : `<span class="status-pill ${b.status}">${b.status}</span>`)}
         </span>
       </div>
@@ -5338,7 +5339,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=305", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=306", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {

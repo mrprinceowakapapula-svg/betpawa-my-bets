@@ -1,4 +1,4 @@
-const CACHE = "betpawa-bets-v305";
+const CACHE = "betpawa-bets-v306";
 const SHELL = [
   "/my-bets.html",
   "/manifest.webmanifest",
@@ -11,10 +11,10 @@ const SHELL = [
   "/bp-logo-light.png",
   "/bp-logo-dark.png",
   "/empty-bets.png",
-  "/trophy-copper-hd.png",
-  "/trophy-silver-hd.png",
-  "/ribbon-copper-hd.png",
-  "/ribbon-silver-hd.png",
+  "/trophy-copper-hq.png",
+  "/trophy-silver-hq.png",
+  "/ribbon-copper-hq.png",
+  "/ribbon-silver-hq.png",
   "/hero-art-hd.png",
   "/hero-art-30-hd.png",
   "/win-notice-art-hd.png",
