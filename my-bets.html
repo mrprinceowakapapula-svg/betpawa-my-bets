@@ -5339,7 +5339,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=307", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=308", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
