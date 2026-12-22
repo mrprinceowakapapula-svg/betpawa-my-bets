@@ -467,7 +467,23 @@
 
   .bet-card.won .card-top {
     position: relative;
-    padding-top: calc(4.1% + 6px);
+    padding-top: calc(4.1% + 9.75px);
+    padding-left: 13px;
+    padding-right: 13px;
+    padding-bottom: 10.5px;
+    gap: 6px;
+  }
+
+  .bet-card.won .status-pill {
+    font-size: clamp(11px, 3.1vw, 12px);
+    padding: 3px 10px 4px;
+    position: relative;
+    top: 2px;
+  }
+
+  .bet-card.won .card-top .trophy {
+    position: relative;
+    top: 1px;
   }
 
   .card-top {
@@ -519,8 +535,8 @@
     margin-left: auto;
     text-transform: capitalize;
   }
-  .bet-card.won .trophy + .status-pill { margin-left: -2.5px; }
-  .bet-card.won .trophy.big + .status-pill { margin-left: -2.5px; }
+  .bet-card.won .trophy + .status-pill { margin-left: -1.5px; }
+  .bet-card.won .trophy.big + .status-pill { margin-left: -1.5px; }
 
   .status-pill.lost { background: var(--red); }
   .status-pill.won  { background: var(--lime-bright); color: #163806; }
@@ -646,6 +662,8 @@
   }
 
   .bet-meta .id { font-weight: 500; color: #555; white-space: nowrap; }
+
+  .bet-card.won .bet-meta { padding-left: 13px; padding-right: 13px; }
 
   .bet-details {
     background: #f2f2f2;
@@ -5339,7 +5357,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=309", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=310", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
