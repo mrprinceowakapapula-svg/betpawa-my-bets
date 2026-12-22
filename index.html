@@ -2150,9 +2150,9 @@
     transform: translateX(-50%);
     width: 100%;
     max-width: var(--app-max);
-    background: #161a1d;
-    color: #fff;
-    font-size: 13px;
+    background: #f2f2f2;
+    color: #101214;
+    font-size: 15px;
     z-index: 30;
     overflow-y: auto;
     scrollbar-width: none;
@@ -2229,7 +2229,7 @@
     display: flex;
     align-items: center;
     gap: 9px;
-    padding: 9px 13px 0;
+    padding: 12px 12px 0;
   }
 
   .bs-tabs {
@@ -2237,7 +2237,7 @@
     align-items: center;
     height: 28px;
     border-radius: 999px;
-    background: #252a2d;
+    background: #e3e5e6;
   }
 
   .bs-tab {
@@ -2249,14 +2249,14 @@
     border: none;
     border-radius: 999px;
     background: none;
-    color: #b9bec1;
+    color: #5c6165;
     font: inherit;
     font-size: 12px;
     cursor: pointer;
   }
 
   .bs-tab.active {
-    background: #484d51;
+    background: #3c4245;
     color: #fff;
     font-weight: 700;
   }
@@ -2269,7 +2269,8 @@
     height: 16px;
     padding: 0 3px;
     border-radius: 999px;
-    background: #2f3438;
+    background: #cfd3d5;
+    color: #1d2122;
     font-size: 10.5px;
     font-weight: 700;
   }
@@ -2288,26 +2289,26 @@
   .betslip-view.is-empty .bs-booking,
   .betslip-view.is-empty .bs-panel { display: none; }
 
-  .bs-empty h3 { font-size: 17px; font-weight: 800; margin-bottom: 7px; }
-  .bs-empty p { color: #a7adb1; font-size: 13.5px; line-height: 1.5; }
+  .bs-empty h3 { font-size: 17px; font-weight: 800; margin-bottom: 7px; color: #101214; }
+  .bs-empty p { color: #6b7073; font-size: 13.5px; line-height: 1.5; }
 
   .bs-empty .bs-browse {
     margin-top: 20px;
     border: 0;
     cursor: pointer;
-    background: var(--lime-bright);
-    color: #173a00;
+    background: #9ce800;
+    color: #1d3a00;
     font: inherit;
     font-size: 14.5px;
     font-weight: 800;
     letter-spacing: .3px;
     padding: 13px 30px;
-    border-radius: 9px;
-    box-shadow: 0 2px 6px rgba(120, 180, 0, .35);
+    border-radius: 10px;
   }
 
   .bs-amt {
     margin-left: auto;
+    color: #101214;
     font-size: 12.5px;
     font-weight: 700;
     white-space: nowrap;
@@ -2318,18 +2319,20 @@
     padding: 0;
     border: none;
     background: none;
-    color: #fff;
+    color: #101214;
     cursor: pointer;
   }
 
   .bs-close svg { width: 17px; height: 17px; }
 
   .bs-bonus {
-    margin: 15px 12px 0;
-    padding: 11px 13px;
-    border-radius: 9px;
-    background: #0f6478;
-    line-height: 1.5;
+    margin: 8px 9px 0;
+    padding: 13px 14px 14px;
+    border-radius: 12px;
+    background: #d3f2f7;
+    color: #0d1112;
+    font-size: 16px;
+    line-height: 22.6px;
   }
 
   .bs-link { text-decoration: underline; cursor: pointer; }
@@ -2340,7 +2343,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 8px 14px 5px;
+    padding: 15px 10px 9px;
   }
 
   .bs-booking-code {
@@ -2350,23 +2353,23 @@
     padding: 0;
     border: none;
     background: none;
-    color: #fff;
+    color: #101214;
     font: inherit;
-    font-size: 12.5px;
+    font-size: 13.5px;
     font-weight: 700;
     text-decoration: underline;
     cursor: pointer;
   }
 
-  .bs-booking-code svg { width: 15px; height: 15px; flex: none; }
+  .bs-booking-code svg { width: 16px; height: 16px; flex: none; }
 
   .bs-clear {
     padding: 0;
     border: none;
     background: none;
-    color: #fff;
+    color: #101214;
     font: inherit;
-    font-size: 12px;
+    font-size: 13.5px;
     font-weight: 700;
     text-decoration: underline;
     cursor: pointer;
@@ -2375,51 +2378,55 @@
   .bs-selection {
     display: flex;
     align-items: stretch;
-    margin: 4px 12px 0;
+    margin: 0 10px;
     padding: 0;
     overflow: hidden;
-    border: 1px solid #2f3437;
-    border-radius: 8px;
-    background: #161a1d;
+    border: 1px solid #e4e4e4;
+    border-radius: 12px;
+    background: #fff;
   }
+
+  .bs-selection + .bs-selection { margin-top: 1.5px; }
 
   .bs-remove {
     flex: none;
-    width: 31px;
+    width: 36px;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 0;
     border: none;
-    background: none;
-    color: #b9bec1;
+    background: #f2f2f2;
+    color: #6f7375;
     cursor: pointer;
   }
 
-  .bs-remove svg { width: 14px; height: 14px; }
+  .bs-remove svg { width: 11px; height: 11px; }
 
   .bs-sel-body {
     flex: 1;
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    padding: 9px;
-    background: #252a2d;
+    gap: 3px;
+    padding: 11px 10px;
+    background: #fff;
   }
 
   .bs-sel-top {
     display: flex;
     align-items: center;
-    gap: 7px;
-    color: #b9bec1;
+    gap: 6px;
+    color: #75797a;
+    font-size: 13.6px;
+    line-height: 19px;
   }
 
-  .bs-sel-top svg { width: 15px; height: 15px; flex: none; }
+  .bs-sel-top svg { width: 16px; height: 16px; flex: none; }
   .bs-sel-top .tk-ball { color: currentColor; }
 
   .bs-teams {
-    color: #fff;
+    color: #101214;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -2430,21 +2437,27 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+    font-size: 13.5px;
+    line-height: 19px;
   }
 
-  .bs-pick { font-weight: 700; }
-  .bs-odds { font-size: 13px; }
+  .bs-pick { font-weight: 700; color: #101214; }
+  .bs-odds { font-weight: 700; color: #101214; }
 
   .bs-panel {
-    margin-top: 6px;
-    padding: 11px 12px 11px;
-    background: #252a2d;
+    margin-top: 9px;
+    padding: 14px 10px 14px;
+    background: #fff;
+    border-radius: 14px 14px 0 0;
   }
 
   .bs-accept {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 9.5px;
+    font-size: 16px;
+    line-height: 20px;
+    color: #101214;
     cursor: pointer;
     outline: none;
   }
@@ -2452,74 +2465,76 @@
   .bs-toggle {
     position: relative;
     flex: none;
-    width: 38px;
-    height: 22px;
+    width: 50px;
+    height: 27.5px;
     border-radius: 999px;
-    background: #4a4f53;
+    background: #c8cccd;
     transition: background .15s;
   }
 
   .bs-toggle::after {
     content: "";
     position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 16px;
-    height: 16px;
+    top: 2.25px;
+    left: 2.25px;
+    width: 23px;
+    height: 23px;
     border-radius: 50%;
     background: #fff;
     transition: left .15s;
   }
 
-  .bs-accept.on .bs-toggle { background: #8ec63f; }
-  .bs-accept.on .bs-toggle::after { left: 19px; }
+  .bs-accept.on .bs-toggle { background: #8dc73f; }
+  .bs-accept.on .bs-toggle::after { left: 24.75px; }
 
   .bs-stake {
     width: 100%;
-    height: 35px;
-    margin-top: 8px;
-    padding: 0 12px;
-    border: 1px solid #61666a;
-    border-radius: 8px;
-    background: transparent;
-    color: #fff;
+    height: 41px;
+    margin-top: 9px;
+    padding: 0 15px;
+    border: 1.5px solid #a2ccca;
+    border-radius: 10px;
+    background: #fff;
+    color: #101214;
     font: inherit;
+    font-size: 15.5px;
+  }
+
+  .bs-stake:focus { outline: none; border-color: #7fc0bb; }
+
+  .bs-min {
+    margin-top: 8px;
+    color: #6b6f72;
     font-size: 13.5px;
   }
 
-  .bs-stake:focus { outline: none; border-color: #8b9195; }
-
-  .bs-min {
-    margin-top: 6px;
-    color: #b9bec1;
-    font-size: 11.5px;
-  }
-
-  .bs-summary { margin-top: 7px; }
+  .bs-summary { margin-top: 12px; }
 
   .bs-row {
     display: flex;
     justify-content: space-between;
     gap: 8px;
-    font-size: 13px;
-    line-height: 21px;
+    font-size: 15.5px;
+    line-height: 25px;
+    color: #101214;
   }
 
   .bs-row.strong { font-weight: 700; }
-  .bs-row .muted { color: #b9bec1; }
+  .bs-row .muted { color: #6f7375; }
+  .bs-row .ugx { color: #7d8285; }
 
   .bs-place {
     width: 100%;
-    height: 40px;
-    margin-top: 4px;
+    height: 45.6px;
+    margin-top: 12px;
     border: none;
-    border-radius: 8px;
-    background: var(--lime-bright);
-    color: #142c00;
+    border-radius: 10px;
+    background: #9ce800;
+    color: #1d3a00;
     font: inherit;
-    font-size: 13.5px;
-    font-weight: 800;
-    letter-spacing: .3px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: .1px;
     cursor: pointer;
   }
 
@@ -3140,8 +3155,7 @@
     </div>
 
     <div class="bs-bonus">
-      Congrats! These selections give you a Win Bonus!<br>
-      Add more legs to boost your bonus. <span class="bs-link">Read more</span>
+      Congrats! These selections give you a Win Bonus! Add more legs to boost your bonus. <span class="bs-link">Read more</span>
     </div>
 
     <div class="bs-booking">
@@ -3165,15 +3179,15 @@
         <span class="bs-toggle"></span>
         <span>Accept odds change. <span class="bs-link">Learn more</span></span>
       </div>
-      <input class="bs-stake" type="text" inputmode="decimal" value="1" aria-label="Stake">
+      <input class="bs-stake" type="text" inputmode="decimal" value="150000" aria-label="Stake">
       <div class="bs-min">Min Stake is <span id="bsMinStake">UGX 1.00</span></div>
       <div class="bs-summary">
-        <div class="bs-row strong"><span>Odds:</span><span id="bsOdds">14.16</span></div>
-        <div class="bs-row"><span>Potential Winnings:</span><span class="muted" id="bsPotential">UGX 13.16</span></div>
-        <div class="bs-row"><span>Win Bonus:</span><span class="muted" id="bsBonus">UGX 0.21</span></div>
-        <div class="bs-row strong"><span>Payout:</span><span id="bsPayout">UGX 14.37</span></div>
+        <div class="bs-row strong"><span>Odds:</span><span id="bsOdds">33.63</span></div>
+        <div class="bs-row"><span>Potential Winnings:</span><span id="bsPotential"><span class="ugx">UGX</span> 4,895,081.25</span></div>
+        <div class="bs-row"><span>3% Win Bonus:</span><span class="muted" id="bsBonus">UGX 151,352.43</span></div>
+        <div class="bs-row strong"><span>Payout:</span><span id="bsPayout"><span class="ugx">UGX</span> 5,196,433.68</span></div>
       </div>
-      <button class="bs-place" type="button">PLACE BET UGX 1</button>
+      <button class="bs-place" type="button">Place Bet UGX 150,000</button>
     </div>
   </div>
 
@@ -3939,6 +3953,17 @@
   const BONUS_RATE = CONFIG.winBonusRate;
   const TICKET_BONUS_RATE = CONFIG.ticketBonusRate;
   const bets = CONFIG.bets;
+
+  /* Open betslip shown in the Betslip view (Tuesday slip, not yet placed). */
+  const OPEN_SLIP = {
+    type: "Multibet", legs: 3, status: "betslip",
+    odds: "33.63", stake: "150000.00", potential: "4895081.25", bonus: "151352.43", payout: "5196433.68",
+    selections: [
+      { teams: "Sporting CP - Estoril Praia", pick: "Over/Under | Full Time - Over (4.5)", odds: "3.05" },
+      { teams: "Hoang Anh Gia Lai - Hong Linh Ha Tinh FC", pick: "1X2 | Full Time - 2", odds: "2.75" },
+      { teams: "Ninh Binh FC - The Cong-Viettel FC", pick: "1X2 | Full Time - 2", odds: "4.01" },
+    ],
+  };
   const TEAM_POOL = CONFIG.teams;
   const MARKETS = CONFIG.markets;
   const LEAGUES = CONFIG.leagues;
@@ -4702,15 +4727,19 @@
   const bsSels = document.getElementById("bsSels");
   const BS_REMOVE_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>`;
   let betslipBet = null;        // index into bets the betslip was re-used from
+  let betslipDraft = OPEN_SLIP; // open (unplaced) slip shown in the betslip view
   let betslipLegs = [];         // selection indices currently in the betslip
   let betslipStakeLinked = false;
-  const bsFromBet = () => (betslipBet != null && bets[betslipBet] && bets[betslipBet].selections) ? bets[betslipBet] : null;
+  const bsFromBet = () => {
+    if (betslipBet != null && bets[betslipBet] && bets[betslipBet].selections) return bets[betslipBet];
+    return betslipDraft;
+  };
   const syncOdds = () => {
     const total = Array.from(betslipView.querySelectorAll(".bs-odds"))
       .reduce((acc, el) => acc * (parseFloat(el.textContent) || 0), 1);
     bsOdds.textContent = total.toFixed(2);
   };
-  const bonusPerStake = parseMoney(bsBonus) / (parseFloat(bsStake.value) || 1);
+  let bonusPerStake = parseMoney(bsBonus) / (parseFloat(bsStake.value) || 1);
   const syncStake = () => {
     const stake = parseFloat(bsStake.value) || 0;
     const bet = bsFromBet();
@@ -4722,11 +4751,13 @@
     const bonus = linked && bet.bonus != null && bet.bonus !== "" ? parseFloat(bet.bonus) : stake * bonusPerStake;
     const potential = linked && bet.potential != null && bet.potential !== "" ? parseFloat(bet.potential) : gross - stake;
     const payout = linked && bet.payout != null && bet.payout !== "" ? parseFloat(bet.payout) : (stake ? gross + bonus : 0);
+    const num = (v) => v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     bsOdds.textContent = odds.toFixed(2);
-    bsPotential.textContent = money(potential);
-    bsBonus.textContent = money(bonus);
-    bsPayout.textContent = money(payout);
-    bsPlace.textContent = stake ? `PLACE BET ${CUR} ${bsStake.value.trim()}` : "PLACE BET";
+    bsPotential.innerHTML = `<span class="ugx">${CUR}</span> ${num(potential)}`;
+    bsBonus.innerHTML = `${CUR} ${num(bonus)}`;
+    bsPayout.innerHTML = `<span class="ugx">${CUR}</span> ${num(payout)}`;
+    const stakeLabel = (v) => v.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 });
+    bsPlace.textContent = stake ? `Place Bet ${CUR} ${stakeLabel(stake)}` : "Place Bet";
   };
   const renderBetslipSelections = () => {
     const bet = bsFromBet();
@@ -4772,6 +4803,7 @@
     const i = bets.indexOf(activeTicketBet);
     if (i < 0 || !activeTicketBet.selections || !activeTicketBet.selections.length) return;
     betslipBet = i;
+    betslipDraft = null;
     betslipLegs = activeTicketBet.selections.map((_, j) => j).filter(j => activeTicketBet.selections[j].won !== true);
     betslipStakeLinked = true;
     bsStake.value = activeTicketBet.stake != null && activeTicketBet.stake !== "" ? String(activeTicketBet.stake) : "1";
@@ -4791,7 +4823,7 @@
     syncStake();
   });
   betslipView.querySelector(".bs-clear").addEventListener("click", () => {
-    betslipBet = null; betslipLegs = []; betslipStakeLinked = false;
+    betslipBet = null; betslipDraft = null; betslipLegs = []; betslipStakeLinked = false;
     renderBetslipSelections();
     syncStake();
   });
@@ -4799,7 +4831,12 @@
     betslipStakeLinked = false;
     syncStake();
   });
+  betslipLegs = OPEN_SLIP.selections.map((_, j) => j);
+  betslipStakeLinked = true;
+  bsStake.value = String(parseFloat(OPEN_SLIP.stake));
+  bonusPerStake = parseFloat(OPEN_SLIP.bonus) / parseFloat(OPEN_SLIP.stake);
   syncOdds();
+  renderBetslipSelections();
   syncStake();
 
   const setSportTab = (which) => {
@@ -5284,7 +5321,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=298", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=299", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
