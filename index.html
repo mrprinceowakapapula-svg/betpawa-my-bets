@@ -3616,7 +3616,7 @@
         placed: "Tue 22/12/2026 at 7:55 am",
         selections: [
           { teams: "Samail SC - Oman Club", pick: "Double Chance and Over/Under | Full Time - 1X - Under (2.5)", odds: "2.75", time: "3:00 pm, Tue 22/12", league: "Omani League", won: true, score: "1-0" },
-          { teams: "AL Nassr U21 - AL Tadamon U21", pick: "1X2 and Over/Under | Full Time - 1 - Over (2.5)", odds: "4.01", time: "5:50 pm, Tue 22/12", league: "U21 Elite League", won: false, score: "5-1" },
+          { teams: "AL Nassr U21 - AL Tadamon U21", pick: "1X2 and Over/Under | Full Time - 1 - Over (2.5)", odds: "4.01", time: "5:50 pm, Tue 22/12", league: "U21 Elite League", won: true, score: "5-1" },
           { teams: "National Bank of Egypt SC - El Qanah FC", pick: "Double Chance and Both Teams To Score | Full Time - X2 - Yes", odds: "3.05", time: "9:00 pm, Tue 22/12", league: "Liga Portugal", won: true, score: "2-2" },
         ],
       },
@@ -5458,7 +5458,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=313", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=314", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
