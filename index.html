@@ -983,6 +983,11 @@
 
   .tk-sheet.won .tk-hero { margin: 0 -12.1px; }
 
+  .tk-sheet.won .tk-hero.big {
+    background-size: 93% auto;
+    background-position: -1.8px -0.45px;
+  }
+
   .tk-sheet.won .tk-hero.big .tk-hero-text {
     left: 23.33%;
     top: 21%;
@@ -5467,7 +5472,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=315", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=316", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
