@@ -991,7 +991,7 @@
   .tk-sheet.won .tk-hero.big .tk-hero-text {
     left: 23.33%;
     top: 21%;
-    gap: 1.91cqw;
+    gap: 2.26cqw;
   }
 
   .tk-sheet.won .tk-hero.big .tk-hero-text span { font-size: 4.08cqw; }
@@ -5472,7 +5472,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=317", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=319", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
