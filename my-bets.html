@@ -3620,7 +3620,7 @@
         type: "Multibet", legs: 3, status: "open", inplay: true, date: "6:45 pm, Wed 23/12/2026", id: "14432048915", odds: "2.24", stake: "100000.00", potential: "124353.20", bonus: "3031.80", payout: "227385.00",
         placed: "Wed 23/12/2026 at 6:45 pm",
         selections: [
-          { teams: "Olympiacos Piraeus - AEK Athens", pick: "Over/Under | Full Time - Over (1.5)", odds: "1.24", live: "2H | 58'", league: "Super League", score: "1 - 1" },
+          { teams: "Olympiacos Piraeus - AEK Athens", pick: "Over/Under | Full Time - Over (1.5)", odds: "1.24", live: "2H | 58'", league: "Super League", score: "1 - 1", won: true },
           { teams: "PAOK Thessaloniki - AE Larissa FC", pick: "Over/Under | Full Time - Over (1.5)", odds: "1.11", live: "2H | 67'", league: "Super League", score: "1 - 0" },
           { teams: "Al Ahli Saudi FC - Al Nassr Club", pick: "1X2 1UP | Full Time - 2", odds: "1.63", live: "2H | 74'", league: "Saudi Pro League", score: "1 - 2" },
         ],
@@ -4325,11 +4325,19 @@
         </div>`).join("")}
     </div>`;
 
+  const openPillsHTML = (b) => {
+    const sels = b.selections || [];
+    const wonCount = sels.filter(s => s.won === true).length;
+    const lostCount = sels.filter(s => s.won === false).length;
+    const pendCount = (sels.length || b.legs || 0) - wonCount - lostCount;
+    return `${pendCount ? `<span class="tk-pill pend"><span class="dot"></span>${pendCount}</span>` : ""}${wonCount ? `<span class="tk-pill"><span class="dot"></span>${wonCount}</span>` : ""}${lostCount ? `<span class="tk-pill miss"><span class="dot"></span>${lostCount}</span>` : ""}`;
+  };
+
   const legPills = (b) => {
     if (!b.legs || !b.selections) return "";
     if (b.status === "open") {
       return `<div class="tk-pills">
-        <div class="tk-pill pend"><span class="dot"></span>${b.selections.length || b.legs}</div>
+        ${openPillsHTML(b)}
       </div>`;
     }
     const wonCount = b.selections.filter(s => s.won !== false).length;
@@ -4371,7 +4379,7 @@
         ${b.status === "won" ? (bigWin ? trophySilverSVG : trophySVG) : ""}
         ${b.status === "open" ? (b.inplay ? `<span class="status-pill live">Live</span>` : "") : `<span class="status-pill ${b.status}">${b.status}</span>`}
       </div>
-      ${b.status === "open" && b.legs ? `<div class="card-pills"><span class="tk-pill pend"><span class="dot"></span>${b.legs}</span></div>` : ""}
+      ${b.status === "open" && b.legs ? `<div class="card-pills">${openPillsHTML(b)}</div>` : ""}
       <div class="bet-meta">
         <span>${b.date}</span>
         <span class="id">ID: #${b.id}</span>
@@ -5481,7 +5489,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=323", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=324", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
