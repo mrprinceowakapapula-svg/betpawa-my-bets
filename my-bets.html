@@ -3617,6 +3617,15 @@
        --------------------------------------------------------------------- */
     bets: [
       {
+        type: "Multibet", legs: 3, status: "open", date: "8:05 am, Wed 23/12/2026", id: "14432048915", odds: "2.24", stake: "100000.00", potential: "124353.20", bonus: "3031.80", payout: "227385.00",
+        placed: "Wed 23/12/2026 at 8:05 am",
+        selections: [
+          { teams: "Olympiacos Piraeus - AEK Athens", pick: "Over/Under | Full Time - Over (1.5)", odds: "1.24", time: "4:00 pm, Wed 23/12", league: "Super League" },
+          { teams: "PAOK Thessaloniki - AE Larissa FC", pick: "Over/Under | Full Time - Over (1.5)", odds: "1.11", time: "5:00 pm, Wed 23/12", league: "Super League" },
+          { teams: "Al Ahli Saudi FC - Al Nassr Club", pick: "1X2 1UP | Full Time - 2", odds: "1.63", time: "7:00 pm, Wed 23/12", league: "Saudi Pro League" },
+        ],
+      },
+      {
         type: "Multibet", legs: 3, status: "open", inplay: true, date: "8:04 am, Wed 23/12/2026", id: "14432016784", odds: "30.87", stake: "180000.00", potential: "5376600.00", bonus: "166698.00", payout: "5723298.00",
         placed: "Wed 23/12/2026 at 8:04 am",
         selections: [
@@ -5472,7 +5481,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=320", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=321", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
