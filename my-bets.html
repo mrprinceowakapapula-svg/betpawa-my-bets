@@ -3617,12 +3617,12 @@
        --------------------------------------------------------------------- */
     bets: [
       {
-        type: "Multibet", legs: 3, status: "open", date: "6:59 am, Thu 24/12/2026", id: "14446270381", odds: "32.58", stake: "170000.00", potential: "5370015.25", bonus: "166200.45", payout: "5706215.70",
+        type: "Multibet", legs: 3, status: "won", big: true, date: "6:59 am, Thu 24/12/2026", id: "14446270381", odds: "32.58", stake: "170000.00", potential: "5370015.25", bonus: "166200.45", payout: "5706215.70",
         placed: "Thu 24/12/2026 at 6:59 am",
         selections: [
-          { teams: "Al Nasr Cairo - We SC", pick: "Over/Under | Al Nasr Cairo | Full Time - Over (1.5)", odds: "2.85", time: "1:00 pm, Thu 24/12", league: "Egyptian Premier League" },
-          { teams: "Ismaily SC - Team FC Cairo", pick: "1X2 | Full Time - 2", odds: "3.15", time: "3:30 pm, Thu 24/12", league: "Egyptian Premier League" },
-          { teams: "Khaitan SC - AL Tadhamon", pick: "Double Chance and Over/Under | Full Time - 12 - Under (2.5)", odds: "3.63", time: "5:00 pm, Thu 24/12", league: "Kuwaiti Premier League" },
+          { teams: "Al-Nasr Dubai CSC - Khor Fakkan Club", pick: "Double Chance and Over/Under | Full Time - X1 - Over (3.5)", odds: "2.85", time: "3:50 pm, Thu 24/12", league: "Arabian Gulf League", won: true, score: "3-1" },
+          { teams: "Hapoel Nir Ramat HaSharon - Hapoel Hadera FC", pick: "1X2 | Full Time - X", odds: "3.15", time: "5:00 pm, Thu 24/12", league: "Israel Liga Alef South", won: true, score: "1-1" },
+          { teams: "Khaitan SC - AL Tadhamon", pick: "Double Chance and Over/Under | Full Time - X2 - Over (2.5)", odds: "3.63", time: "5:25 pm, Thu 24/12", league: "Emir Cup", won: true, score: "1-2" },
         ],
       },
       {
@@ -5498,7 +5498,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=326", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=327", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
