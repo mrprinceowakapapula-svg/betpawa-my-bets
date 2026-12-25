@@ -3617,6 +3617,15 @@
        --------------------------------------------------------------------- */
     bets: [
       {
+        type: "Multibet", legs: 3, status: "open", date: "10:17 pm, Thu 24/12/2026", id: "14447815062", odds: "32.95", stake: "150000.00", potential: "4792828.80", bonus: "148284.86", payout: "5091113.66",
+        placed: "Thu 24/12/2026 at 10:17 pm",
+        selections: [
+          { teams: "USM Alger - MC Alger", pick: "Over/Under | USM Alger | Full Time - Over (1.5)", odds: "2.99", time: "5:00 pm, Fri 25/12", league: "Algerian Ligue 1" },
+          { teams: "Hapoel Marmorek - MS Jerusalem", pick: "1X2 | Full Time - 1", odds: "3.36", time: "3:00 pm, Fri 25/12", league: "Israel Liga Alef South" },
+          { teams: "Shimshon Tel Aviv - Hapoel Herzliya", pick: "1X2 | Full Time - X", odds: "3.28", time: "6:40 pm, Fri 25/12", league: "Israel Liga Alef South" },
+        ],
+      },
+      {
         type: "Multibet", legs: 3, status: "won", big: true, date: "6:59 am, Thu 24/12/2026", id: "14446270381", odds: "32.58", stake: "170000.00", potential: "5370015.25", bonus: "166200.45", payout: "5706215.70",
         placed: "Thu 24/12/2026 at 6:59 am",
         selections: [
@@ -5498,7 +5507,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=328", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=329", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
