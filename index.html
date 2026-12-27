@@ -3617,6 +3617,15 @@
        --------------------------------------------------------------------- */
     bets: [
       {
+        type: "Multibet", legs: 3, status: "won", big: true, date: "8:05 am, Sun 27/12/2026", id: "14460938271", odds: "32.18", stake: "150000.00", potential: "4677768.75", bonus: "144833.06", payout: "4972601.81",
+        placed: "Sun 27/12/2026 at 8:05 am",
+        selections: [
+          { teams: "Persib Bandung - Psim Yogyakarta", pick: "1X2 | Full Time - X", odds: "3.05", time: "3:00 pm, Sun 27/12", league: "Liga 1", won: true, score: "0-0" },
+          { teams: "Al Gharafa SC - Al Ahli Doha SC", pick: "Over/Under | Al Ahli Doha SC | Full Time - Over (2.5)", odds: "3.15", time: "4:00 pm, Sun 27/12", league: "Stars Cup", won: true, score: "1-3" },
+          { teams: "Al Nassr Club - Al Wasl FC", pick: "Double Chance and Over/Under | Full Time - 12 - Over (2.5)", odds: "3.35", time: "7:00 pm, Sun 27/12", league: "AFC Champions League", won: true, score: "1-2" },
+        ],
+      },
+      {
         type: "Multibet", legs: 3, status: "lost", date: "8:05 am, Sun 27/12/2026", id: "14460372651", odds: "32.18", stake: "150000.00", payout: null,
         placed: "Sun 27/12/2026 at 8:05 am",
         selections: [
@@ -5525,7 +5534,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=340", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=341", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
