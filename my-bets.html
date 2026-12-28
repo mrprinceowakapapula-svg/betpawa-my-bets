@@ -3617,6 +3617,16 @@
        --------------------------------------------------------------------- */
     bets: [
       {
+        type: "Multibet", legs: 4, status: "open", date: "7:45 am, Mon 28/12/2026", id: "14465782641", odds: "32.74", stake: "150000.00", potential: "4761532.62", bonus: "245576.63", payout: "5157109.25",
+        placed: "Mon 28/12/2026 at 7:45 am",
+        selections: [
+          { teams: "FC Porto - Nacional da Madeira", pick: "Double Chance and Both Teams To Score | First Half - X2 - No", odds: "3.64", time: "7:00 pm, Mon 28/12", league: "Liga Portugal" },
+          { teams: "AFC Totten - Farnborough FC", pick: "Over/Under | AFC Totten | Full Time - Over (1.5)", odds: "1.63", time: "3:00 pm, Mon 28/12", league: "National League South" },
+          { teams: "Maritimo Madeira - SC Braga", pick: "Over/Under | SC Braga | Full Time - Over (1.5)", odds: "1.73", time: "7:15 pm, Mon 28/12", league: "Liga Portugal" },
+          { teams: "AL Ahly SC (EGY) - Al Ittihad Alexandria Club", pick: "Over/Under | Full Time - Over (3.5)", odds: "3.19", time: "8:00 pm, Mon 28/12", league: "Egyptian Premier League" },
+        ],
+      },
+      {
         type: "Multibet", legs: 3, status: "won", big: true, date: "8:05 am, Sun 27/12/2026", id: "14460938271", odds: "32.18", stake: "150000.00", potential: "4677768.75", bonus: "144833.06", payout: "4972601.81",
         placed: "Sun 27/12/2026 at 8:05 am",
         selections: [
@@ -5534,7 +5544,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=341", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=342", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
