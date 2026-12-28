@@ -3617,13 +3617,13 @@
        --------------------------------------------------------------------- */
     bets: [
       {
-        type: "Multibet", legs: 4, status: "open", inplay: true, date: "7:45 am, Mon 28/12/2026", id: "14465782641", odds: "32.74", stake: "150000.00", potential: "4761532.62", bonus: "245576.63", payout: "5157109.25",
+        type: "Multibet", legs: 4, status: "won", big: true, date: "7:45 am, Mon 28/12/2026", id: "14465782641", odds: "32.74", stake: "150000.00", potential: "4761532.62", bonus: "245576.63", payout: "5157109.25",
         placed: "Mon 28/12/2026 at 7:45 am",
         selections: [
-          { teams: "FC Porto - Nacional da Madeira", pick: "Double Chance and Both Teams To Score | First Half - X2 - No", odds: "3.64", time: "7:00 pm, Mon 28/12", league: "Liga Portugal", won: true, live: "78'", score: "2-0" },
-          { teams: "AFC Totten - Farnborough FC", pick: "Over/Under | AFC Totten | Full Time - Over (1.5)", odds: "1.63", time: "3:00 pm, Mon 28/12", league: "National League South", won: true, live: "FT", score: "2-1" },
-          { teams: "Maritimo Madeira - SC Braga", pick: "Over/Under | SC Braga | Full Time - Over (1.5)", odds: "1.73", time: "7:15 pm, Mon 28/12", league: "Liga Portugal", won: true, live: "68'", score: "0-2" },
-          { teams: "AL Ahly SC (EGY) - Al Ittihad Alexandria Club", pick: "Over/Under | Full Time - Over (3.5)", odds: "3.19", time: "8:00 pm, Mon 28/12", league: "Egyptian Premier League", live: "35'", score: "1-1" },
+          { teams: "Al-Tai - AL Jeel", pick: "Double Chance and Over/Under | Full Time - 1X - Over (2.5)", odds: "3.64", time: "3:30 pm, Mon 28/12", league: "Division 1", won: true, score: "2-2" },
+          { teams: "Al Arabi Doha SC - Lusail SC", pick: "Over/Under | Lusail SC | Full Time - Over (1.5)", odds: "3.19", time: "4:00 pm, Mon 28/12", league: "Stars Cup", won: true, score: "1-2" },
+          { teams: "AL Ahly SC (EGY) - Al Ittihad Alexandria Club", pick: "Over/Under | AL Ahly SC (EGY) | Full Time - Over (1.5)", odds: "1.63", time: "9:00 pm, Mon 28/12", league: "Premier League", won: true, underline: true },
+          { teams: "Maritimo Madeira - SC Braga", pick: "Over/Under | SC Braga | Full Time - Over (1.5)", odds: "1.73", time: "9:00 pm, Mon 28/12", league: "Liga Portugal", won: true, score: "0-2", underline: true },
         ],
       },
       {
@@ -5544,7 +5544,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=343", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=344", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
