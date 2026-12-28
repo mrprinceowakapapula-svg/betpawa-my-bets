@@ -4218,7 +4218,8 @@
   const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 
   const makeScore = (market, win) => {
-    const [type, rest] = market.split(" | ");
+    const [type, ...restParts] = market.split(" | ");
+    const rest = restParts[restParts.length - 1] || "";
     const side = rest.replace(/^Full Time\s*-\s*/, "").trim();
     let h = 0, a = 0;
     const homeWins = () => { h = ri(1, 3); a = ri(0, h - 1); };
@@ -5544,7 +5545,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=344", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=345", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
