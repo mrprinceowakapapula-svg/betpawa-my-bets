@@ -3622,7 +3622,7 @@
         selections: [
           { teams: "Al-Tai - AL Jeel", pick: "Double Chance and Over/Under | Full Time - 1X - Over (2.5)", odds: "3.64", time: "3:30 pm, Mon 28/12", league: "Division 1", won: true, score: "2-2" },
           { teams: "Al Arabi Doha SC - Lusail SC", pick: "Over/Under | Lusail SC | Full Time - Over (1.5)", odds: "3.19", time: "4:00 pm, Mon 28/12", league: "Stars Cup", won: true, score: "1-2" },
-          { teams: "AL Ahly SC (EGY) - Al Ittihad Alexandria Club", pick: "Over/Under | AL Ahly SC (EGY) | Full Time - Over (1.5)", odds: "1.63", time: "9:00 pm, Mon 28/12", league: "Premier League", won: true, underline: true },
+          { teams: "AL Ahly SC (EGY) - Al Ittihad Alexandria Club", pick: "Over/Under | AL Ahly SC (EGY) | Full Time - Over (1.5)", odds: "1.63", time: "9:00 pm, Mon 28/12", league: "Premier League", won: true, underline: true, hideScore: true },
           { teams: "Maritimo Madeira - SC Braga", pick: "Over/Under | SC Braga | Full Time - Over (1.5)", odds: "1.73", time: "9:00 pm, Mon 28/12", league: "Liga Portugal", won: true, score: "0-2", underline: true },
         ],
       },
@@ -5545,7 +5545,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=345", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=346", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
