@@ -3617,6 +3617,16 @@
        --------------------------------------------------------------------- */
     bets: [
       {
+        type: "Multibet", legs: 4, status: "open", date: "7:50 am, Tue 29/12/2026", id: "14471260853", odds: "31.88", stake: "180000.00", potential: "5558868.00", bonus: "286943.40", payout: "6025811.40",
+        placed: "Tue 29/12/2026 at 7:50 am",
+        selections: [
+          { teams: "Dubai United FC - Khor Fakkan Club", pick: "Over/Under | Dubai United FC | Full Time - Over (2.5)", odds: "3.68", time: "5:15 pm, Tue 29/12", league: "UAE Division 1" },
+          { teams: "AL Arabi - Al Hussein Irbid", pick: "Over/Under | Full Time - Over (3.5)", odds: "2.50", time: "7:00 pm, Tue 29/12", league: "Jordan League" },
+          { teams: "CR Beni Thour - JSM Skikda", pick: "Over/Under | Full Time - Over (1.5)", odds: "1.45", time: "3:00 pm, Tue 29/12", league: "Algerian Ligue 2" },
+          { teams: "NC Magra - AS Khroub", pick: "Over/Under | Full Time - Over (2.5)", odds: "2.39", time: "4:00 pm, Tue 29/12", league: "Algerian Ligue 1" },
+        ],
+      },
+      {
         type: "Multibet", legs: 4, status: "won", big: true, date: "7:45 am, Mon 28/12/2026", id: "14465782641", odds: "32.74", stake: "150000.00", potential: "4761532.62", bonus: "245576.63", payout: "5157109.25",
         placed: "Mon 28/12/2026 at 7:45 am",
         selections: [
@@ -5545,7 +5555,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=347", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=348", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
