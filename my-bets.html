@@ -3617,6 +3617,15 @@
        --------------------------------------------------------------------- */
     bets: [
       {
+        type: "Multibet", legs: 3, status: "open", date: "7:41 am, Tue 29/12/2026", id: "14472691840", odds: "29.59", stake: "180000.00", potential: "5147078.40", bonus: "159812.35", payout: "5486890.75",
+        placed: "Tue 29/12/2026 at 7:41 am",
+        selections: [
+          { teams: "AL Minaa - Al Shorta SC", pick: "Over/Under | Full Time - Over (2.5)", odds: "2.56", time: "4:30 pm, Wed 30/12", league: "Iraqi League", underline: true },
+          { teams: "Al-Adalah - Al-Zulfi FC", pick: "Both Teams To Score | First Half - Yes", odds: "3.67", time: "5:40 pm, Wed 30/12", league: "Division 1", underline: true },
+          { teams: "Al Jazira (UAE) - Baniyas Club", pick: "Win Both Halves | Al Jazira (UAE) - Yes", odds: "3.15", time: "6:45 pm, Wed 30/12", league: "Arabian Gulf League", underline: true },
+        ],
+      },
+      {
         type: "Multibet", legs: 4, status: "won", big: true, date: "7:50 am, Tue 29/12/2026", id: "14471385927", odds: "31.88", stake: "180000.00", potential: "5558868.00", bonus: "286943.40", payout: "6025811.40",
         placed: "Tue 29/12/2026 at 7:50 am",
         selections: [
@@ -5565,7 +5574,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=352", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=353", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
