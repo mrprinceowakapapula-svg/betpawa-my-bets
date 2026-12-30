@@ -5583,7 +5583,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=356", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=357", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
