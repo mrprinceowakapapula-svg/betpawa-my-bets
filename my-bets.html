@@ -3620,9 +3620,9 @@
         type: "Multibet", legs: 3, status: "open", date: "10:39 am, Thu 31/12/2026", id: "14474826513", odds: "31.73", stake: "180000.00", potential: "5532525.00", bonus: "171375.75", payout: "5883900.75",
         placed: "Thu 31/12/2026 at 10:39 am",
         selections: [
-          { teams: "Arar - AL Sahel SC", pick: "1X2 | Full Time - X", odds: "3.10", time: "3:00 pm, Fri 01/01", league: "Second Division" },
-          { teams: "AL Gottah - Nairea", pick: "1X2 | Full Time - X", odds: "3.15", time: "3:15 pm, Fri 01/01", league: "Second Division" },
-          { teams: "Defense Force SC - Adama City FC", pick: "1X2 | Full Time - 2", odds: "3.25", time: "4:00 pm, Fri 01/01", league: "Ethiopian Premier League" },
+          { teams: "AL Gottah - Nairea", pick: "1X2 and Over/Under | Full Time - 1 - Over (1.5)", odds: "3.15", time: "3:30 pm, Fri 01/01", league: "Second Division", underline: true },
+          { teams: "Arar - AL Sahel SC", pick: "Over/Under | AL Sahel SC | Full Time - Over (2.5)", odds: "3.10", time: "3:30 pm, Fri 01/01", league: "Second Division", underline: true },
+          { teams: "Defense Force SC - Adama City FC", pick: "1X2 | Full Time - 1", odds: "3.25", time: "3:30 pm, Fri 01/01", league: "Premier League", underline: true },
         ],
       },
       {
@@ -5601,7 +5601,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=367", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=368", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {

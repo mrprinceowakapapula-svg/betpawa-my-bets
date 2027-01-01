@@ -1,4 +1,4 @@
-const CACHE = "betpawa-bets-v367";
+const CACHE = "betpawa-bets-v368";
 const SHELL = [
   "/my-bets.html",
   "/manifest.webmanifest",
