@@ -3617,6 +3617,15 @@
        --------------------------------------------------------------------- */
     bets: [
       {
+        type: "Multibet", legs: 3, status: "open", date: "10:47 pm, Thu 31/12/2026", id: "14474826513", odds: "31.73", stake: "180000.00", potential: "5532525.00", bonus: "171375.75", payout: "5883900.75",
+        placed: "Thu 31/12/2026 at 10:47 pm",
+        selections: [
+          { teams: "Arar - AL Sahel SC", pick: "1X2 | Full Time - X", odds: "3.10", time: "3:00 pm, Fri 01/01", league: "Second Division" },
+          { teams: "AL Gottah - Nairea", pick: "1X2 | Full Time - X", odds: "3.15", time: "3:15 pm, Fri 01/01", league: "Second Division" },
+          { teams: "Defense Force SC - Adama City FC", pick: "1X2 | Full Time - 2", odds: "3.25", time: "4:00 pm, Fri 01/01", league: "Ethiopian Premier League" },
+        ],
+      },
+      {
         type: "Multibet", legs: 3, status: "won", big: true, date: "10:20 am, Thu 31/12/2026", id: "14473847159", odds: "32.23", stake: "180000.00", potential: "5621906.88", bonus: "174057.20", payout: "5975964.08",
         placed: "Thu 31/12/2026 at 10:20 am",
         selections: [
@@ -5592,7 +5601,7 @@
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js?v=365", { updateViaCache: "none" })
+      navigator.serviceWorker.register("/sw.js?v=366", { updateViaCache: "none" })
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener("visibilitychange", () => {
